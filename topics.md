@@ -1,12 +1,18 @@
 # Topics
 
 ## Next (the producer takes the first unchecked one)
-Rewritten 2026-11-22 by the weekly analyst. No new Metricool numbers this week, so the leads are still last week's (ships, Roman building, water, ancient spectacle): 5 that resemble them and 2 experiments (new families, marked).
+Rewritten 2026-11-29 by the weekly analyst from the 2026-11-29 Metricool snapshot. Leads: food storage (ice house 1,295 views, 17.5% engagement), ships (Syracusia 2,728), siege (ballista 1,015, trebuchet 897) and castles (drawbridge 1,009). 5 resemble them, 2 are experiments (new families, marked).
 
-
+- [ ] Yakhchal (Persian desert ice house with a domed roof and shade wall)
+- [ ] Siege tower (rolling timber tower with hides against fire)
+- [ ] Roman merchant ship built shell-first with mortise-and-tenon planks
+- [ ] Mangonel (traction stone thrower pulled by a rope crew)
+- [ ] Covered battering ram (the "tortoise" shed on wheels)
+- [ ] Horse-powered mill (experiment: animal-power family)
+- [ ] Fire beacon tower chain (experiment: signalling family)
 
 ## Ideas (the analyst promotes them to Next)
-portcullis · charcoal clamp · pottery kiln · saw pit · ropewalk · warp-weighted loom · straw beehive (skep) · bread oven · smokehouse · fire beacon tower · mangonel · weir · hand quern · horse-powered mill · rope-and-pulley hoist · wooden barrel · thatched roof · timber-frame house · stone fireplace and chimney · palisade fort
+portcullis · charcoal clamp · pottery kiln · saw pit · ropewalk · warp-weighted loom · straw beehive (skep) · bread oven · smokehouse · weir · hand quern · rope-and-pulley hoist · wooden barrel · thatched roof · timber-frame house · stone fireplace and chimney · palisade fort
 
 ## Done
 - [x] 2026-11-28 Lime kiln (Next was empty; taken from Ideas)

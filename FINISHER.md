@@ -24,7 +24,7 @@ For N = 1 to 5:
 - `media_confirm` (`type: "video"`), then `register_what_if_result` with the `media_id` (no `preset_id`).
 
 ## 5. Schedule (only when job.json says `"mode": "schedule"`)
-- Metricool `createScheduledPost` for TikTok: brand `blogId` 8019616, timezone America/New_York, `autoPublish: true`, `providers: [{"network": "tiktok"}]`, the Higgsfield read URL in `media`, the text of `videos/$ID/caption.txt`, and `tiktokData` with `privacyOption: "PUBLIC_TO_EVERYONE"`, `isAigc: true` and `title` from job.json. Time: the next free slot from `getBestTimeToPostByNetwork`, otherwise 18:30.
+- Metricool `createScheduledPost` for TikTok: brand `blogId` 8019616, timezone America/New_York, `autoPublish: true`, `providers: [{"network": "tiktok"}]`, the Higgsfield read URL in `media`, the text of `videos/$ID/caption.txt`, and `tiktokData` with `privacyOption: "PUBLIC_TO_EVERYONE"`, `isAigc: true` and `title` from job.json. Time: 18:30 America/New_York on the next day whose 18:30 slot is free (`playbook.md` rule 11); check with `getScheduledPosts`.
 - If Metricool rejects the URL, retry once; if it fails again, leave the video unscheduled, note it, and still finish step 6.
 - `"mode": "manual"` jobs are never posted: the owner posts them by hand.
 
