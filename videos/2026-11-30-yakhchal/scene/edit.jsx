@@ -23,7 +23,7 @@ export default async ({ project }) => {
   const done = { pool: 1, fill: 1, wall: 1, qanat: 1 };
   p.compose(
     <frame width={1080} height={1920} layout="none">
-      <Scene t0={0} t1={c1} set={{ tx: 6, ty: 1, tz: 4 }} anims={{ ang: [[0, 2.45], [c1, 2.15]], dist: [[0, 34], [c1, 29]], h: [[0, 10], [c1, 8]] }}>
+      <Scene t0={0} t1={c1} set={{ tx: 2, ty: 0, tz: 4 }} anims={{ ang: [[0, 1.3], [c1, 1.1]], dist: [[0, 38], [c1, 33]], h: [[0, 14], [c1, 11]] }}>
         <Card s={0} t0={0.3} t1={c1} title="PERSIA" sub="AS EARLY AS 400 BCE" />
       </Scene>
       <Scene t0={c1} t1={c2} set={{ ...pool }} anims={{ night: [[c1, 0], [c1 + 2.5, 0.85]], ang: [[c1, 1.9], [c2, 1.45]], dist: [[c1, 22], [c2, 17]], h: [[c1, 8], [c2, 6]] }} />
@@ -32,14 +32,14 @@ export default async ({ project }) => {
         <Label s={c3} t0={K("qanat")} t1={c4} text="QANAT" />
       </Scene>
       <Scene t0={c4} t1={c5} set={{ pool: 1, fill: 1, qanat: 1, ...pool }} anims={{ ice: [[c4, 0.3], [c5 - 0.4, 0]], ang: [[c4, 0.95], [c5, 0.6]], dist: [[c4, 14], [c5, 11]], h: [[c4, 5], [c5, 4]] }} />
-      <Scene t0={c5} t1={c6} set={{ pool: 1, fill: 1, qanat: 1, ...pool }} anims={{ wall: [[c5 + 0.3, 0], [c5 + 3.2, 1]], ang: [[c5, 2.5], [c6, 2.9]], dist: [[c5, 19], [c6, 15]], h: [[c5, 9], [c6, 10]] }} />
+      <Scene t0={c5} t1={c6} set={{ pool: 1, fill: 1, qanat: 1, ...pool }} anims={{ wall: [[c5 + 0.3, 0], [c5 + 3.2, 1]], ang: [[c5, -1.75], [c6, -2.1]], dist: [[c5, 21], [c6, 18]], h: [[c5, 8], [c6, 9]] }} />
       <Scene t0={c6} t1={c7} set={{ ...done, tx: 0, ty: 0.2, tz: 14.5, lens: 1.3 }} anims={{ night: [[c6, 0], [c6 + 0.9, 0.8]], ice: [[c6 + 0.8, 0], [c7, 0.25]], ang: [[c6, 2.2], [c7, 1.95]], dist: [[c6, 7], [c7, 6]], h: [[c6, 2.5], [c7, 2.2]] }} />
       <Scene t0={c7} t1={c8} set={{ ...done, ...pool, work: 1 }} anims={{ night: [[c7, 0.8], [c7 + 1, 0.3], [c7 + 1.8, 0.8], [c7 + 2.8, 0.3], [c8, 0.7]], ice: [[c7, 0.25], [c8, 1]], ang: [[c7, 1.6], [c8, 1.2]], dist: [[c7, 10], [c8, 8.5]], h: [[c7, 3.5], [c8, 3]] }}>
         <Card s={c7} t0={K("half a") - 0.2} t1={c8} title="50 CM" sub="OF ICE" />
       </Scene>
       <Scene t0={c8} t1={c9} set={{ ...done, ice: 1, night: 0.3, work: 1, tx: -0.2, ty: 0.3, tz: 11.5, lens: 1.3 }} anims={{ blocks: [[c8 + 0.2, 0], [c9 - 0.2, 1]], ang: [[c8, 2.75], [c9, 2.5]], dist: [[c8, 7], [c9, 6]], h: [[c8, 3], [c9, 2.6]] }} />
       <Scene t0={c9} t1={c10} set={{ ...done, ice: 0, blocks: 1, tx: -0.2, ty: 0.2, tz: 11.3, lens: 1.3 }} anims={{ bmelt: [[c9 + 0.3, 0], [c10, 0.7]], ang: [[c9, 3.25], [c10, 3.55]], dist: [[c9, 6], [c10, 5.2]], h: [[c9, 2.5], [c10, 2]] }} />
-      <Scene t0={c10} t1={c11} set={{ ...done, cut: 1, ...dome }} anims={{ dig: [[c10 + 0.2, 0], [c10 + 2.0, 1]], pack: [[c10 + 2.3, 0], [c11 - 0.2, 1]], ty: [[c10, -1.5], [c11, -2.5]], ang: [[c10, 0.35], [c11, 0.1]], dist: [[c10, 22], [c11, 19]], h: [[c10, 6], [c11, 4]] }}>
+      <Scene t0={c10} t1={c11} set={{ ...done, cut: 1, ...dome }} anims={{ dig: [[c10 + 0.2, 0], [c10 + 2.0, 1]], pack: [[c10 + 2.3, 0], [c11 - 0.2, 1]], ty: [[c10, -2.5], [c11, -3]], ang: [[c10, 0.35], [c11, 0.1]], dist: [[c10, 19], [c11, 16]], h: [[c10, 10], [c11, 8]] }}>
         <Card s={c10} t0={K("five metres")} t1={c11} title="5 M" sub="DEEP" />
       </Scene>
       <Scene t0={c11} t1={c12} set={{ ...done, dig: 1, pack: 1, ...dome, ty: -1 }} anims={{ ang: [[c11, 1.0], [c12, 1.4]], dist: [[c11, 12], [c12, 10]], h: [[c11, 16], [c12, 17]] }} />
