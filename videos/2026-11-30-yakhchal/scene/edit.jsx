@@ -23,7 +23,7 @@ export default async ({ project }) => {
   const done = { pool: 1, fill: 1, wall: 1, qanat: 1 };
   p.compose(
     <frame width={1080} height={1920} layout="none">
-      <Scene t0={0} t1={c1} set={{ tx: 2, ty: 0, tz: 4 }} anims={{ ang: [[0, 1.3], [c1, 1.1]], dist: [[0, 38], [c1, 33]], h: [[0, 14], [c1, 11]] }}>
+      <Scene t0={0} t1={c1} set={{ tx: 26, ty: 1.5, tz: -6 }} anims={{ ang: [[0, 0.9], [c1, 0.6]], dist: [[0, 24], [c1, 20]], h: [[0, 7], [c1, 6]] }}>
         <Card s={0} t0={0.3} t1={c1} title="PERSIA" sub="AS EARLY AS 400 BCE" />
       </Scene>
       <Scene t0={c1} t1={c2} set={{ ...pool }} anims={{ night: [[c1, 0], [c1 + 2.5, 0.85]], ang: [[c1, 1.9], [c2, 1.45]], dist: [[c1, 22], [c2, 17]], h: [[c1, 8], [c2, 6]] }} />
