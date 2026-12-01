@@ -62,6 +62,10 @@ vec2 tower(vec3 q){
     d=max(d,-sdBoxK(vec3(abs(q.x)-0.9,q.y-7.0,q.z+2.0),vec3(0.18,0.4,0.3)));
     d=max(d,-sdBoxK(vec3(abs(q.x)-0.9,q.y-4.7,q.z+2.0),vec3(0.18,0.4,0.3)));
     r=opU(r,vec2(rise(d,q-vec3(0.0,1.0,0.0),u_hide,9.3),1.0));
+    // timber battens nailing the hides down at each floor
+    float fb=clamp(floor((q.y-1.0)/2.3+0.5),0.0,4.0);
+    float band=max(sdBoxK(vec3(q.x,q.y-(1.0+2.3*fb),q.z),vec3(2.13,0.09,2.13)),-sdBoxK(q,vec3(2.0,20.0,2.0)));
+    r=opU(r,vec2(rise(band,q-vec3(0.0,0.9,0.0),u_hide,9.5),3.0));
   }
   // archers on the top platform
   if(u_arch>0.01){
@@ -91,7 +95,7 @@ vec2 map(vec3 p){
   vec2 res=vec2(g,0.0);
   if(u_fill>0.01) res=opU(res,vec2(max(p.y-(-2.0+1.98*clamp(u_fill,0.0,1.0)),sdBoxK(p-vec3(0.0,-1.0,2.7),vec3(40.0,1.05,1.52))),1.0));
   res=opU(res,castleWall(p));
-  res=opU(res,pForest(p,4.0,30.0,24.0,44.0));
+  res=opU(res,pForest(p-vec3(-34.0,0.0,20.0),4.0,8.0,-12.0,12.0));   // woods off to the left of the camp
   // defenders on the walkway
   vec3 dq=p-vec3(0.0,9.0,-1.8); dq.x-=2.6*clamp(floor(dq.x/2.6+0.5),-2.0,1.0);
   res=opU(res,pPerson(dq,u_def,0.15));

@@ -19,7 +19,7 @@ export default async ({ project }) => {
     c13 = C("and your soldiers", 1), c14 = C("the biggest"), c15 = C("congratulations");
   const BUILT = { frame: 1, build: 1, work: 0, fell: 1 };
   const HID = { ...BUILT, hide: 1 };
-  const FLAT = { ...HID, shed: 1, fill: 1 };
+  const FLAT = { ...HID, shed: 0, fill: 1 };
   p.compose(
     <frame width={1080} height={1920} layout="none">
       {/* hook: the castle wall, ditch, defenders, a ladder that falls short */}
