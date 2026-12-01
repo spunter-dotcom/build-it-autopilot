@@ -16,7 +16,7 @@ export default async ({ project }) => {
   const c1 = C("the wall is"), c2 = C("so you cut"), c2b = C("because a machine"), c3 = C("you build a"), c4 = C("then you stack"),
     c5 = C("but the defenders"), c6 = C("so you nail"), c7 = C("this is a siege"), c8 = C("but a deep"), c9 = C("so your workers"),
     c10 = C("now the ground"), c10b = C("so you put"), c11 = C("then the crews"), c11b = C("slowly the"), c12 = C("at the top"),
-    c13 = C("and your soldiers"), c14 = C("the biggest"), c15 = C("congratulations");
+    c13 = C("and your soldiers", 1), c14 = C("the biggest"), c15 = C("congratulations");
   const BUILT = { frame: 1, build: 1, work: 0, fell: 1 };
   const HID = { ...BUILT, hide: 1 };
   const FLAT = { ...HID, shed: 1, fill: 1 };
