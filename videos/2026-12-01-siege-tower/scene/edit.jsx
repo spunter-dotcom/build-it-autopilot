@@ -28,7 +28,7 @@ export default async ({ project }) => {
       <Scene t0={c1} t1={c2} set={{ lad: 1 }} anims={{ def: [[c1 + 1.5, 0], [c1 + 2.0, 1]], ang: [[c1, 0.6], [c2, 0.3]], dist: [[c1, 10], [c2, 12]], h: [[c1, 0], [c2, 1.5]], tx: [[c1, -7], [c2, -6]], ty: [[c1, 4.5], [c2, 5.5]], tz: [[c1, 0.5], [c2, 0.5]], lens: [[c1, 1.1], [c2, 1.1]] }} />
       {/* timbers cut at the siege camp */}
       <Scene t0={c2} t1={c2b} set={{ work: 1 }} anims={{ fell: [[c2 + 0.3, 0], [c2 + 1.6, 1]], ang: [[c2, 0.9], [c2b, 0.6]], dist: [[c2, 11], [c2b, 9]], h: [[c2, 3], [c2b, 2.5]], tx: [[c2, -6], [c2b, -6]], ty: [[c2, 1], [c2b, 1]], tz: [[c2, 13], [c2b, 13]] }} />
-      <Scene t0={c2b} t1={c3} set={{ work: 1, fell: 1 }} anims={{ ang: [[c2b, -0.3], [c3, -0.1]], dist: [[c2b, 22], [c3, 26]], h: [[c2b, 4], [c3, 6]], tx: [[c2b, -3], [c3, -3]], ty: [[c2b, 2], [c3, 3]], tz: [[c2b, 10], [c3, 10]] }} />
+      <Scene t0={c2b} t1={c3} set={{ work: 1, fell: 1 }} anims={{ ang: [[c2b, 0.8], [c3, 0.6]], dist: [[c2b, 22], [c3, 26]], h: [[c2b, 4], [c3, 6]], tx: [[c2b, -3], [c3, -3]], ty: [[c2b, 2], [c3, 3]], tz: [[c2b, 10], [c3, 10]] }} />
       {/* square frame on four wheels */}
       <Scene t0={c3} t1={c4} set={{ work: 1, fell: 1 }} anims={{ frame: [[c3 + 0.4, 0], [c3 + 1.4, 1]], ang: [[c3, 0.7], [c4, 0.35]], dist: [[c3, 10], [c4, 9]], h: [[c3, 2.5], [c4, 2]], ty: [[c3, 1], [c4, 1]], tz: [[c3, 14], [c4, 14]], lens: [[c3, 1.1], [c4, 1.1]] }} />
       {/* floor on floor, as tall as the wall */}
