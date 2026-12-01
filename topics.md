@@ -3,7 +3,6 @@
 ## Next (the producer takes the first unchecked one)
 Rewritten 2026-11-29 by the weekly analyst from the 2026-11-29 Metricool snapshot. Leads: food storage (ice house 1,295 views, 17.5% engagement), ships (Syracusia 2,728), siege (ballista 1,015, trebuchet 897) and castles (drawbridge 1,009). 5 resemble them, 2 are experiments (new families, marked).
 
-- [ ] Siege tower (rolling timber tower with hides against fire)
 - [ ] Roman merchant ship built shell-first with mortise-and-tenon planks
 - [ ] Mangonel (traction stone thrower pulled by a rope crew)
 - [ ] Covered battering ram (the "tortoise" shed on wheels)
@@ -14,6 +13,7 @@ Rewritten 2026-11-29 by the weekly analyst from the 2026-11-29 Metricool snapsho
 portcullis · charcoal clamp · pottery kiln · saw pit · ropewalk · warp-weighted loom · straw beehive (skep) · bread oven · smokehouse · weir · hand quern · rope-and-pulley hoist · wooden barrel · thatched roof · timber-frame house · stone fireplace and chimney · palisade fort
 
 ## Done
+- [x] 2026-12-01 Siege tower (rolling timber tower with hides against fire)
 - [x] 2026-11-30 Yakhchal (Persian desert ice house with a domed roof and shade wall)
 - [x] 2026-11-28 Lime kiln (Next was empty; taken from Ideas)
 - [x] 2026-11-27 Olive oil screw press (Next was empty; taken from Ideas)

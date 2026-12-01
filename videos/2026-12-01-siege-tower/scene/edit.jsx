@@ -19,7 +19,7 @@ export default async ({ project }) => {
     c13 = C("and your soldiers", 1), c14 = C("the biggest"), c15 = C("congratulations");
   const BUILT = { frame: 1, build: 1, work: 0, fell: 1 };
   const HID = { ...BUILT, hide: 1 };
-  const FLAT = { ...HID, shed: 0, fill: 1 };
+  const FLAT = { ...HID, shed: 0, fill: 1, fell: 0 };
   p.compose(
     <frame width={1080} height={1920} layout="none">
       {/* hook: the castle wall, ditch, defenders, a ladder that falls short */}
@@ -44,7 +44,7 @@ export default async ({ project }) => {
       {/* a deep ditch in the way */}
       <Scene t0={c8} t1={c9} set={{ ...HID }} anims={{ ang: [[c8, 1.25], [c8 + 2.4, 1.1]], dist: [[c8, 13], [c9, 11]], h: [[c8, 5], [c9, 4]], tx: [[c8, 0], [c9, 0]], ty: [[c8, -0.5], [c9, -0.5]], tz: [[c8, 3], [c9, 3]] }} />
       {/* covered shed, fill the ditch */}
-      <Scene t0={c9} t1={c10} set={{ ...HID }} anims={{ shed: [[c9 + 0.3, 0], [c9 + 1.2, 1]], fill: [[c9 + 2.6, 0], [c10 - 0.3, 1]], ang: [[c9, 0.95], [c10, 0.6]], dist: [[c9, 12], [c10, 13]], h: [[c9, 4], [c10, 5]], tx: [[c9, 3], [c10, 3]], ty: [[c9, 0], [c10, 0]], tz: [[c9, 4.5], [c10, 4.5]] }} />
+      <Scene t0={c9} t1={c10} set={{ ...HID }} anims={{ shed: [[c9 + 0.3, 0], [c9 + 1.2, 1]], fill: [[c9 + 2.6, 0], [c10 - 0.3, 1]], ang: [[c9, 0.95], [c10, 0.6]], dist: [[c9, 12], [c10, 13]], h: [[c9, 3], [c10, 3.5]], tx: [[c9, 3], [c10, 3]], ty: [[c9, -0.3], [c10, -0.3]], tz: [[c9, 3.5], [c10, 3.5]] }} />
       {/* flat ground */}
       <Scene t0={c10} t1={c10b} set={{ ...FLAT }} anims={{ ang: [[c10, -0.7], [c10b, -0.5]], dist: [[c10, 12], [c10b, 11]], h: [[c10, 2], [c10b, 1.5]], tx: [[c10, 0], [c10b, 0]], ty: [[c10, 0.5], [c10b, 0.5]], tz: [[c10, 4], [c10b, 4]] }} />
       {/* archers up top, soldiers climb inside */}
