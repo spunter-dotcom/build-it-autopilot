@@ -48,7 +48,7 @@ export default async ({ project }) => {
       {/* plank by plank, the shell rises */}
       <Scene t0={cPlank} t1={cShell} set={{ ...Y, keel: 1, stem: 1, work: 1 }} anims={{ planks: [[cPlank + 0.2, 0.15], [cShell - 0.3, 1]], ang: [[cPlank, 0.5], [cShell, 0.2]], dist: [[cPlank, 24], [cShell, 20]], h: [[cPlank, 5], [cShell, 7]], ty: [[cPlank, 1.5], [cShell, 1.5]] }} />
       {/* hero: an empty shell, no frames inside */}
-      <Scene t0={cShell} t1={cRibs} set={{ ...HULL }} anims={{ ang: [[cShell, -0.3], [cRibs, -0.6]], dist: [[cShell, 14], [cRibs, 16]], h: [[cShell, 12], [cRibs, 10]], ty: [[cShell, 1], [cRibs, 1]] }}>
+      <Scene t0={cShell} t1={cRibs} set={{ ...HULL }} anims={{ ang: [[cShell, -0.45], [cRibs, -0.75]], dist: [[cShell, 12], [cRibs, 13]], h: [[cShell, 7], [cRibs, 6.5]], ty: [[cShell, 1.5], [cRibs, 1.5]] }}>
         <Label s={cShell} t0={K("shell first")} t1={cRibs} text="SHELL-FIRST HULL" />
       </Scene>
       {/* ribs slipped inside */}

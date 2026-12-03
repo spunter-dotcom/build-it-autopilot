@@ -127,8 +127,9 @@ vec2 map(vec3 p){
     res=opU(res,pPerson(p-vec3(5.0,0.0,4.2),u_work,0.6));
     res=opU(res,pPerson(p-vec3(-16.0,0.0,2.5),0.0,0.8));
     res=opU(res,pPlank(p-vec3(4.0,0.12,6.5),vec3(2.6,0.1,0.45)));
-    res=opU(res,pTree(p-vec3(-12.0,0.0,14.0),5.0));
-    res=opU(res,pTree(p-vec3(10.0,0.0,16.0),5.5));
+    res=opU(res,pTree(p-vec3(-16.0,0.0,26.0),5.0));
+    res=opU(res,pTree(p-vec3(18.0,0.0,28.0),5.5));
+    if(u_planks>0.95) res=opU(res,pPerson(p-vec3(2.0,0.95,0.8),1.0,0.5));   // shipwright inside the finished shell
     qa=p-vec3(0.0,1.4,0.0);
     k=u_keel; st=u_stem; pl=u_planks; rb=u_ribs; s2=u_skin2; ld=u_lead; ma=u_mast; sa=u_sail; ru=u_rud; lo=u_load;
     jk=u_jars;
