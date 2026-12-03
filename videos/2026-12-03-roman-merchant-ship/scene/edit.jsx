@@ -62,7 +62,7 @@ export default async ({ project }) => {
       {/* two steering oars at the stern */}
       <Scene t0={cRud} t1={cLoad} set={{ ...HULL, ribs: 1, skin2: 1, lead: 1, mast: 1, sail: 1 }} anims={{ rud: [[K("steering") - 0.6, 0], [cLoad - 0.5, 1]], ang: [[cRud, -1.0], [cLoad, -0.75]], dist: [[cRud, 12], [cLoad, 10.5]], h: [[cRud, 2.5], [cLoad, 3]], tx: [[cRud, -11], [cLoad, -11]], ty: [[cRud, 2.5], [cLoad, 2.5]] }} />
       {/* amphorae loaded, three layers */}
-      <Scene t0={cLoad} t1={cBig} set={{ ...HULL, ribs: 1, skin2: 1, lead: 1, mast: 1, sail: 1, rud: 1, work: 1 }} anims={{ load: [[K("load"), 0], [cBig - 0.6, 1]], ang: [[cLoad, 0.25], [cBig, -0.15]], dist: [[cLoad, 9], [cBig, 8]], h: [[cLoad, 11], [cBig, 9]], tx: [[cLoad, -3], [cBig, 3]], ty: [[cLoad, 1], [cBig, 1]] }}>
+      <Scene t0={cLoad} t1={cBig} set={{ ...HULL, ribs: 1, skin2: 1, lead: 1, mast: 1, sail: 0, rud: 1, work: 1 }} anims={{ load: [[K("load"), 0], [cBig - 0.6, 1]], ang: [[cLoad, 0.25], [cBig, -0.15]], dist: [[cLoad, 9], [cBig, 8]], h: [[cLoad, 11], [cBig, 9]], tx: [[cLoad, -3], [cBig, 3]], ty: [[cLoad, 1], [cBig, 1]] }}>
         <Card s={cLoad} t0={K("each about")} t1={cBig} title="50 KG" sub="EACH AMPHORA" />
       </Scene>
       {/* the whole ship on the beach */}

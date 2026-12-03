@@ -49,7 +49,8 @@ vec2 ship(vec3 q, float keel, float stem, float planks, float ribs, float skin2,
     if(lead>0.01){
       float d=abs(solid-0.2)-0.025;
       d=max(d, q.y-0.9);
-      d=max(d, q.x-mix(-14.0,14.0,lead));
+      d=max(d, abs(q.x)-13.0);
+      d=max(d, q.x-mix(-13.0,13.0,lead));
       res=opU(res,vec2(d*0.8,7.0));
     }
     if(load>0.01){
