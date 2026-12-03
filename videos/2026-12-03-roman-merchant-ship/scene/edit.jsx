@@ -36,7 +36,7 @@ export default async ({ project }) => {
       {/* slots cut into the plank edge */}
       <Scene t0={cSlots} t1={cTen} set={{ ...J, ten: 0, pb: 0, pegs: 0, work: 1 }} anims={{ slots: [[K("cut"), 0], [cTen - 0.5, 1]], ang: [[cSlots, 0.45], [cTen, 0.2]], dist: [[cSlots, 3.2], [cTen, 2.6]], h: [[cSlots, 1.4], [cTen, 1.0]] }} />
       {/* tenons hammered in */}
-      <Scene t0={cTen} t1={cNext} set={{ ...J, pb: 0, pegs: 0, work: 1 }} anims={{ ten: [[cTen + 0.2, 0], [cNext - 0.3, 1]], ang: [[cTen, 0.2], [cNext, -0.2]], dist: [[cTen, 2.4], [cNext, 2.2]], h: [[cTen, 1.0], [cNext, 0.9]] }} />
+      <Scene t0={cTen} t1={cNext} set={{ ...J, pb: 0, pegs: 0, work: 1 }} anims={{ ten: [[cTen + 0.2, 0], [cNext - 0.3, 1]], ang: [[cTen, 0.2], [cNext, -0.2]], dist: [[cTen, 3.4], [cNext, 3.0]], h: [[cTen, 1.0], [cNext, 0.9]] }} />
       {/* next plank pressed down */}
       <Scene t0={cNext} t1={cDrill} set={{ ...J, pegs: 0 }} anims={{ pb: [[cNext + 0.3, 0], [cDrill - 0.6, 1]], ang: [[cNext, -0.3], [cDrill, 0.0]], dist: [[cNext, 3.0], [cDrill, 3.4]], h: [[cNext, 0.6], [cDrill, 0.7]] }} />
       {/* pegs through every tenon */}

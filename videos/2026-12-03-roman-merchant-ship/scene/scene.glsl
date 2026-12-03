@@ -2,7 +2,16 @@
 // Ship lies along x (bow at +x), about 27 units long plus posts. Local y = 0 is about 0.6 above the keel bottom.
 // Site 0: beach shipyard with a field of wine jars. Site 1: plank-joint close-up. Site 2: at sea.
 
-float hullSolid(vec3 q){ return sdEllipsoid(q-vec3(0.0,3.2,0.0), vec3(13.6,3.8,3.4)); }
+// Hull: an elliptical cross-section (yz) whose half-beam narrows toward the ends and whose bottom rises
+// a little toward bow and stern. 2D ellipse distance stays accurate (the 3D ellipsoid one did not).
+float hullSolid(vec3 q){
+  float t=clamp(q.x/13.6,-1.0,1.0);
+  float w=max(3.4*sqrt(1.0-t*t),0.05);
+  vec2 e=vec2(q.z,q.y-3.2-0.9*t*t);
+  vec2 r=vec2(w,3.8);
+  float k0=length(e/r), k1=length(e/(r*r));
+  return max(0.8*k0*(k0-1.0)/k1, abs(q.x)-13.8);
+}
 float sheerY(float x){ return 2.8+0.9*x*x/182.25; }
 
 vec2 ship(vec3 q, float keel, float stem, float planks, float ribs, float skin2, float lead,
@@ -129,7 +138,7 @@ vec2 map(vec3 p){
     res=opU(res,pBlock(p-vec3(1.0,0.45,0.0),vec3(0.12,0.45,0.25),3.0));
     res=opU(res,pPlank(p-vec3(0.0,0.1,-1.4),vec3(1.6,0.08,0.22)));
     res=opU(res,pPlank(p-vec3(0.0,0.26,-1.4),vec3(1.6,0.08,0.22)));
-    res=opU(res,pPerson(p-vec3(0.5,0.0,0.85),u_work,0.4));
+    res=opU(res,pPerson(p-vec3(2.0,0.0,0.7),u_work,0.4));
     res=opU(res,pTree(p-vec3(-4.0,0.0,-5.0),5.0));
     float cutR=max(-p.z, p.x-mix(-1.7,1.7,u_cut));      // region removed for the cutaway (front half)
     float A=sdRoundBox(p-vec3(0.0,1.05,0.0),vec3(1.5,0.15,0.05),0.01);
