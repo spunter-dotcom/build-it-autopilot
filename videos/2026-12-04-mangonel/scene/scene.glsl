@@ -1,5 +1,5 @@
 // scene.glsl: mangonel (traction trebuchet). One world (site 0).
-// Fortress wall along x at z=-40 (front face), 9 m tall. Army camp around the origin.
+// Fortress wall along x at z=-28 (front face), 9 m tall. Army camp around the origin.
 // Mangonel at the origin: pivot axle along x at (0,4,0); the arm swings in the yz plane and throws toward -z.
 // Arm angle phi: direction of the long end = (0, sin phi, cos phi). Rest: long end down and back (+z).
 // Pullers stand in front (z -4 .. -20) in 6 columns, pulling ropes tied to the short end.
@@ -92,16 +92,16 @@ vec2 machine(vec3 p){
 
 vec2 map(vec3 p){
   vec2 res=vec2(p.y,0.0);
-  res=opU(res,castleWall(p-vec3(0.0,0.0,-40.0)));
-  res=opU(res,pForest(p-vec3(36.0,0.0,0.0),4.0,9.0,-34.0,14.0));
+  res=opU(res,castleWall(p-vec3(0.0,0.0,-28.0)));
+  res=opU(res,pForest(p-vec3(30.0,0.0,0.0),4.0,7.0,-24.0,10.0));
   // tents and the camp
-  vec3 tq=vec3(abs(p.x)-9.0,p.y,p.z-7.0);
+  vec3 tq=vec3(abs(p.x)-7.5,p.y,p.z+3.0);
   res=opU(res,pRoof(tq,2.6,1.6,2.0,9.0));
-  vec3 tq2=vec3(abs(p.x)-13.0,p.y,p.z-1.0); tq2.xz=rot(1.5708)*tq2.xz;
+  vec3 tq2=vec3(abs(p.x)-11.5,p.y,p.z+8.0); tq2.xz=rot(1.5708)*tq2.xz;
   res=opU(res,pRoof(tq2,2.6,1.6,2.0,9.0));
-  res=opU(res,pPerson(p-vec3(7.0,0.0,4.5),0.0,0.15));
-  res=opU(res,pPerson(p-vec3(-7.5,0.0,5.0),0.0,0.55));
-  res=opU(res,pPerson(p-vec3(-11.0,0.0,3.5),0.0,0.75));
+  res=opU(res,pPerson(p-vec3(7.5,0.0,-0.8),0.0,0.15));
+  res=opU(res,pPerson(p-vec3(-7.0,0.0,-0.6),0.0,0.55));
+  res=opU(res,pPerson(p-vec3(-10.0,0.0,-5.5),0.0,0.75));
   // the soldier who throws a rock by hand
   res=opU(res,pPerson(p-vec3(5.0,0.0,-5.0),step(0.01,u_toss)*(1.0-step(0.99,u_toss)),0.35));
   if(u_toss>0.01){
@@ -114,7 +114,7 @@ vec2 map(vec3 p){
   // the stone in flight
   if(u_fly>0.01){
     float f=u_fly;
-    vec3 sp=mix(vec3(0.0,10.0,-3.0),vec3(0.0,0.4,-78.0),f)+vec3(0.0,26.0*4.0*f*(1.0-f)*(1.0-0.15*f),0.0);
+    vec3 sp=mix(vec3(0.0,10.0,-3.0),vec3(0.0,0.4,-52.0),f)+vec3(0.0,20.0*4.0*f*(1.0-f),0.0);
     res=opU(res,pRock(p-sp,0.35));
   }
   // pull crew: 6 columns (x = -2.5..2.5), rows from z=-3.5 backwards, revealed one by one (u_crew = number shown)
@@ -123,7 +123,7 @@ vec2 map(vec3 p){
     vec2 c; vec3 q=cellXZ(c0,1.0,c);
     float col=c.x+3.0, row=-c.y-4.0;
     bool inside=col>=0.0 && col<=5.0 && row>=0.0 && row<=16.0;
-    if(col>=-1.0 && col<=6.0 && row>=-1.0 && row<=17.0) res.x=min(res.x,cellBound(q,1.0));
+    if(p.y<1.8 && col>=-1.0 && col<=6.0 && row>=-1.0 && row<=17.0) res.x=min(res.x,cellBound(q,1.0));
     float idx=row*6.0+col;
     if(inside && idx<u_crew-0.5){
       res=opU(res,pPerson(q-vec3(0.0,0.0,0.0),u_pull,0.2+0.07*mod(idx,9.0)));

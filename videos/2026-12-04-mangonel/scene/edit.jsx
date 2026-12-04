@@ -24,9 +24,9 @@ export default async ({ project }) => {
   p.compose(
     <frame width={1080} height={1920} layout="none">
       {/* Hook: the fortress wall seen from the camp */}
-      <Scene t0={0} t1={c1} set={{ ty: 5, tz: -40 }} anims={{ ang: [[0, 0.3], [c1, 0.12]], dist: [[0, 34], [c1, 24]], h: [[0, 1.5], [c1, 0.5]] }} />
+      <Scene t0={0} t1={c1} set={{ ty: 5, tz: -28 }} anims={{ ang: [[0, 0.3], [c1, 0.12]], dist: [[0, 26], [c1, 18]], h: [[0, 1.5], [c1, 0.5]] }} />
       {/* Army camp; one soldier throws a rock a few metres */}
-      <Scene t0={c1} t1={c2} set={{ tx: 3, ty: 1.2, tz: -3 }} anims={{ toss: [[K("throw a rock") - 0.2, 0], [K("few") + 0.3, 1]], ang: [[c1, 1.0], [c2, 0.55]], dist: [[c1, 15], [c2, 11]], h: [[c1, 3], [c2, 2]] }} />
+      <Scene t0={c1} t1={c2} set={{ tx: 3, ty: 1.2, tz: -6 }} anims={{ toss: [[K("throw a rock") - 0.2, 0], [K("few") + 0.3, 1]], ang: [[c1, 0.6], [c2, 0.3]], dist: [[c1, 14], [c2, 10]], h: [[c1, 3], [c2, 1.5]] }} />
       {/* Frame rises, beam drops on as a balanced seesaw */}
       <Scene t0={c2} t1={c3} set={{ ty: 3, tz: 0 }} anims={{ frame: [[K("long wooden"), 0], [K("balance"), 1]], beam: [[K("balance"), 0], [K("like a"), 1]], ang: [[c2, 0.9], [c3, 1.3]], dist: [[c2, 15], [c3, 12]], h: [[c2, 3], [c3, 1.5]] }} />
       {/* Seesaw bobs, then the pivot moves */}
@@ -57,7 +57,7 @@ export default async ({ project }) => {
       {/* Everyone takes the strain */}
       <Scene t0={c12} t1={c13} set={{ ...FULL, tx: 0, ty: 2, tz: -8 }} anims={{ pull: [[c12, 0], [K("pulls"), 1]], ang: [[c12, 2.5], [c13, 2.3]], dist: [[c12, 22], [c13, 19]], h: [[c12, 7], [c13, 5]] }} />
       {/* Launch and flight over the wall */}
-      <Scene t0={c13} t1={c14} set={{ ...FULL, pull: 1 }} anims={{ swing: [[tSnap - 0.2, 0], [tSnap + 0.5, 1]], fly: [[tSnap + 0.45, 0], [K("the wall") + 0.6, 1]], tz: [[c13, -3], [tSnap + 0.6, -6], [K("the wall") + 0.6, -55]], ty: [[c13, 5], [tSnap + 0.6, 8], [K("the wall"), 8]], ang: [[c13, 1.15], [c14, 1.3]], dist: [[c13, 26], [tSnap + 0.6, 34], [c14, 52]], h: [[c13, 1], [c14, 6]] }}>
+      <Scene t0={c13} t1={c14} set={{ ...FULL, pull: 1 }} anims={{ swing: [[tSnap - 0.2, 0], [tSnap + 0.5, 1]], fly: [[tSnap + 0.45, 0], [K("the wall") + 0.6, 1]], tz: [[c13, -3], [tSnap + 0.6, -6], [K("the wall") + 0.6, -40]], ty: [[c13, 5], [tSnap + 0.6, 8], [K("the wall"), 8]], ang: [[c13, 1.15], [c14, 1.3]], dist: [[c13, 26], [tSnap + 0.6, 34], [c14, 44]], h: [[c13, 1], [c14, 6]] }}>
         <Card s={c13} t0={K("about") } t1={c14} title="80 M" sub="ABOUT 80 METRES" />
       </Scene>
       {/* History: China */}
