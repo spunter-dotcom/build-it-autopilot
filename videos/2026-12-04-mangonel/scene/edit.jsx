@@ -57,8 +57,8 @@ export default async ({ project }) => {
       {/* Everyone takes the strain */}
       <Scene t0={c12} t1={c13} set={{ ...FULL, tx: 0, ty: 2, tz: -8 }} anims={{ pull: [[c12, 0], [K("pulls"), 1]], ang: [[c12, 2.5], [c13, 2.3]], dist: [[c12, 22], [c13, 19]], h: [[c12, 7], [c13, 5]] }} />
       {/* Launch and flight over the wall */}
-      <Scene t0={c13} t1={c14} set={{ ...FULL, pull: 1 }} anims={{ swing: [[tSnap - 0.2, 0], [tSnap + 0.5, 1]], fly: [[tSnap + 0.45, 0], [K("the wall") + 0.6, 1]], tz: [[c13, -3], [tSnap + 0.6, -5], [K("the wall") + 0.6, -32]], ty: [[c13, 5], [tSnap + 0.6, 9], [K("about"), 14], [K("the wall") + 0.6, 4]], ang: [[c13, -1.15], [c14, -1.35]], dist: [[c13, 24], [tSnap + 0.6, 28], [c14, 30]], h: [[c13, 1], [c14, 3]] }}>
-        <Card s={c13} t0={K("about") } t1={c14} title="80 M" sub="ABOUT 80 METRES" />
+      <Scene t0={c13} t1={c14} set={{ ...FULL, pull: 1 }} anims={{ swing: [[tSnap - 0.2, 0], [tSnap + 0.5, 1]], fly: [[tSnap + 0.45, 0], [K("the wall") + 0.6, 1]], tz: [[c13, -3], [tSnap + 0.6, -5], [K("the wall") + 0.6, -32]], ty: [[c13, 5], [tSnap + 0.6, 9], [K("about"), 18], [K("the wall") + 0.6, 6]], ang: [[c13, -1.15], [c14, -1.35]], dist: [[c13, 24], [tSnap + 0.6, 28], [c14, 30]], h: [[c13, 1], [c14, 3]] }}>
+        <Card s={c13} t0={K("about") } t1={c14} title="80 M" sub="ABOUT 80 METRES" y={1450} />
       </Scene>
       {/* History: China */}
       <Scene t0={c14} t1={c15} set={{ ...FULL, ty: 3.5, tz: -1 }} anims={{ ang: [[c14, 0.55], [c15, 1.2]], dist: [[c14, 17], [c15, 15]], h: [[c14, 3], [c15, 2]] }}>
