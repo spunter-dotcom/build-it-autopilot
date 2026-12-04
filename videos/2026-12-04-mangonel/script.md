@@ -1,0 +1,5 @@
+# Mangonel
+
+Hook arm: B (question). Mode: schedule.
+
+How do you throw a stone over a fortress wall? Your army is camped outside, and your arms can only throw a rock a few metres. So you cut a long wooden beam and balance it on a tall frame, like a seesaw. But a seesaw just bobs up and down. So you move the pivot: three quarters of the beam on one side, one quarter on the other. Now a short tug on the small end whips the long end high and fast. This is the throwing arm. But one person can't tug hard enough. So you tie ropes to the short end, and call your friends. Six pullers. Then forty. Then a hundred. But the stone just tumbles off the tip. So you hang a leather sling from the end of the arm, with one loop on a hook. As the arm swings up, the loop slips free and the sling flings the stone. This is the sling. Now everyone pulls together. The arm snaps up, the sling opens, and a stone sails about eighty metres, over the wall. Chinese writers described this machine more than two thousand years ago. Later it spread west, to Byzantium and Europe. Congratulations. You have built a mangonel.
