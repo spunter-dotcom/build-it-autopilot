@@ -31,13 +31,11 @@ vec2 cityWall(vec3 p){
 vec2 defenders(vec3 p){
   // on the wall walk (y=9) behind the merlons, at z=-21
   vec3 q=p-vec3(0.0,9.0,-21.2);
-  float bb=sdBoxK(q-vec3(0.0,0.8,0.0),vec3(8.0,1.0,0.8));
+  float bb=sdBoxK(q-vec3(0.0,0.8,0.0),vec3(3.0,1.0,0.8));
   if(bb>0.5) return vec2(bb,0.0);
-  vec2 r=pPerson(q-vec3(-2.1,0.0,0.0),1.0,0.15);
-  r=opU(r,pPerson(q-vec3(-0.7,0.0,0.0),u_def,0.35));
-  r=opU(r,pPerson(q-vec3(0.7,0.0,0.0),1.0,0.55));
-  r=opU(r,pPerson(q-vec3(2.1,0.0,0.0),u_def,0.75));
-  r=opU(r,pPerson(q-vec3(5.6,0.0,0.0),0.0,0.25));
+  float k=clamp(floor((q.x+2.1)/1.4+0.5),0.0,3.0);
+  float pose=mod(k,2.0)>0.5 ? u_def : 1.0;
+  vec2 r=pPerson(q-vec3(-2.1+1.4*k,0.0,0.0),pose,0.15+0.2*k);
   return r;
 }
 
@@ -78,13 +76,14 @@ vec2 shed(vec3 p){
     r=opU(r,vec2(rise(d,s,u_posts,2.45),3.0));
   }
   // sloping roof of thick planks (ridge along z), dropped on; hides cover it later
-  if(u_roof>0.01){
+  float rb=sdBoxK(s-vec3(0.0,3.2,0.0),vec3(2.1,0.95,3.3));
+  if(u_roof>0.999 && (u_hides<0.01 || u_hides>0.999) && rb>0.3) r.x=min(r.x,rb);
+  else if(u_roof>0.01){
     vec3 q=drop(s-vec3(0.0,2.42,0.0),u_roof);
     vec3 qr=vec3(q.z,q.y,q.x);
     vec2 rf=pRoof(qr,6.0,1.75,1.3,3.0);
     // plank seams
-    rf.x+=0.01*step(0.85,fract(q.z*2.2));
-    float hide=clamp(u_hides,0.0,1.0);
+        float hide=clamp(u_hides,0.0,1.0);
     if(hide>0.01){
       vec3 h=drop(q,hide);
       vec2 hr=pRoof(vec3(h.z,h.y+0.04,h.x),6.25,1.9,1.4,9.6);
@@ -102,7 +101,9 @@ vec2 shed(vec3 p){
     }
   }
   // wheels: axle along x
-  if(u_wheels>0.01){
+  float wb=sdBoxK(vec3(abs(p.x)-1.55,p.y-0.55,p.z),vec3(0.2,0.6,2.65));
+  if(u_wheels>0.999 && wb>0.3) r.x=min(r.x,wb);
+  else if(u_wheels>0.01){
     vec3 w=drop(p,u_wheels);
     vec3 q=vec3(abs(w.x)-1.55,w.y-0.55,abs(w.z)-2.0);
     float spin=-(u_sz+16.5)/0.55;
