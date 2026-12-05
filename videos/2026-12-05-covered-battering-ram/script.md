@@ -1,0 +1,5 @@
+# Covered battering ram
+
+Hook arm: A (statement). Mode: schedule.
+
+Your army needs to break down a city gate. But the wall is solid stone, and there is no gunpowder. So you cut down a tall tree and strip it into one heavy trunk. You and your friends lift it, run, and slam it into the gate. Thud. But the defenders on the wall rain arrows and rocks on your heads. So you build a wooden shed: four strong posts and a sloping roof of thick planks. But you can't run with a trunk inside a shed. So you hang the trunk from the roof beam on chains. Now you just pull it back and let it swing. Bang. Bang. Bang. This is the battering ram. But a wooden tip just splinters. So you cap it with iron, sometimes shaped like a ram's head. But the shed is stuck where you built it. So you put it on wheels and push it to the gate, slowly, like a tortoise. This is the tortoise. But then come fire arrows. So you cover the roof with damp animal skins, so the flames can't catch. Defenders drop mattresses and hooks, but you keep swinging. Rams like this smashed walls for over fifteen hundred years. Congratulations. You have built a covered battering ram.
