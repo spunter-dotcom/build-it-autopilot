@@ -51,7 +51,7 @@ vec2 missiles(vec3 p, float k, float fire){
     vec3 b=vec3(-1.6+fi*0.8,0.2+fire*2.3,-15.5-0.7*mod(fi,3.0));
     vec3 c=mix(a,b,t)+vec3(0.0,1.2*sin(3.1416*t),0.0);
     vec3 dir=normalize(b-a+vec3(0.0,1.2*3.1416*cos(3.1416*t),0.0));
-    if(fire<0.5 && mod(fi,2.0)>0.5) r=opU(r,pRock(p-c,0.18));
+    if(fire<0.5 && mod(fi,2.0)>0.5) r=opU(r,vec2(sdSphere(p-c,0.18),2.0));
     else {
       r=opU(r,vec2(sdCapsule(p,c-0.55*dir,c+0.2*dir,0.025),3.0));
       if(fire>0.5) r=opU(r,vec2(sdSphere(p-c-0.2*dir,0.11),14.0));
@@ -81,7 +81,7 @@ vec2 shed(vec3 p){
   else if(u_roof>0.01){
     vec3 q=drop(s-vec3(0.0,2.42,0.0),u_roof);
     vec3 qr=vec3(q.z,q.y,q.x);
-    vec2 rf=pRoof(qr,6.0,1.75,1.3,3.0);
+    vec2 rf=u_hides>0.999 ? vec2(1e3,3.0) : pRoof(qr,6.0,1.75,1.3,3.0);
     // plank seams
         float hide=clamp(u_hides,0.0,1.0);
     if(hide>0.01){
@@ -110,8 +110,10 @@ vec2 shed(vec3 p){
     vec3 wq=vec3(q.z,q.y,q.x); wq.xy=rot(spin)*wq.xy;
     r=opU(r,pWheel(wq,0.5,0.06,0.18,6.0,3.0));
   }
-  // the ram: trunk hanging on chains, swinging along z
-  {
+  // the ram: trunk hanging on chains, swinging along z (own bound)
+  float ramb=sdBoxK(p-vec3(0.0,1.45,-0.5),vec3(0.75,1.45,4.2));
+  if(ramb>0.3 && (u_iron<0.01 || u_iron>0.999)) r.x=min(r.x,ramb);
+  else {
     float hang=clamp(u_hang,0.0,1.0);
     float dz=u_sw+u_auto*0.55*sin(u_time*7.0);
     float y=mix(0.32,1.35,hang)+0.12*dz*dz*hang;

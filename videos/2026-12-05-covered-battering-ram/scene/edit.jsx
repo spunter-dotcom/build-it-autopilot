@@ -74,7 +74,7 @@ export default async ({ project }) => {
         <Card s={c19} t0={c19 + 0.3} t1={c20} title="1,500+ YEARS" sub="OF RAMS AGAINST WALLS" />
       </Scene>
       {/* Hero: final blow, the gate gives way */}
-      <Scene t0={c20} t1={DUR} set={{ ...SHED, iron: 1, wheels: 1, hides: 1, pull: 1, tx: 0, ty: 2, tz: -17 }} anims={{ auto: [[c20, 1], [tB - 0.9, 0]], sw: [[tB - 0.7, 0], [tB - 0.25, 0.8], [tB + 0.1, -0.9], [tB + 0.8, 0]], break: [[tB + 0.05, 0], [tB + 0.9, 1]], ang: [[c20, 0.85], [DUR, 0.5]], dist: [[c20, 14], [DUR, 18]], h: [[c20, 2.5], [DUR, 4]] }}>
+      <Scene t0={c20} t1={DUR} set={{ ...SHED, iron: 1, wheels: 1, hides: 1, pull: 1, tx: 0, ty: 2.2, tz: -18 }} anims={{ auto: [[c20, 1], [tB - 0.9, 0]], sw: [[tB - 0.7, 0], [tB - 0.25, 0.8], [tB + 0.1, -0.9], [tB + 0.8, 0]], break: [[tB + 0.05, 0], [tB + 0.9, 1]], ang: [[c20, 0.6], [DUR, 0.4]], dist: [[c20, 15], [DUR, 19]], h: [[c20, 5], [DUR, 6.5]] }}>
         <Label s={c20} t0={tB} t1={DUR} text="COVERED BATTERING RAM" size={50} />
       </Scene>
       <Captions />
