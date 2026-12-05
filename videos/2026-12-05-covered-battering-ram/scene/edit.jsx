@@ -25,7 +25,7 @@ export default async ({ project }) => {
     c10 = C("this is the battering"), c11 = C("but a wooden"), c12 = C("so you cap"), c13 = C("but the shed"),
     c14 = C("so you put"), c15 = C("this is the tortoise"), c16 = C("but then come"), c17 = C("so you cover"),
     c18 = C("defenders drop"), c19 = C("rams like"), c20 = C("congratulations");
-  const b0 = K("bang", 0), b1 = K("bang", 1), b2 = K("bang", 2), tB = K("built");
+  const b0 = K("bang", 0), b1 = K("bang", 1), b2 = K("bang", 2), tB = K("built", 1);
   const sz0 = -6, sz1 = -16;
   p.compose(
     <frame width={1080} height={1920} layout="none">
