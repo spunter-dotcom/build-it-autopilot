@@ -44,11 +44,11 @@ vec2 missiles(vec3 p, float k, float fire){
   vec2 r=vec2(1e3,0.0);
   float bb=sdBoxK(p-vec3(0.0,5.5,-17.0),vec3(4.0,5.0,5.0));
   if(bb>0.5) return vec2(bb,0.0);
-  for(int i=0;i<3;i++){
+  for(int i=0;i<2;i++){
     float fi=float(i);
     float t=fract(u_time*0.9+fi*0.37);
-    vec3 a=vec3(-1.5+fi*1.5,9.6,-20.8);
-    vec3 b=vec3(-1.0+fi*1.0,0.2+fire*2.3,-15.5-0.7*fi);
+    vec3 a=vec3(-1.2+fi*2.4,9.6,-20.8);
+    vec3 b=vec3(-0.6+fi*1.2,0.2+fire*2.3,-15.5-0.7*fi);
     vec3 c=mix(a,b,t)+vec3(0.0,1.2*sin(3.1416*t),0.0);
     vec3 dir=normalize(b-a+vec3(0.0,1.2*3.1416*cos(3.1416*t),0.0));
     if(fire<0.5 && mod(fi,2.0)>0.5) r=opU(r,vec2(sdSphere(p-c,0.18),2.0));
@@ -77,26 +77,19 @@ vec2 shed(vec3 p){
   }
   // sloping roof of thick planks (ridge along z), dropped on; hides cover it later
   float rb=sdBoxK(s-vec3(0.0,3.2,0.0),vec3(2.1,0.95,3.3));
-  if(u_roof>0.999 && (u_hides<0.01 || u_hides>0.999) && rb>0.3) r.x=min(r.x,rb);
+  if(u_roof>0.999 && rb>0.3) r.x=min(r.x,rb);
   else if(u_roof>0.01){
     vec3 q=drop(s-vec3(0.0,2.42,0.0),u_roof);
     vec3 qr=vec3(q.z,q.y,q.x);
-    vec2 rf=u_hides>0.999 ? vec2(1e3,3.0) : pRoof(qr,6.0,1.75,1.3,3.0);
-    // plank seams
-        float hide=clamp(u_hides,0.0,1.0);
-    if(hide>0.01){
-      vec3 h=drop(q,hide);
-      vec2 hr=pRoof(vec3(h.z,h.y+0.04,h.x),6.25,1.9,1.4,9.6);
-      rf=opU(rf,hr);
-    }
+    vec2 rf=pRoof(qr,6.0,1.75,1.3,3.0);
+    // damp hides spread over the roof from the back (+z) to the front as u_hides goes 0 -> 1
+    float cov=step(3.1-6.3*clamp(u_hides,0.0,1.0),q.z);
+    rf.x-=0.05*cov; rf.y=mix(3.0,9.6,cov);
     r=opU(r,rf);
     // flames on the bare roof
     if(u_flame>0.01){
-      vec3 f=vec3(q.x,q.y,q.z);
-      float fl=1e3;
-      fl=min(fl,sdEllipsoid(f-vec3(0.55,0.95,-1.2),vec3(0.2,0.45*u_flame,0.2)));
-      fl=min(fl,sdEllipsoid(f-vec3(-0.7,0.8,0.9),vec3(0.18,0.4*u_flame,0.18)));
-      r=opU(r,vec2(fl,14.0));
+      vec3 f=vec3(abs(q.x)-0.6,q.y-0.85,abs(q.z+0.2)-1.1);
+      r=opU(r,vec2(sdEllipsoid(f,vec3(0.2,0.45*u_flame,0.2)),14.0));
     }
   }
   // wheels: axle along x
@@ -120,11 +113,11 @@ vec2 shed(vec3 p){
     if(u_tlog>0.01){
       r=opU(r,vec2(sdCapsule(p,a,b,0.24),3.0));
       if(hang>0.01){
-        for(int i=0;i<2;i++){
-          float z=i==0?1.4:-1.4;
-          vec3 top=vec3(0.0,2.42+wl,z), bot=vec3(0.0,y+wl+0.2,z+dz*hang);
-          r=opU(r,vec2(sdCapsule(p,mix(bot,top,1.0-hang),bot,0.035),7.0));
-        }
+        // two chains, mirrored about the swinging trunk's middle
+        float zc=0.5*dz*hang;
+        vec3 cq=vec3(p.x,p.y,abs(p.z-zc));
+        vec3 top=vec3(0.0,2.42+wl,1.4-0.5*dz*hang), bot=vec3(0.0,y+wl+0.2,1.4+0.5*dz*hang);
+        r=opU(r,vec2(sdCapsule(cq,mix(bot,top,1.0-hang),bot,0.035),7.0));
       }
       // iron cap shaped like a ram's head, dropped onto the tip
       if(u_iron>0.01){
@@ -136,12 +129,9 @@ vec2 shed(vec3 p){
       }
       // splinters flying off the bare tip
       if(u_chips>0.01 && u_chips<0.99){
-        for(int i=0;i<2;i++){
-          float fi=float(i);
-          vec3 c=b+vec3((fi-0.5)*0.8,0.1+0.8*sin(3.1416*u_chips)+0.2*fi*u_chips,0.6*u_chips+0.2)*vec3(u_chips,1.0,1.0);
-          vec3 cq=p-c; cq.xy=rot(fi+u_chips*6.0)*cq.xy;
-          r=opU(r,pPlank(cq,vec3(0.03,0.12,0.03)));
-        }
+        vec3 cq=p-b-vec3(0.0,0.1+0.8*sin(3.1416*u_chips),0.6*u_chips+0.2);
+        cq.x=abs(cq.x)-0.4*u_chips; cq.xy=rot(u_chips*6.0)*cq.xy;
+        r=opU(r,pPlank(cq,vec3(0.03,0.12,0.03)));
       }
     }
   }
@@ -171,7 +161,7 @@ vec2 map(vec3 p){
     res=opU(res,vec2(tr,3.0));
     float k=1.0-clamp(u_strip,0.0,1.0);
     if(k>0.01){
-      float can=smin(sdSphere(q-vec3(0.0,6.8,0.0),2.0*k),sdSphere(q-vec3(0.0,8.2,0.0),1.4*k),0.4);
+      float can=sdEllipsoid(q-vec3(0.0,7.2,0.0),vec3(1.9,2.4,1.9)*k);
       res=opU(res,vec2(can,11.0));
     }
     if(u_strip<0.99) res=opU(res,pPerson(p-vec3(9.0,0.0,-4.6),u_axe,0.3));
