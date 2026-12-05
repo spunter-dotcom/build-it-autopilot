@@ -44,11 +44,11 @@ vec2 missiles(vec3 p, float k, float fire){
   vec2 r=vec2(1e3,0.0);
   float bb=sdBoxK(p-vec3(0.0,5.5,-17.0),vec3(4.0,5.0,5.0));
   if(bb>0.5) return vec2(bb,0.0);
-  for(int i=0;i<5;i++){
+  for(int i=0;i<3;i++){
     float fi=float(i);
-    float t=fract(u_time*0.9+fi*0.23);
-    vec3 a=vec3(-2.0+fi*1.0,9.6,-20.8);
-    vec3 b=vec3(-1.6+fi*0.8,0.2+fire*2.3,-15.5-0.7*mod(fi,3.0));
+    float t=fract(u_time*0.9+fi*0.37);
+    vec3 a=vec3(-1.5+fi*1.5,9.6,-20.8);
+    vec3 b=vec3(-1.0+fi*1.0,0.2+fire*2.3,-15.5-0.7*fi);
     vec3 c=mix(a,b,t)+vec3(0.0,1.2*sin(3.1416*t),0.0);
     vec3 dir=normalize(b-a+vec3(0.0,1.2*3.1416*cos(3.1416*t),0.0));
     if(fire<0.5 && mod(fi,2.0)>0.5) r=opU(r,vec2(sdSphere(p-c,0.18),2.0));
@@ -96,7 +96,6 @@ vec2 shed(vec3 p){
       float fl=1e3;
       fl=min(fl,sdEllipsoid(f-vec3(0.55,0.95,-1.2),vec3(0.2,0.45*u_flame,0.2)));
       fl=min(fl,sdEllipsoid(f-vec3(-0.7,0.8,0.9),vec3(0.18,0.4*u_flame,0.18)));
-      fl=min(fl,sdEllipsoid(f-vec3(0.3,1.1,1.8),vec3(0.16,0.35*u_flame,0.16)));
       r=opU(r,vec2(fl,14.0));
     }
   }
@@ -137,9 +136,9 @@ vec2 shed(vec3 p){
       }
       // splinters flying off the bare tip
       if(u_chips>0.01 && u_chips<0.99){
-        for(int i=0;i<4;i++){
+        for(int i=0;i<2;i++){
           float fi=float(i);
-          vec3 c=b+vec3((fi-1.5)*0.5,0.1+0.8*sin(3.1416*u_chips)+0.2*fi*u_chips,0.6*u_chips+0.2)*vec3(u_chips,1.0,1.0);
+          vec3 c=b+vec3((fi-0.5)*0.8,0.1+0.8*sin(3.1416*u_chips)+0.2*fi*u_chips,0.6*u_chips+0.2)*vec3(u_chips,1.0,1.0);
           vec3 cq=p-c; cq.xy=rot(fi+u_chips*6.0)*cq.xy;
           r=opU(r,pPlank(cq,vec3(0.03,0.12,0.03)));
         }
@@ -164,10 +163,6 @@ vec2 map(vec3 p){
   vec2 res=vec2(p.y,0.0);
   res=opU(res,cityWall(p-vec3(0.0,0.0,-20.0)));
   res=opU(res,defenders(p));
-  res=opU(res,pForest(p-vec3(26.0,0.0,0.0),4.0,7.0,-14.0,14.0));
-  // camp tents behind the army
-  vec3 tq=vec3(abs(p.x)-7.0,p.y,p.z-6.0);
-  res=opU(res,pRoof(tq,2.6,1.6,2.0,9.0));
   // the standing tree, felled and stripped (x=10, z=-6, falls toward +x)
   if(u_tree>0.01){
     vec3 q=p-vec3(10.0,0.0,-6.0);
