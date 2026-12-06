@@ -1,8 +1,13 @@
 # Topics
 
 ## Next (the producer takes the first unchecked one)
-Rewritten 2026-11-29 by the weekly analyst from the 2026-11-29 Metricool snapshot. Leads: food storage (ice house 1,295 views, 17.5% engagement), ships (Syracusia 2,728), siege (ballista 1,015, trebuchet 897) and castles (drawbridge 1,009). 5 resemble them, 2 are experiments (new families, marked).
+Rewritten 2026-12-06 by the weekly analyst from the 2026-12-06 Metricool snapshot. Leads: food storage (ice house 1,299 and yakhchal 1,201 views, median engagement 14.2%), siege (siege tower 1,111, ballista 1,015, trebuchet 905), castles (drawbridge 1,092) and ships (Syracusia 2,744). 5 resemble them, 2 are experiments (new families, marked). Use 2 naming beats (rule 5).
 
+- [ ] Inca qollqa (hillside storehouses that kept the empire's food dry and cool)
+- [ ] Siege mine (tunnelling under a castle wall on timber props, then burning them)
+- [ ] Chinese junk with watertight bulkhead compartments
+- [ ] Motte-and-bailey castle (earth mound, timber keep and palisade)
+- [ ] Roman horreum (raised-floor granary)
 - [ ] Horse-powered mill (experiment: animal-power family)
 - [ ] Fire beacon tower chain (experiment: signalling family)
 
