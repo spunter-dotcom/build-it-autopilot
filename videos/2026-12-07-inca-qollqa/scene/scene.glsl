@@ -113,13 +113,20 @@ vec2 map(vec3 p){
       cr=sdEllipsoid(q-vec3(0.0,r*0.8,0.0),vec3(r,r*1.1,r));
     }
     res=opU(res,vec2(fieldBox>0.5 ? fieldBox : min(cr,fb),u_die>0.5 ? 1.0 : 11.0));
+    // valley props inside one bounding box, so rays on the hill skip them
+    float valBox=sdRoundBox(p-vec3(4.5,3.0,5.0),vec3(16.5,3.0,9.5),0.0);
+    if(valBox>0.5) res=opU(res,vec2(valBox,0.0));
+    else {
     res=opU(res,pPerson(p-vec3(-3.0,0.0,6.5),0.6,0.2));
     res=opU(res,pPerson(p-vec3(-9.0,0.0,10.0),0.3,0.6));
+    res=opU(res,pTree(p-vec3(17.0,0.0,6.0),4.0));
+    res=opU(res,pTree(p-vec3(18.5,0.0,-2.0),3.6));
     if(u_heap>0.01){
       vec3 hp=p-vec3(6.5,0.0,5.0);
       float hh=0.7*clamp(u_heap,0.0,1.0)*(1.0-0.45*clamp(u_rot,0.0,1.0));
       res=opU(res,vec2(sdEllipsoid(hp,vec3(1.3,hh,1.0))+0.03*noise2(hp.xz*6.0),u_rot>0.5 ? 15.0 : 14.0));
       if(u_rot>0.01) res=opU(res,vec2(max(sdRoundBox(hp,vec3(2.2*u_rot,0.025,1.7*u_rot),0.0),-sdEllipsoid(hp,vec3(1.3,0.7,1.0))),8.0));
+    }
     }
     // carriers walking up the hill with sacks
     if(u_carry>0.01){
@@ -132,8 +139,6 @@ vec2 map(vec3 p){
         res=opU(res,vec2(sdEllipsoid(cp-vec3(0.0,1.55,0.0),vec3(0.3,0.22,0.26)),13.0));
       }
     }
-    res=opU(res,pTree(p-vec3(17.0,0.0,6.0),4.0));
-    res=opU(res,pTree(p-vec3(18.5,0.0,-2.0),3.6));
   } else {
     // ---- site 1: high plain, potatoes spread on the ground ----
     vec3 fp=p;
