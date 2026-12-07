@@ -18,9 +18,9 @@ export default async ({ project }) => {
   const c10 = C("then you thatch"), c11 = C("but fresh potatoes"), c12 = C("so you leave"), c13 = C("and stomp"), c14 = C("you layer");
   const c15 = C("and pour"), c16 = C("dried potatoes"), c17 = C("near cochabamba"), c18 = C("and when the"), c19 = C("congratulations");
   const field = { tx: -5, ty: 0.3, tz: 8 };
-  const pair = { tx: 2.25, ty: 7.2, tz: -26 };
+  const pair = { tx: 2.75, ty: 7.2, tz: -26 };
   const R = { tx: 0, ty: 7.1, tz: -26.2, lens: 1.3 };
-  const S = { tx: 4.5, ty: 7.0, tz: -26.2, lens: 1.3 };
+  const S = { tx: 5.5, ty: 7.0, tz: -26.2, lens: 1.3 };
   const built = { walls: 1, rows: 1, frame: 1 };
   const inside = { ...built, cut: 1, heap: 0, crop: 1 };
   p.compose(

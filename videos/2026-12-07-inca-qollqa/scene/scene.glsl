@@ -1,6 +1,6 @@
 // Inca qollqa. Site 0: one Andean world. Valley fields and river at z 0..14, a dry flat-topped hill
 // (top y=6) centred at z=-40 with storehouse rows from z=-26 going back. Hero pair in the first row:
-// round house at x=0 (maize), square house at x=4.5 (chuno). Site 1: high plain where potatoes freeze and are stomped.
+// round house at x=0 (maize), square house at x=5.5 (chuno). Site 1: high plain where potatoes freeze and are stomped.
 // Params: u_crop, u_die, u_heap, u_rot, u_carry, u_walls, u_rows, u_frame, u_thatch, u_big, u_cut, u_stale,
 // u_chan, u_air, u_layers, u_jars, u_spread, u_frost, u_stomp, u_wet, u_flat.
 const float HY=6.0;
@@ -59,11 +59,11 @@ vec2 map(vec3 p){
     // ---- storehouse rows (finite repetition, bounded cells) ----
     // bounding box around the rows: skip the houses for rays far away
     float nxB=mix(3.0,8.0,clamp(u_big,0.0,1.0)), nzB=mix(2.0,6.0,clamp(u_big,0.0,1.0));
-    float rowBox=sdRoundBox(p-vec3(0.0,HY+4.5,-26.0-2.5*(nzB-1.0)),vec3(4.5*nxB+2.2,4.6,2.5*nzB+2.2),0.0);
+    float rowBox=sdRoundBox(p-vec3(0.0,HY+4.5,-26.0-3.0*(nzB-1.0)),vec3(5.5*nxB+2.2,4.6,3.0*nzB+2.2),0.0);
     if(rowBox>1.0) res=opU(res,vec2(rowBox,1.0));
     else if(u_walls>0.01){
       vec3 o=p-vec3(0.0,HY,-26.0);
-      float sx=4.5, sz=5.0;
+      float sx=5.5, sz=6.0;
       float nx=mix(3.0,8.0,clamp(u_big,0.0,1.0)), nz=mix(2.0,6.0,clamp(u_big,0.0,1.0));
       float ix=clamp(floor(o.x/sx+0.5),-nx,nx), iz=clamp(floor(-o.z/sz+0.5),0.0,nz-1.0);
       vec3 q=vec3(o.x-ix*sx,o.y,o.z+iz*sz);
@@ -78,12 +78,12 @@ vec2 map(vec3 p){
       res=opU(res,h);
       if(abs(o.x)<(nx+1.0)*sx && o.z<sz && o.z>-(nz+0.5)*sz) res.x=min(res.x,max(bnd,o.y-((u_thatch>0.01 && u_thatch<0.99) || (u_frame>0.01 && u_frame<0.99) ? 8.7 : 4.7)));
       // interior of the hero pair
-      vec3 R=p-vec3(0.0,HY,-26.0), S=p-vec3(4.5,HY,-26.0);
-      float heroBox=sdRoundBox(p-vec3(2.25,HY+1.5,-26.0),vec3(4.6,1.7,1.7),0.0);
+      vec3 R=p-vec3(0.0,HY,-26.0), S=p-vec3(5.5,HY,-26.0);
+      float heroBox=sdRoundBox(p-vec3(2.75,HY+1.5,-26.0),vec3(5.1,1.7,1.7),0.0);
       if(heroBox>0.3) res.x=min(res.x,max(heroBox,0.2)+0.1);
       else {
       float cutR=u_cut>0.5 ? R.z : -1e3, cutS=u_cut>0.5 ? S.z : -1e3;
-      if(p.x<2.5){
+      if(p.x<2.75){
       if(u_cut>0.5 && u_jars<0.01) res=opU(res,vec2(max(sdEllipsoid(R-vec3(0.3,0.34,-0.45),vec3(0.6,0.4,0.5)),cutR),u_stale>0.5 ? 1.0 : 14.0));
       float nj=count(u_jars,3.0);
       for(int i=0;i<3;i++){
@@ -95,15 +95,15 @@ vec2 map(vec3 p){
         }
       }
       } else res.x=min(res.x,p.x-2.35);
-      if(p.x>2.5){
+      if(p.x>2.75){
       float nl=count(u_layers,6.0);
       if(nl>0.5){
         float ly=S.y-0.34; float k=floor(ly/0.27);
         float st=max(sdRoundBox(S-vec3(0.0,0.34+0.135*nl,0.0),vec3(1.03,0.135*nl,1.03),0.0),cutS);
         res=opU(res,vec2(st,mod(k,2.0)<0.5 ? 13.0 : 12.0));
       }
-      } else res.x=min(res.x,3.45-p.x);
-      if(p.x<2.5){
+      } else res.x=min(res.x,4.45-p.x);
+      if(p.x<2.75){
       // air puffs: in through the channel, up, out under the roof
       if(u_air>0.01){
         float a=1e3;
