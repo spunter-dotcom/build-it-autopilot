@@ -25,7 +25,7 @@ export default async ({ project }) => {
   const inside = { ...built, cut: 1, heap: 0, crop: 1 };
   p.compose(
     <frame width={1080} height={1920} layout="none">
-      <Scene t0={0} t1={c1} set={{ tx: 0, ty: 3, tz: -8 }} anims={{ ang: [[0, 0.45], [c1, 0.25]], dist: [[0, 44], [c1, 38]], h: [[0, 14], [c1, 11]] }}>
+      <Scene t0={0} t1={c1} set={{ ...built, thatch: 1, big: 1, tx: 0, ty: 5, tz: -24 }} anims={{ ang: [[0, 0.45], [c1, 0.2]], dist: [[0, 46], [c1, 38]], h: [[0, 16], [c1, 13]] }}>
         <Card s={0} t0={0.3} t1={c1} title="INCA EMPIRE" sub="THE ANDES" />
       </Scene>
       <Scene t0={c1} t1={c2} set={{ ...field }} anims={{ crop: [[c1, 0.2], [c2 - 0.3, 1]], ang: [[c1, -0.5], [c2, -0.2]], dist: [[c1, 13], [c2, 11]], h: [[c1, 4], [c2, 3.5]] }} />

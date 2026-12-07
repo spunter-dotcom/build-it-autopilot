@@ -19,13 +19,12 @@ vec2 house(vec3 q, float sq, float hero){
   float w=max(outer,-inner);
   w=max(w,q.y-hw);
   // door on the -z side (away from the camera row front stays solid)
-  w=max(w,-sdRoundBox(q-vec3(0.0,0.6,-1.3),vec3(0.35,0.6,0.4),0.0));
   float cut=hero*u_cut>0.5 ? q.z : -1e3;
   // channel under the floor, through the wall along x
   float ch=hero*u_chan>0.01 ? sdRoundBox(q-vec3(-2.0+clamp(u_chan,0.0,1.0),0.18,0.0),vec3(clamp(u_chan,0.0,1.0),0.12,0.16),0.0) : 1e3;
   if(sq<0.5) w=max(w,-ch);
   vec2 res=vec2(max(w,cut),2.0);
-  float fl=sq>0.5 ? sdRoundBox(q-vec3(0.0,0.17,0.0),vec3(1.06,0.17,1.06),0.0) : sdCylinder(q-vec3(0.0,0.17,0.0),0.17,1.16);
+  float fl=hero<0.5 ? 1e3 : sq>0.5 ? sdRoundBox(q-vec3(0.0,0.17,0.0),vec3(1.06,0.17,1.06),0.0) : sdCylinder(q-vec3(0.0,0.17,0.0),0.17,1.16);
   if(sq<0.5) fl=max(fl,-ch);
   res=opU(res,vec2(max(fl,cut),2.0));
   // roof frame: four posts leave a gap under the roof, rafters to the apex
@@ -39,7 +38,7 @@ vec2 house(vec3 q, float sq, float hero){
   if(u_thatch>0.01){
     vec3 f=drop(q,u_thatch);
     float r=coneD(f,2.75,1.85,1.75,sq);
-    r=max(r,-coneD(f-vec3(0.0,-0.18,0.0),2.75,1.6,1.55,sq));
+    if(hero>0.5) r=max(r,-coneD(f-vec3(0.0,-0.18,0.0),2.75,1.6,1.55,sq));
     res=opU(res,vec2(max(r,cut),13.0));
   }
   return res;
