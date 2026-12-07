@@ -74,6 +74,9 @@ vec2 map(vec3 p){
       if(abs(o.x)<(nx+1.0)*sx && o.z<sz && o.z>-(nz+0.5)*sz && o.y<6.0) res.x=min(res.x,bnd);
       // interior of the hero pair
       vec3 R=p-vec3(0.0,HY,-26.0), S=p-vec3(4.5,HY,-26.0);
+      float heroBox=sdRoundBox(p-vec3(2.25,HY+1.5,-26.0),vec3(4.6,1.7,1.7),0.0);
+      if(heroBox>0.3) res.x=min(res.x,max(heroBox,0.2)+0.1);
+      else {
       float cutR=u_cut>0.5 ? R.z : -1e3, cutS=u_cut>0.5 ? S.z : -1e3;
       if(u_cut>0.5 && u_jars<0.01) res=opU(res,vec2(max(sdEllipsoid(R-vec3(0.3,0.34,-0.45),vec3(0.6,0.4,0.5)),cutR),u_stale>0.5 ? 1.0 : 14.0));
       float nj=count(u_jars,3.0);
@@ -100,6 +103,7 @@ vec2 map(vec3 p){
           a=min(a,sdSphere(R-c,0.13));
         }
         res=opU(res,vec2(a,12.0));
+      }
       }
     }
     // ---- valley: river, fields, farmers, food heap ----
