@@ -46,7 +46,8 @@ vec2 house(vec3 q, float sq, float hero){
 
 vec2 map(vec3 p){
   vec2 res=vec2(p.y,0.0);
-  if(u_site<0.5){
+  if(u_site<0.5 || u_site>1.5){
+    // site 2 = the same world without the valley props (cheaper for the hill shots)
     // ---- the dry hill with a flat top ----
     float hh=HY*clamp((-3.5-p.z)/13.5,0.0,1.0)*clamp((70.0-abs(p.x))/15.0,0.0,1.0);
     float hill=hh>0.001 ? (p.y-hh)*0.85 : 1e3;
@@ -66,7 +67,7 @@ vec2 map(vec3 p){
       float shown=u_big>0.01 ? 1e3 : count(u_rows,2.0*(2.0*nx+1.0));
       // order rows from the centre outward so the hero pair appears first
       float ord=iz*(2.0*nx+1.0)+(abs(ix-0.5)+0.5)*2.0-1.0;
-      float bnd=g_bound>0.5 ? max(min(0.5*sx-abs(q.x),0.5*sz-abs(q.z)),0.2) : 1e3;
+      float bnd=g_bound>0.5 ? max(min(sx-abs(q.x),sz-abs(q.z))-1.95,0.2) : 1e3;
       float hero=(iz<0.5 && (ix==0.0 || ix==1.0)) ? 1.0 : 0.0;
       vec2 h=house(q,mod(ix,2.0),hero);
       if(ord>shown-0.5 && hero<0.5) h.x=1e3;
@@ -107,6 +108,7 @@ vec2 map(vec3 p){
       }
     }
     // ---- valley: river, fields, farmers, food heap ----
+    if(u_site<0.5){
     res=opU(res,vec2(sdRoundBox(p-vec3(12.0,0.0,0.0),vec3(2.2,0.03,40.0),0.0),8.0));
     float fieldBox=sdRoundBox(p-vec3(-6.0,0.5,8.0),vec3(9.0,0.6,5.5),0.0);
     vec3 fp=p-vec3(-6.0,0.0,8.0);
@@ -143,6 +145,7 @@ vec2 map(vec3 p){
         res=opU(res,pPerson(cp,1.0,0.4+0.3*float(i)));
         res=opU(res,vec2(sdEllipsoid(cp-vec3(0.0,1.55,0.0),vec3(0.3,0.22,0.26)),13.0));
       }
+    }
     }
   } else {
     // ---- site 1: high plain, potatoes spread on the ground ----
