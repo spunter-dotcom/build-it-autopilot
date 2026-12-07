@@ -15,7 +15,7 @@ float coneD(vec3 q, float base, float r, float h, float sq){
 vec2 house(vec3 q, float sq, float hero){
   float hw=2.4*clamp(u_walls,0.0,1.0);
   float outer=sq>0.5 ? sdRoundBox(q-vec3(0.0,1.2,0.0),vec3(1.35,1.2,1.35),0.03) : sdCylinder(q-vec3(0.0,1.2,0.0),1.2,1.45);
-  float inner=sq>0.5 ? sdRoundBox(q-vec3(0.0,1.2,0.0),vec3(1.05,1.4,1.05),0.0) : sdCylinder(q-vec3(0.0,1.2,0.0),1.4,1.15);
+  float inner=hero<0.5 ? 1e3 : sq>0.5 ? sdRoundBox(q-vec3(0.0,1.2,0.0),vec3(1.05,1.4,1.05),0.0) : sdCylinder(q-vec3(0.0,1.2,0.0),1.4,1.15);
   float w=max(outer,-inner);
   w=max(w,q.y-hw);
   // door on the -z side (away from the camera row front stays solid)
@@ -89,9 +89,8 @@ vec2 map(vec3 p){
       for(int i=0;i<3;i++){
         if(float(i)<nj){
           vec3 j=R-vec3(-0.55+0.55*float(i),0.34,-0.45+0.15*float(i&1));
-          float jr=sdEllipsoid(j-vec3(0.0,0.42,0.0),vec3(0.27,0.42,0.27));
-          res=opU(res,vec2(max(jr,cutR),5.0));
-          res=opU(res,vec2(max(sdEllipsoid(j-vec3(0.0,0.82,0.0),vec3(0.2,0.06,0.2)),cutR),14.0));
+          float jr=max(sdEllipsoid(j-vec3(0.0,0.42,0.0),vec3(0.27,0.42,0.27)),j.y-0.8);
+          res=opU(res,vec2(max(jr,cutR),j.y>0.78 ? 14.0 : 5.0));
         }
       }
       } else res.x=min(res.x,p.x-2.35);
@@ -107,8 +106,8 @@ vec2 map(vec3 p){
       // air puffs: in through the channel, up, out under the roof
       if(u_air>0.01){
         float a=1e3;
-        for(int i=0;i<4;i++){
-          float t=fract(u_time*0.45+float(i)*0.25);
+        for(int i=0;i<3;i++){
+          float t=fract(u_time*0.45+float(i)*0.3333);
           vec3 c=t<0.35 ? vec3(mix(-2.2,0.0,t/0.35),0.18,-0.05) : (t<0.75 ? vec3(0.0,mix(0.2,2.55,(t-0.35)/0.4),-0.05) : vec3(mix(0.0,2.2,(t-0.75)/0.25),2.58,-0.05));
           a=min(a,sdSphere(R-c,0.13));
         }
@@ -135,19 +134,16 @@ vec2 map(vec3 p){
     if(valBox>0.5) res=opU(res,vec2(valBox,0.0));
     else {
     res=opU(res,bPerson(p-vec3(-3.0,0.0,6.5),0.6,0.2));
-    res=opU(res,bPerson(p-vec3(-9.0,0.0,10.0),0.3,0.6));
-    res=opU(res,pTree(p-vec3(17.0,0.0,6.0),4.0));
-    res=opU(res,pTree(p-vec3(18.5,0.0,-2.0),3.6));
     if(u_heap>0.01){
       vec3 hp=p-vec3(6.5,0.0,5.0);
       float hh=0.7*clamp(u_heap,0.0,1.0)*(1.0-0.45*clamp(u_rot,0.0,1.0));
-      res=opU(res,vec2(sdEllipsoid(hp,vec3(1.3,hh,1.0))+0.03*noise2(hp.xz*6.0),u_rot>0.5 ? 15.0 : 14.0));
+      res=opU(res,vec2(sdEllipsoid(hp,vec3(1.3,hh,1.0)),u_rot>0.5 ? 15.0 : 14.0));
       if(u_rot>0.01) res=opU(res,vec2(max(sdRoundBox(hp,vec3(2.2*u_rot,0.025,1.7*u_rot),0.0),-sdEllipsoid(hp,vec3(1.3,0.7,1.0))),8.0));
     }
     }
     // carriers walking up the hill with sacks
     if(u_carry>0.01){
-      for(int i=0;i<2;i++){
+      for(int i=0;i<1;i++){
         float k=clamp(u_carry*1.15-0.15*float(i),0.0,1.0);
         vec3 A=vec3(1.5+1.4*float(i),0.0,-1.0), B=vec3(0.5+1.4*float(i),HY,-19.0);
         vec3 m=mix(A,B,k); m.y=HY*smoothstep(0.1,0.88,k);
@@ -165,23 +161,20 @@ vec2 map(vec3 p){
     float pt=1e3;
     float n=count(u_spread,17.0);
     if(abs(c.x)<=8.0 && abs(c.y)<=5.0 && abs(c.x)<n*0.5+0.1){
-      vec2 o=(vec2(hash2(c),hash2(c+3.7))-0.5)*0.12;
+      vec2 o=0.06*vec2(mod(c.y,2.0)-0.5,mod(c.x,2.0)-0.5);
       float fl=1.0-0.6*clamp(u_flat,0.0,1.0);
       pt=sdEllipsoid(q-vec3(o.x,0.1*fl,o.y),vec3(0.15,0.11*fl,0.12));
     }
     float id=u_flat>0.5 ? 12.0 : (u_frost>0.5 ? 4.0 : 1.0);
     res=opU(res,vec2(min(pt,fb),id));
     if(u_wet>0.01) res=opU(res,vec2(sdRoundBox(p,vec3(4.4,0.03*clamp(u_wet,0.0,1.0),2.9),0.0),8.0));
-    for(int i=0;i<3;i++){
+    for(int i=0;i<2;i++){
       float fi=float(i);
       float b=u_stomp*abs(sin(u_time*7.0+fi*2.1));
-      vec3 sp=p-vec3(-2.5+2.5*fi,0.12*b,-0.6+1.1*sin(u_time*0.8+fi)*u_stomp);
+      vec3 sp=p-vec3(-1.2+2.5*fi,0.12*b,-0.6+1.1*sin(u_time*0.8+fi)*u_stomp);
       res=opU(res,bPerson(sp,0.3+0.5*b,0.2+0.3*fi));
     }
-    res=opU(res,bPerson(p-vec3(6.0,0.0,-3.5),0.0,0.9));
-    res=opU(res,bRock(p-vec3(-8.0,0.0,-6.0),1.6));
-    res=opU(res,bRock(p-vec3(9.0,0.0,-8.0),2.2));
-    res=opU(res,bRock(p-vec3(-11.0,0.0,4.0),1.2));
+    res=opU(res,vec2(sdEllipsoid(p-vec3(-7.0,0.0,-6.0),vec3(1.8,1.0,1.4)),2.0));
   }
   return res;
 }
