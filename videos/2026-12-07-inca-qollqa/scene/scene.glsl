@@ -49,10 +49,14 @@ vec2 map(vec3 p){
   vec2 res=vec2(p.y,0.0);
   if(u_site<0.5){
     // ---- the dry hill with a flat top ----
-    float hill=max(sdEllipsoid(p-vec3(0.0,-6.0,-40.0),vec3(60.0,16.0,30.0)),p.y-HY);
+    float hill=max(sdEllipsoid(p-vec3(0.0,-6.0,-50.0),vec3(70.0,16.0,50.0)),p.y-HY);
     res=opU(res,vec2(hill,1.0));
     // ---- storehouse rows (finite repetition, bounded cells) ----
-    if(u_walls>0.01){
+    // bounding box around the rows: skip the houses for rays far away
+    float nxB=mix(3.0,8.0,clamp(u_big,0.0,1.0)), nzB=mix(2.0,6.0,clamp(u_big,0.0,1.0));
+    float rowBox=sdRoundBox(p-vec3(0.0,HY+4.5,-26.0-2.5*(nzB-1.0)),vec3(4.5*nxB+2.2,4.6,2.5*nzB+2.2),0.0);
+    if(rowBox>1.0) res=opU(res,vec2(rowBox,1.0));
+    else if(u_walls>0.01){
       vec3 o=p-vec3(0.0,HY,-26.0);
       float sx=4.5, sz=5.0;
       float nx=mix(3.0,8.0,clamp(u_big,0.0,1.0)), nz=mix(2.0,6.0,clamp(u_big,0.0,1.0));
@@ -100,6 +104,7 @@ vec2 map(vec3 p){
     }
     // ---- valley: river, fields, farmers, food heap ----
     res=opU(res,vec2(sdRoundBox(p-vec3(12.0,0.0,0.0),vec3(2.2,0.03,40.0),0.0),8.0));
+    float fieldBox=sdRoundBox(p-vec3(-6.0,0.5,8.0),vec3(9.0,0.6,5.5),0.0);
     vec3 fp=p-vec3(-6.0,0.0,8.0);
     vec2 c; vec3 q=cellXZ(fp,1.3,c);
     float fb=(abs(c.x)<=7.0 && abs(c.y)<=4.0) ? cellBound(q,1.3) : 1e3;
@@ -108,7 +113,7 @@ vec2 map(vec3 p){
       float r=mix(0.32,0.16,clamp(u_die,0.0,1.0))*clamp(u_crop,0.0,1.0);
       cr=sdEllipsoid(q-vec3(0.0,r*0.8,0.0),vec3(r,r*1.1,r));
     }
-    res=opU(res,vec2(min(cr,fb),u_die>0.5 ? 1.0 : 11.0));
+    res=opU(res,vec2(fieldBox>0.5 ? fieldBox : min(cr,fb),u_die>0.5 ? 1.0 : 11.0));
     res=opU(res,pPerson(p-vec3(-3.0,0.0,6.5),0.6,0.2));
     res=opU(res,pPerson(p-vec3(-9.0,0.0,10.0),0.3,0.6));
     if(u_heap>0.01){
@@ -121,8 +126,8 @@ vec2 map(vec3 p){
     if(u_carry>0.01){
       for(int i=0;i<2;i++){
         float k=clamp(u_carry*1.15-0.15*float(i),0.0,1.0);
-        vec3 A=vec3(1.5+1.4*float(i),0.0,-6.0), B=vec3(0.5+1.4*float(i),HY,-21.0);
-        vec3 m=mix(A,B,k); m.y=HY*smoothstep(0.4,0.93,k);
+        vec3 A=vec3(1.5+1.4*float(i),0.0,-1.0), B=vec3(0.5+1.4*float(i),HY,-19.0);
+        vec3 m=mix(A,B,k); m.y=HY*smoothstep(0.1,0.88,k);
         vec3 cp=p-m;
         res=opU(res,pPerson(cp,1.0,0.4+0.3*float(i)));
         res=opU(res,vec2(sdEllipsoid(cp-vec3(0.0,1.55,0.0),vec3(0.3,0.22,0.26)),13.0));

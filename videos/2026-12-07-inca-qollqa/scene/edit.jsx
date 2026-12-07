@@ -32,20 +32,20 @@ export default async ({ project }) => {
       <Scene t0={c2} t1={c3} set={{ ...field }} anims={{ die: [[c2 + 0.6, 0], [c3 - 0.5, 1]], ang: [[c2, 0.4], [c3, 0.7]], dist: [[c2, 10], [c3, 9]], h: [[c2, 3], [c3, 2.5]] }} />
       <Scene t0={c3} t1={c4} set={{ tx: 5.5, ty: 0.5, tz: 5 }} anims={{ heap: [[c3 + 0.2, 0], [c4 - 0.3, 1]], ang: [[c3, 0.9], [c4, 0.6]], dist: [[c3, 9], [c4, 7.5]], h: [[c3, 3], [c4, 2.5]] }} />
       <Scene t0={c4} t1={c5} set={{ heap: 1, tx: 6.5, ty: 0.3, tz: 5, lens: 1.3 }} anims={{ rot: [[K("it rots") - 1.2, 0], [K("it rots") + 0.2, 1]], ang: [[c4, 1.4], [c5, 1.1]], dist: [[c4, 6], [c5, 4.5]], h: [[c4, 2], [c5, 1.6]] }} />
-      <Scene t0={c5} t1={c6} set={{ tx: 1.5, ty: 3, tz: -14 }} anims={{ carry: [[c5, 0], [c6, 1]], ang: [[c5, 1.0], [c6, 0.55]], dist: [[c5, 16], [c6, 15]], h: [[c5, 3], [c6, 6]], ty: [[c5, 1.5], [c6, 5]] }} />
+      <Scene t0={c5} t1={c6} set={{ tx: 1.5, ty: 3, tz: -10 }} anims={{ carry: [[c5, 0], [c6, 1]], ang: [[c5, 1.1], [c6, 0.6]], dist: [[c5, 16], [c6, 15]], h: [[c5, 3], [c6, 6]], ty: [[c5, 1.5], [c6, 5.5]], tz: [[c5, -3], [c6, -17]] }} />
       <Scene t0={c6} t1={c7} set={{ ...pair, ty: 6.5 }} anims={{ walls: [[c6 + 0.1, 0], [c6 + 1.6, 1]], rows: [[K("round") - 0.2, 0], [c7 - 0.4, 1]], frame: [[K("long rows"), 0], [c7 - 0.2, 1]], ang: [[c6, 0.55], [c7, 0.25]], dist: [[c6, 18], [c7, 22]], h: [[c6, 7], [c7, 10]] }} />
       <Scene t0={c7} t1={c8} set={{ ...built, ...R }} anims={{ ang: [[c7, -0.5], [c8, -0.1]], dist: [[c7, 7], [c8, 6]], h: [[c7, 1.5], [c8, 1.0]] }}>
         <Card s={c7} t0={K("three metres") - 0.2} t1={c8} title="3 M" sub="ACROSS" />
       </Scene>
       <Scene t0={c8} t1={c9} set={{ ...inside, ...R }} anims={{ stale: [[K("goes stale") - 0.6, 0], [K("goes stale"), 1]], ang: [[c8, 0.35], [c9, 0.1]], dist: [[c8, 6], [c9, 5]], h: [[c8, 0.6], [c9, 0.4]] }} />
       <Scene t0={c9} t1={c9b} set={{ ...inside, stale: 1, ...R, ty: 6.6 }} anims={{ chan: [[c9 + 0.3, 0], [c9b - 0.1, 1]], ang: [[c9, -0.35], [c9b, -0.15]], dist: [[c9, 4.5], [c9b, 4]], h: [[c9, 0.5], [c9b, 0.4]] }} />
-      <Scene t0={c9b} t1={c10} set={{ ...inside, chan: 1, air: 1, ...R }} anims={{ ang: [[c9b, 0.1], [c10, 0.3]], dist: [[c9b, 6.5], [c10, 6]], h: [[c9b, 0.3], [c10, 0.6]] }} />
+      <Scene t0={c9b} t1={c10} set={{ ...inside, stale: 1, chan: 1, air: 1, ...R }} anims={{ ang: [[c9b, 0.1], [c10, 0.3]], dist: [[c9b, 6.5], [c10, 6]], h: [[c9b, 0.3], [c10, 0.6]] }} />
       <Scene t0={c10} t1={c11} set={{ ...built, chan: 1, ...pair }} anims={{ thatch: [[c10 + 0.2, 0], [c10 + 2.0, 1]], ang: [[c10, 0.7], [c11, 0.35]], dist: [[c10, 14], [c11, 11]], h: [[c10, 5], [c11, 3]] }}>
         <Label s={c10} t0={K("this is ichu")} t1={c11} text="ICHU" />
       </Scene>
       <Scene t0={c11} t1={c12} set={{ site: 1, ground: 1, tx: 0, ty: 0.2, tz: 0 }} anims={{ spread: [[c11 + 0.1, 0], [c12, 1]], ang: [[c11, 0.6], [c12, 0.3]], dist: [[c11, 9], [c12, 7.5]], h: [[c11, 4], [c12, 3.5]] }} />
       <Scene t0={c12} t1={c13} set={{ site: 1, ground: 1, spread: 1, tx: 0, ty: 0.2, tz: 0 }} anims={{ night: [[c12, 0], [K("freeze") + 0.2, 0.85], [K("dry them") - 0.1, 0.85], [K("dry them") + 0.4, 0]], frost: [[K("freeze"), 0], [K("freeze") + 0.4, 1]], ang: [[c12, -0.3], [c13, -0.7]], dist: [[c12, 6], [c13, 5]], h: [[c12, 3], [c13, 2.4]] }} />
-      <Scene t0={c13} t1={c14} set={{ site: 1, ground: 1, spread: 1, frost: 1, stomp: 1, tx: 0, ty: 0.6, tz: 0 }} anims={{ wet: [[c13 + 0.3, 0], [c13 + 1.2, 1]], flat: [[c13 + 0.4, 0], [K("this is chuo") - 0.1, 1]], ang: [[c13, 0.2], [c14, 0.5]], dist: [[c13, 7], [c14, 6]], h: [[c13, 2], [c14, 1.8]] }}>
+      <Scene t0={c13} t1={c14} set={{ site: 1, ground: 1, spread: 1, frost: 1, stomp: 1, tx: 0, ty: 0.6, tz: 0 }} anims={{ wet: [[c13 + 0.2, 0], [c13 + 0.8, 1], [c14 - 0.5, 0]], flat: [[c13 + 0.4, 0], [K("this is chuo") - 0.1, 1]], ang: [[c13, 0.2], [c14, 0.5]], dist: [[c13, 7], [c14, 6]], h: [[c13, 2], [c14, 1.8]] }}>
         <Label s={c13} t0={K("this is chuo")} t1={c14} text="CHUÑO" />
       </Scene>
       <Scene t0={c14} t1={c15} set={{ ...inside, ...S, jars: 1 }} anims={{ layers: [[c14 + 0.1, 0], [c15 - 0.1, 1]], ang: [[c14, 0.5], [c15, 0.25]], dist: [[c14, 5.5], [c15, 5]], h: [[c14, 0.6], [c15, 0.4]] }} />
