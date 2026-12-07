@@ -48,7 +48,8 @@ vec2 map(vec3 p){
   vec2 res=vec2(p.y,0.0);
   if(u_site<0.5){
     // ---- the dry hill with a flat top ----
-    float hill=max(sdEllipsoid(p-vec3(0.0,-6.0,-50.0),vec3(70.0,16.0,50.0)),p.y-HY);
+    float hh=HY*clamp((-3.5-p.z)/13.5,0.0,1.0)*clamp((70.0-abs(p.x))/15.0,0.0,1.0);
+    float hill=(p.y-hh)*0.85;
     res=opU(res,vec2(hill,1.0));
     // ---- storehouse rows (finite repetition, bounded cells) ----
     // bounding box around the rows: skip the houses for rays far away
