@@ -32,7 +32,7 @@ vec2 house(vec3 q, float sq, float hero){
     vec3 f=drop(q,u_frame);
     vec3 a=vec3(abs(f.x),f.y,abs(f.z)); float pp=sq>0.5 ? 1.2 : 0.98;
     float fr=sdCapsule(a,vec3(pp,2.4,pp),vec3(pp,2.75,pp),0.08);
-    fr=min(fr,sdCapsule(a,vec3(1.1,2.72,1.1),vec3(0.0,4.4,0.0),0.07));
+    if(u_thatch<0.99 || hero*u_cut>0.5) fr=min(fr,sdCapsule(a,vec3(1.1,2.72,1.1),vec3(0.0,4.4,0.0),0.07));
     res=opU(res,vec2(max(fr,cut),3.0));
   }
   if(u_thatch>0.01){
@@ -43,6 +43,10 @@ vec2 house(vec3 q, float sq, float hero){
   }
   return res;
 }
+
+// bounded wrappers: skip the detailed part when the point is clearly away from it
+vec2 bPerson(vec3 q, float pose, float seed){ float b=length(q-vec3(0.0,0.9,0.0))-1.05; return b>0.3 ? vec2(b,0.0) : pPerson(q,pose,seed); }
+vec2 bRock(vec3 q, float r){ float b=length(q)-1.15*r; return b>0.3 ? vec2(b,0.0) : pRock(q,r); }
 
 vec2 map(vec3 p){
   vec2 res=vec2(p.y,0.0);
@@ -79,6 +83,7 @@ vec2 map(vec3 p){
       if(heroBox>0.3) res.x=min(res.x,max(heroBox,0.2)+0.1);
       else {
       float cutR=u_cut>0.5 ? R.z : -1e3, cutS=u_cut>0.5 ? S.z : -1e3;
+      if(p.x<2.5){
       if(u_cut>0.5 && u_jars<0.01) res=opU(res,vec2(max(sdEllipsoid(R-vec3(0.3,0.34,-0.45),vec3(0.6,0.4,0.5)),cutR),u_stale>0.5 ? 1.0 : 14.0));
       float nj=count(u_jars,3.0);
       for(int i=0;i<3;i++){
@@ -89,12 +94,16 @@ vec2 map(vec3 p){
           res=opU(res,vec2(max(sdEllipsoid(j-vec3(0.0,0.82,0.0),vec3(0.2,0.06,0.2)),cutR),14.0));
         }
       }
+      } else res.x=min(res.x,p.x-2.35);
+      if(p.x>2.5){
       float nl=count(u_layers,6.0);
       if(nl>0.5){
         float ly=S.y-0.34; float k=floor(ly/0.27);
         float st=max(sdRoundBox(S-vec3(0.0,0.34+0.135*nl,0.0),vec3(1.03,0.135*nl,1.03),0.0),cutS);
         res=opU(res,vec2(st,mod(k,2.0)<0.5 ? 13.0 : 12.0));
       }
+      } else res.x=min(res.x,3.45-p.x);
+      if(p.x<2.5){
       // air puffs: in through the channel, up, out under the roof
       if(u_air>0.01){
         float a=1e3;
@@ -104,6 +113,7 @@ vec2 map(vec3 p){
           a=min(a,sdSphere(R-c,0.13));
         }
         res=opU(res,vec2(a,12.0));
+      }
       }
       }
     }
@@ -124,8 +134,8 @@ vec2 map(vec3 p){
     float valBox=sdRoundBox(p-vec3(4.5,3.0,5.0),vec3(16.5,3.0,9.5),0.0);
     if(valBox>0.5) res=opU(res,vec2(valBox,0.0));
     else {
-    res=opU(res,pPerson(p-vec3(-3.0,0.0,6.5),0.6,0.2));
-    res=opU(res,pPerson(p-vec3(-9.0,0.0,10.0),0.3,0.6));
+    res=opU(res,bPerson(p-vec3(-3.0,0.0,6.5),0.6,0.2));
+    res=opU(res,bPerson(p-vec3(-9.0,0.0,10.0),0.3,0.6));
     res=opU(res,pTree(p-vec3(17.0,0.0,6.0),4.0));
     res=opU(res,pTree(p-vec3(18.5,0.0,-2.0),3.6));
     if(u_heap>0.01){
@@ -142,7 +152,7 @@ vec2 map(vec3 p){
         vec3 A=vec3(1.5+1.4*float(i),0.0,-1.0), B=vec3(0.5+1.4*float(i),HY,-19.0);
         vec3 m=mix(A,B,k); m.y=HY*smoothstep(0.1,0.88,k);
         vec3 cp=p-m;
-        res=opU(res,pPerson(cp,1.0,0.4+0.3*float(i)));
+        res=opU(res,bPerson(cp,1.0,0.4+0.3*float(i)));
         res=opU(res,vec2(sdEllipsoid(cp-vec3(0.0,1.55,0.0),vec3(0.3,0.22,0.26)),13.0));
       }
     }
@@ -166,12 +176,12 @@ vec2 map(vec3 p){
       float fi=float(i);
       float b=u_stomp*abs(sin(u_time*7.0+fi*2.1));
       vec3 sp=p-vec3(-2.5+2.5*fi,0.12*b,-0.6+1.1*sin(u_time*0.8+fi)*u_stomp);
-      res=opU(res,pPerson(sp,0.3+0.5*b,0.2+0.3*fi));
+      res=opU(res,bPerson(sp,0.3+0.5*b,0.2+0.3*fi));
     }
-    res=opU(res,pPerson(p-vec3(6.0,0.0,-3.5),0.0,0.9));
-    res=opU(res,pRock(p-vec3(-8.0,0.0,-6.0),1.6));
-    res=opU(res,pRock(p-vec3(9.0,0.0,-8.0),2.2));
-    res=opU(res,pRock(p-vec3(-11.0,0.0,4.0),1.2));
+    res=opU(res,bPerson(p-vec3(6.0,0.0,-3.5),0.0,0.9));
+    res=opU(res,bRock(p-vec3(-8.0,0.0,-6.0),1.6));
+    res=opU(res,bRock(p-vec3(9.0,0.0,-8.0),2.2));
+    res=opU(res,bRock(p-vec3(-11.0,0.0,4.0),1.2));
   }
   return res;
 }
