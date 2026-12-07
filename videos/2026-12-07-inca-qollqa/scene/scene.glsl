@@ -76,7 +76,7 @@ vec2 map(vec3 p){
       vec2 h=house(q,mod(ix,2.0),hero);
       if(ord>shown-0.5 && hero<0.5) h.x=1e3;
       res=opU(res,h);
-      if(abs(o.x)<(nx+1.0)*sx && o.z<sz && o.z>-(nz+0.5)*sz && o.y<6.0) res.x=min(res.x,bnd);
+      if(abs(o.x)<(nx+1.0)*sx && o.z<sz && o.z>-(nz+0.5)*sz) res.x=min(res.x,max(bnd,o.y-((u_thatch>0.01 && u_thatch<0.99) || (u_frame>0.01 && u_frame<0.99) ? 8.7 : 4.7)));
       // interior of the hero pair
       vec3 R=p-vec3(0.0,HY,-26.0), S=p-vec3(4.5,HY,-26.0);
       float heroBox=sdRoundBox(p-vec3(2.25,HY+1.5,-26.0),vec3(4.6,1.7,1.7),0.0);
@@ -123,7 +123,7 @@ vec2 map(vec3 p){
     float fieldBox=sdRoundBox(p-vec3(-6.0,0.5,8.0),vec3(9.0,0.6,5.5),0.0);
     vec3 fp=p-vec3(-6.0,0.0,8.0);
     vec2 c; vec3 q=cellXZ(fp,1.3,c);
-    float fb=(abs(c.x)<=7.0 && abs(c.y)<=4.0) ? cellBound(q,1.3) : 1e3;
+    float fb=(abs(c.x)<=7.0 && abs(c.y)<=4.0) ? max(cellBound(q,1.3),p.y-0.8) : 1e3;
     float cr=1e3;
     if(abs(c.x)<=6.0 && abs(c.y)<=3.0 && u_crop>0.01){
       float r=mix(0.32,0.16,clamp(u_die,0.0,1.0))*clamp(u_crop,0.0,1.0);
@@ -161,7 +161,7 @@ vec2 map(vec3 p){
     // ---- site 1: high plain, potatoes spread on the ground ----
     vec3 fp=p;
     vec2 c; vec3 q=cellXZ(fp,0.5,c);
-    float fb=(abs(c.x)<=9.0 && abs(c.y)<=6.0) ? cellBound(q,0.5) : 1e3;
+    float fb=(abs(c.x)<=9.0 && abs(c.y)<=6.0) ? max(cellBound(q,0.5),p.y-0.3) : 1e3;
     float pt=1e3;
     float n=count(u_spread,17.0);
     if(abs(c.x)<=8.0 && abs(c.y)<=5.0 && abs(c.x)<n*0.5+0.1){
