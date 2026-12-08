@@ -39,7 +39,7 @@ float voids(vec3 p){
 vec2 earth(vec3 p){
   float g=p.y;
   if(u_cut>0.5){
-    g=max(g,-sdBoxK(p-vec3(15.0,-3.5,-16.0),vec3(15.0,3.5,20.0)));
+    g=max(g,-sdBoxK(p-vec3(15.0,-3.0,-16.0),vec3(15.0,4.0,20.0)));
     g=max(g,-voids(p));
   }
   if(u_fall>0.01){
@@ -122,7 +122,7 @@ vec2 props(vec3 p){
   float n=floor(clamp(u_props,0.0,1.0)*5.0+0.001);
   float k=clamp(floor((-9.6-p.z)/1.6+0.5),0.0,max(n-1.0,0.0));
   float zz=-9.6-1.6*k;
-  if(n<0.5 || zz<z0+0.3) return vec2(bb+0.5,3.0);
+  if(n<0.5 || zz<z0+0.3) return vec2(1e3,3.0);
   vec3 q=p-vec3(-1.0,-3.5,zz);
   float d=sdRoundBox(vec3(abs(q.x)-0.82,q.y,q.z),vec3(0.09,0.95,0.09),0.02);
   d=min(d,sdRoundBox(q-vec3(0.0,0.9,0.0),vec3(0.95,0.09,0.1),0.02));
@@ -133,7 +133,7 @@ vec2 props(vec3 p){
 vec2 chamber(vec3 p){
   float bb=sdBoxK(p-vec3(-2.0,-3.3,-20.25),vec3(2.1,1.8,2.9));
   if(bb>0.4) return vec2(bb,3.0);
-  vec2 r=vec2(bb+0.4,3.0);
+  vec2 r=vec2(1e3,3.0);
   float f=clamp(u_fall,0.0,1.0);
   if(u_cprops>0.01 && f<0.3){
     float burn=clamp(u_burn,0.0,1.0);
