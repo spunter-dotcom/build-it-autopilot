@@ -1,1 +1,1 @@
-{"status": "built", "mode": "schedule", "title": "You built a siege mine", "dur": 69.2, "voice_job": "b1f99a1a-e330-48e6-855d-076c0fde80a8", "credits": 5.06}
+{"status": "failed", "mode": "schedule", "title": "You built a siege mine", "dur": 69.2, "voice_job": "b1f99a1a-e330-48e6-855d-076c0fde80a8", "credits": 5.06, "failure": "finisher 2026-12-08: render part 1 of 5 failed twice; the xl sandbox was replaced mid-render (new sandbox id, process killed, no r1.status written). Not posted. Re-run finisher after setting status back to built."}
