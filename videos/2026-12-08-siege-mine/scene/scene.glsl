@@ -13,25 +13,25 @@ float voids(vec3 p){
   float v=1e3;
   if(u_shaft>0.01){
     float b=-4.5*clamp(u_shaft,0.0,1.0);
-    v=min(v,sdBoxK(p-vec3(-1.0,0.5*b+0.1,-8.0),vec3(1.0,-0.5*b+0.1,1.0)));
+    v=min(v,sdBoxK(p-vec3(-0.6,0.5*b+0.1,-8.0),vec3(1.4,-0.5*b+0.1,1.0)));
   }
   if(u_dig>0.01){
     float z0=tunEnd();
-    v=min(v,sdBoxK(p-vec3(-1.0,-3.5,0.5*(z0-7.0)),vec3(1.0,1.0,0.5*(-7.0-z0))));
+    v=min(v,sdBoxK(p-vec3(-0.6,-3.5,0.5*(z0-7.0)),vec3(1.4,1.0,0.5*(-7.0-z0))));
   }
   if(u_room>0.01){
     float k=clamp(u_room,0.0,1.0);
     float top=mix(-2.5,-1.6,k)-2.9*clamp(u_fall,0.0,1.0);
     float bot=-5.0;
     if(top>bot+0.05){
-      vec3 c=vec3(mix(-1.0,-2.0,k),0.5*(top+bot),-20.25);
-      v=min(v,sdBoxK(p-c,vec3(mix(1.0,2.0,k),0.5*(top-bot),mix(1.0,2.75,k))));
+      vec3 c=vec3(mix(-0.6,-1.6,k),0.5*(top+bot),-20.25);
+      v=min(v,sdBoxK(p-c,vec3(mix(1.4,2.4,k),0.5*(top-bot),mix(1.0,2.75,k))));
     }
   }
   if(u_cm>0.01){
-    v=min(v,sdBoxK(p-vec3(-1.0,-2.0,-32.0),vec3(1.0,2.2,1.0)));
+    v=min(v,sdBoxK(p-vec3(-0.6,-2.0,-32.0),vec3(1.4,2.2,1.0)));
     float z1=cmEnd();
-    v=min(v,sdBoxK(p-vec3(-1.0,-3.2,0.5*(z1-31.0)),vec3(1.0,1.0,0.5*(z1+31.0))));
+    v=min(v,sdBoxK(p-vec3(-0.6,-3.2,0.5*(z1-31.0)),vec3(1.4,1.0,0.5*(z1+31.0))));
   }
   return v;
 }
