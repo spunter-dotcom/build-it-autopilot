@@ -57,7 +57,7 @@ export default async ({ project }) => {
       {/* They dig toward you */}
       <Scene t0={c12} t1={c13} set={{ ...CUT, dig: 0.75, props: 1, ty: -2.5, tz: -28 }} anims={{ cm: [[c12, 0.05], [c13, 0.6]], ang: [[c12, 1.35], [c13, 1.5]], dist: [[c12, 11], [c13, 10]], h: [[c12, 1.5], [c13, 0.8]] }} />
       {/* Naming beat: the countermine, both tunnels in view */}
-      <Scene t0={c13} t1={c14} set={{ ...CUT, dig: 0.75, props: 1, mnr: 1, ty: -1, tz: -21, lens: 1.0 }} anims={{ cm: [[c13, 0.6], [c14, 0.8]], ang: [[c13, 1.45], [c14, PI2]], dist: [[c13, 21], [c14, 19]], h: [[c13, 2], [c14, 1]] }}>
+      <Scene t0={c13} t1={c14} set={{ ...CUT, dig: 0.75, props: 1, mnr: 1, ty: -3, tz: -21, lens: 0.8 }} anims={{ cm: [[c13, 0.6], [c14, 0.8]], ang: [[c13, 1.5], [c14, PI2]], dist: [[c13, 25], [c14, 23]], h: [[c13, 1.5], [c14, 1]] }}>
         <Label s={c13} t0={K("counter") + 0.1} t1={c14} text="COUNTERMINE" />
       </Scene>
       {/* If the tunnels meet: fighting in the dark */}
@@ -75,7 +75,7 @@ export default async ({ project }) => {
       {/* Light it and run */}
       <Scene t0={c19} t1={c20} set={{ ...ROOM, cprops: 1, fuel: 1, fat: 1, ty: -3.2, tz: -14 }} anims={{ flame: [[K("light"), 0.02], [c20, 0.3]], run: [[c19, -17.5], [c20, -10]], ang: [[c19, 1.45], [c20, 1.6]], dist: [[c19, 12], [c20, 11]], h: [[c19, 0.6], [c20, 0.4]] }} />
       {/* The fire eats the props */}
-      <Scene t0={c20} t1={c21} set={{ ...ROOM, cprops: 1, fuel: 1, fat: 1, ty: -3.3, tz: -20.25, night: 0.35 }} anims={{ flame: [[c20, 0.3], [K("props", 2), 1]], burn: [[c20, 0], [c21, 1]], ang: [[c20, 1.35], [c21, 1.65]], dist: [[c20, 7], [c21, 6]], h: [[c20, 0.5], [c21, 0.3]] }} />
+      <Scene t0={c20} t1={c21} set={{ ...ROOM, cprops: 1, fuel: 1, fat: 1, ty: -3.3, tz: -20.25, night: 0.6 }} anims={{ flame: [[c20, 0.3], [K("props", 2), 1]], burn: [[c20, 0], [c21, 1]], ang: [[c20, 1.35], [c21, 1.65]], dist: [[c20, 7], [c21, 6]], h: [[c20, 0.5], [c21, 0.3]] }} />
       {/* The room caves in and the wall drops (section) */}
       <Scene t0={c21} t1={c22} set={{ ...ROOM, cprops: 1, fuel: 1, fat: 1, flame: 1, burn: 1, tz: -19.5, lens: 1.0 }} anims={{ fall: [[K("caves") - 0.1, 0], [K("drops") + 0.3, 1]], ty: [[c21, 1.5], [c22, 2.5]], ang: [[c21, 1.5], [c22, 1.3]], dist: [[c21, 22], [c22, 23]], h: [[c21, 0], [c22, 1]] }} />
       {/* Rochester: the corner of the great tower crashes down */}

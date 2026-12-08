@@ -156,11 +156,14 @@ vec2 chamber(vec3 p){
   }
   if(u_flame>0.01 && f<0.9){
     float k=clamp(u_flame,0.0,1.0)*(1.0-f);
-    vec3 q=p-vec3(-2.0,-4.6,-20.25);
-    q.z-=1.3*clamp(floor(q.z/1.3+0.5),-1.0,1.0);
-    q.x=abs(q.x)-0.6;
-    float fl=0.85+0.15*sin(u_time*13.0+p.z*3.0);
-    float d=sdEllipsoid(q-vec3(0.0,0.5*k,0.0),vec3(0.35,1.0*k*fl+0.05,0.35)*min(1.0,0.3+k));
+    vec3 q=p-vec3(-2.0,-4.7,-20.25);
+    float iz=clamp(floor(q.z/0.75+0.5),-3.0,3.0);
+    q.z-=0.75*iz;
+    float ix=clamp(floor(q.x/0.6+0.5),-2.0,2.0);
+    q.x-=0.6*ix;
+    float hh=(0.35+0.9*k)*(0.75+0.25*sin(u_time*11.0+iz*1.7+ix*2.3));
+    q.x+=0.07*sin(u_time*9.0+q.y*5.0+iz);
+    float d=sdEllipsoid(q-vec3(0.0,0.5*hh,0.0),vec3(0.14+0.06*k,0.5*hh,0.14+0.06*k));
     r=opU(r,vec2(d,14.0));
   }
   return r;
