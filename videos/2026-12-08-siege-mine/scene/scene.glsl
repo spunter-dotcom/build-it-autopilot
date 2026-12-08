@@ -161,9 +161,9 @@ vec2 chamber(vec3 p){
     q.z-=0.75*iz;
     float ix=clamp(floor(q.x/0.6+0.5),-2.0,2.0);
     q.x-=0.6*ix;
-    float hh=(0.35+0.9*k)*(0.75+0.25*sin(u_time*11.0+iz*1.7+ix*2.3));
+    float hh=(0.25+0.75*k)*(0.75+0.25*sin(u_time*11.0+iz*1.7+ix*2.3));
     q.x+=0.07*sin(u_time*9.0+q.y*5.0+iz);
-    float d=sdEllipsoid(q-vec3(0.0,0.5*hh,0.0),vec3(0.14+0.06*k,0.5*hh,0.14+0.06*k));
+    float d=sdEllipsoid(q-vec3(0.0,0.5*hh,0.0),vec3(0.07+0.04*k,0.5*hh,0.07+0.04*k));
     r=opU(r,vec2(d,14.0));
   }
   return r;
