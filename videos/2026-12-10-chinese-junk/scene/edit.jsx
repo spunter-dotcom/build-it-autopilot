@@ -28,7 +28,7 @@ export default async ({ project }) => {
         <Card s={c1} t0={c1 + 0.3} t1={c2} title="FUJIAN" sub="SOUTHERN CHINA" />
       </Scene>
       <Scene t0={c2} t1={c3} set={{ site: 0, ground: 3, work: 1 }} anims={{ keel: [[c2, 0], [c2 + 1.3, 1]], planks: [[c2 + 1.4, 0], [c3 - 0.3, 1]], ang: [[c2, 0.6], [c3, 0.3]], dist: [[c2, 24], [c3, 20]], h: [[c2, 8], [c3, 7]], ty: [[c2, 1.5], [c3, 2]] }} />
-      <Scene t0={c3} t1={c4} set={{ site: 2, ...HULL, rock: 1 }} anims={{ hole: [[c3 + 0.4, 0], [c3 + 1.0, 1]], flood: [[c3 + 1.0, 0], [c4 - 0.3, 1]], ang: [[c3, 0.25], [c4, 0.55]], dist: [[c3, 20], [c4, 17]], h: [[c3, 12], [c4, 11]], ty: [[c3, 1], [c4, 0.5]] }} />
+      <Scene t0={c3} t1={c4} set={{ site: 2, ...HULL, rock: 1 }} anims={{ hole: [[c3 + 0.4, 0], [c3 + 1.0, 1]], flood: [[c3 + 1.0, 0], [c4 - 0.3, 1]], ang: [[c3, 0.2], [c4, 0.45]], dist: [[c3, 17], [c4, 14]], h: [[c3, 8], [c4, 9]], ty: [[c3, 1], [c4, 0.8]] }} />
       <Scene t0={c4} t1={c5} set={{ site: 0, ground: 3, ...HULL, work: 1 }} anims={{ bulk: [[K("you raise"), 0], [c5 - 0.3, 1]], ang: [[c4, 0.35], [c5, -0.15]], dist: [[c4, 16], [c5, 13]], h: [[c4, 15], [c5, 13]], ty: [[c4, 2], [c5, 2]] }} />
       <Scene t0={c5} t1={c6} set={{ site: 0, ground: 3, ...HULL, bulk: 1 }} anims={{ tx: [[c5, -0.85], [c6, -0.85]], ty: [[c5, 2.2], [c6, 2.2]], ang: [[c5, 0.25], [c6, 0.5]], dist: [[c5, 6], [c6, 5]], h: [[c5, 5], [c6, 4.5]], lens: [[c5, 1.2], [c6, 1.2]] }}>
         <Label s={c5} t0={K("bulkhead")} t1={c6} text="BULKHEAD" />
