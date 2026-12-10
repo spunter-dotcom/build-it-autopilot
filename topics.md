@@ -3,7 +3,6 @@
 ## Next (the producer takes the first unchecked one)
 Rewritten 2026-12-06 by the weekly analyst from the 2026-12-06 Metricool snapshot. Leads: food storage (ice house 1,299 and yakhchal 1,201 views, median engagement 14.2%), siege (siege tower 1,111, ballista 1,015, trebuchet 905), castles (drawbridge 1,092) and ships (Syracusia 2,744). 5 resemble them, 2 are experiments (new families, marked). Use 2 naming beats (rule 5).
 
-- [ ] Chinese junk with watertight bulkhead compartments
 - [ ] Motte-and-bailey castle (earth mound, timber keep and palisade)
 - [ ] Roman horreum (raised-floor granary)
 - [ ] Horse-powered mill (experiment: animal-power family)
@@ -13,6 +12,7 @@ Rewritten 2026-12-06 by the weekly analyst from the 2026-12-06 Metricool snapsho
 portcullis · charcoal clamp · pottery kiln · saw pit · ropewalk · warp-weighted loom · straw beehive (skep) · bread oven · smokehouse · weir · hand quern · rope-and-pulley hoist · wooden barrel · thatched roof · timber-frame house · stone fireplace and chimney · palisade fort
 
 ## Done
+- [x] 2026-12-10 Chinese junk with watertight bulkhead compartments
 - [x] 2026-12-08 Siege mine (tunnelling under a castle wall on timber props, then burning them)
 - [x] 2026-12-07 Inca qollqa (hillside storehouses that kept the empire's food dry and cool)
 - [x] 2026-12-05 Covered battering ram (the "tortoise" shed on wheels)
