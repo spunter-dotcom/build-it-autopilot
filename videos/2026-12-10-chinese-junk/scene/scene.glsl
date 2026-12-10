@@ -114,10 +114,10 @@ vec2 map(vec3 p){
     clipTop=1.9;
   } else {
     // Site 2: open sea. The ship moves along +x with u_go and sinks a little as it floods.
-    qa=p-vec3(u_go,-1.3-1.1*u_flood,0.0);
+    qa=p-vec3(u_go,-0.8-0.6*u_flood,0.0);
     float D=hullD(qa);
     res=vec2(max(p.y-0.02,-D),8.0);                       // sea, cut away inside the hull
-    if(u_rock>0.01) res=opU(res,pRock(p-vec3(-1.7,mix(-2.5,-0.2,u_rock),5.6),1.6));
+    if(u_rock>0.01) res=opU(res,vec2(pRock(p-vec3(-1.7,mix(-2.5,-0.3,u_rock),6.4),1.2).x,1.0));
     res=opU(res,vec2(sdEllipsoid(p-vec3(80.0,-4.0,-60.0),vec3(40.0,8.0,40.0)),0.0));
   }
   return opU(res,ship(qa,clipTop));
