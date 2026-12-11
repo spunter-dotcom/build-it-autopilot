@@ -138,7 +138,16 @@ vec2 bridge(vec3 p){
   return r;
 }
 
+// a person with a cheap bounding sphere first
+vec2 personB(vec3 q, float pose, float seed){
+  float b=length(q-vec3(0.0,0.75,0.0))-0.95;
+  if(b>0.3) return vec2(b,9.0);
+  return pPerson(q,pose,seed);
+}
+
 vec2 hut(vec3 q, vec3 hs, float rh, float id){
+  float hb=sdBox(q-vec3(0.0,hs.y+0.5*rh,0.0),vec3(hs.x+0.6,hs.y+0.5*rh+0.1,hs.z+0.6));
+  if(hb>0.4) return vec2(hb,3.0);
   vec2 r=vec2(sdBox(q-vec3(0.0,hs.y,0.0),hs),3.0);
   r=opU(r,pRoof(q-vec3(0.0,2.0*hs.y,0.0),2.0*hs.x+0.5,hs.z+0.4,rh,id));
   r=opU(r,vec2(sdBox(q-vec3(0.0,0.6,hs.z),vec3(0.35,0.6,0.04)),15.0));
@@ -170,7 +179,7 @@ vec2 people(vec3 p){
       vec3 q=p-c; q.xz=rot(-a)*q.xz;
       float ph=fract(0.37*float(i));
       float s=0.5+0.5*sin(u_time*7.0+6.0*ph);
-      r=opU(r,pPerson(q,s,ph));
+      r=opU(r,personB(q,s,ph));
       r=opU(r,pLog(q,vec3(0.25,0.9,0.15),vec3(-0.6-0.3*s,0.1+0.6*s,0.1),0.04));    // wooden shovel
     } else r.x=min(r.x,max(bb,0.5));
   }
@@ -180,18 +189,18 @@ vec2 people(vec3 p){
       float a=1.2+1.4*float(i)+0.15*u_time;
       vec3 c=vec3(cos(a)*6.2,moundH(6.2)-0.05,sin(a)*6.2);
       vec3 q=p-c; q.xz=rot(-a)*q.xz;
-      r=opU(r,pPerson(q,0.6,0.2+0.2*float(i)));
+      r=opU(r,personB(q,0.6,0.2+0.2*float(i)));
       r=opU(r,vec2(sdBox(q-vec3(0.0,1.45,0.0),vec3(0.3,0.12,0.25)),1.0));   // basket of earth
     } else r.x=min(r.x,max(bb,0.5));
   }
   if(u_crowd>0.01){
     vec3 q=p-vec3(BX,0.0,0.0);
     float bb=sdBox(q-vec3(0.0,0.7,0.0),vec3(6.0,1.0,4.0));
-    float n=count(u_crowd,10.0);
-    if(bb<1.0) for(int i=0;i<10;i++){
+    float n=count(u_crowd,8.0);
+    if(bb<1.0) for(int i=0;i<8;i++){
       if(float(i)>=n) break;
       vec2 o=vec2(hash2(vec2(float(i),1.3))*10.0-5.0,hash2(vec2(float(i),5.7))*1.5-0.6);
-      r=opU(r,pPerson(q-vec3(o.x,0.0,o.y),0.0,hash2(vec2(float(i),9.1))));
+      r=opU(r,personB(q-vec3(o.x,0.0,o.y),0.0,0.3+0.06*float(i)));
     } else r.x=min(r.x,max(bb,0.5));
   }
   if(u_cross>0.01){
@@ -208,7 +217,7 @@ vec2 people(vec3 p){
       r=opU(r,vec2(sdBox(q-vec3(0.62,2.1,0.4),vec3(0.3,0.25,0.02)),9.2));        // banner
       for(int i=0;i<4;i++){
         float fi=float(i);
-        r=opU(r,pPerson(q-vec3(-1.6+1.1*fi-(fi>1.5?0.0:0.4),0.0,-1.2-0.4*mod(fi,2.0)),0.0,0.7+0.05*fi));
+        r=opU(r,personB(q-vec3(-1.6+1.1*fi-(fi>1.5?0.0:0.4),0.0,-1.2-0.4*mod(fi,2.0)),0.0,0.7+0.05*fi));
       }
     } else r.x=min(r.x,bb);
   }
