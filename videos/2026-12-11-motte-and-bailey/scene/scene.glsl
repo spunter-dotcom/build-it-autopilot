@@ -159,7 +159,8 @@ vec2 bailey(vec3 p){
   vec3 q=p-vec3(BX,0.0,0.0);
   float bb=sdBox(q-vec3(0.0,1.8,0.0),vec3(BP.x+0.6,2.6,BP.y+0.6));
   if(bb>0.6) return vec2(bb,3.0);
-  if(u_bpal>0.01) r=opU(r,vec2(fence(p,vec2(BX,0.0),BP,0.0,2.4,u_bpal,1.0),3.0));
+  float fb=max(abs(length(q.xz/BP)-1.0)*BP.y-0.8,p.y-3.0);
+  if(u_bpal>0.01) r=opU(r,fb>0.4 ? vec2(fb,3.0) : vec2(fence(p,vec2(BX,0.0),BP,0.0,2.4,u_bpal,1.0),3.0));
   float n=count(u_bld,3.0);
   if(n>0.5) r=opU(r,hut(drop(q-vec3(1.5,0.0,-2.4),clamp(u_bld*3.0,0.0,1.0)),vec3(3.0,1.3,1.5),1.7,13.0));   // hall
   if(n>1.5) r=opU(r,hut(drop(q-vec3(-3.0,0.0,2.8),clamp(u_bld*3.0-1.0,0.0,1.0)),vec3(2.2,0.9,1.1),1.1,13.0)); // stables
@@ -172,7 +173,9 @@ vec2 bailey(vec3 p){
 vec2 people(vec3 p){
   vec2 r=vec2(1e3,9.0);
   if(u_dig+u_carry+u_crowd+u_army+u_cross<0.01) return r;
-  if(u_dig>0.5){
+  float bd=max(abs(length(p.xz)-RD-2.4)-1.2,p.y-2.2);
+  if(u_dig>0.5 && bd>0.6) r.x=min(r.x,bd);
+  else if(u_dig>0.5){
     float a0=atan(p.z,p.x);
     float d=u_wa-a0; d-=6.2832*floor(d/6.2832+0.5);
     float k=clamp(floor(d/0.8+0.5),0.0,2.0);
@@ -183,7 +186,9 @@ vec2 people(vec3 p){
     r=opU(r,personB(q,s,ph));
     r=opU(r,pLog(q,vec3(0.25,0.9,0.15),vec3(-0.6-0.3*s,0.1+0.6*s,0.1),0.04));    // wooden shovel
   }
-  if(u_carry>0.5 && u_mound>0.01){
+  float bc=max(abs(length(p.xz)-6.2)-1.2,abs(p.y-moundH(6.2)-1.0)-1.6);
+  if(u_carry>0.5 && u_mound>0.01 && bc>0.6) r.x=min(r.x,bc);
+  else if(u_carry>0.5 && u_mound>0.01){
     float st=1.2+0.15*u_time;
     float a0=atan(p.z,p.x);
     float d=a0-st; d=d-6.2832*floor(d/6.2832);
@@ -196,7 +201,9 @@ vec2 people(vec3 p){
   if(u_crowd>0.01){
     vec3 q=p-vec3(BX,0.0,0.0);
     float n=count(u_crowd,5.0);
-    if(n>0.5){
+    float bw=sdBox(q-vec3(0.0,0.8,0.0),vec3(5.0,1.0,1.6));
+    if(bw>0.6) r.x=min(r.x,bw);
+    else if(n>0.5){
       float k=clamp(floor((q.x+4.0)/2.0+0.5),0.0,n-1.0);
       vec3 c=vec3(-4.0+2.0*k+0.6*hash2(vec2(k,1.3)),0.0,hash2(vec2(k,5.7))*1.5-0.6);
       r=opU(r,personB(q-c,0.0,0.3+0.06*k));
@@ -209,6 +216,8 @@ vec2 people(vec3 p){
   }
   if(u_army>0.5){
     vec3 q=p-vec3(0.0,0.0,2.0);
+    float ba=sdBox(q-vec3(0.0,1.2,-0.4),vec3(2.4,1.4,1.4));
+    if(ba>0.6){ r.x=min(r.x,ba); return r; }
     r=opU(r,personB(q,u_work,0.15));                                           // the lord
     r=opU(r,vec2(sdCapsule(q,vec3(0.3,0.0,0.4),vec3(0.3,2.4,0.4),0.04),3.0));  // banner pole
     r=opU(r,vec2(sdBox(q-vec3(0.62,2.1,0.4),vec3(0.3,0.25,0.02)),9.2));        // banner
