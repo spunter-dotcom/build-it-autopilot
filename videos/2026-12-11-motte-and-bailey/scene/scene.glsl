@@ -21,15 +21,21 @@ float sweepOn(float f, float k){ return clamp((k*1.04-f)*25.0,0.0,1.0); }
 
 float moundH(float r){ return HM*clamp(u_mound,0.0,1.0)*(1.0-smoothstep(RT,RB,r)); }
 float ditchA(vec2 xz){
+  if(u_ditch<0.001) return 0.0;
   float r=length(xz);
   float x=(r-RD)/WD;
-  return clamp(1.0-x*x,0.0,1.0)*sweepOn(1.0-sweepF(xz),u_ditch);
+  if(abs(x)>=1.0) return 0.0;
+  float v=1.0-x*x;
+  return u_ditch>0.999 ? v : v*sweepOn(1.0-sweepF(xz),u_ditch);
 }
 float ditchB(vec2 xz){
+  if(u_bditch<0.001) return 0.0;
   vec2 b=xz-vec2(BX,0.0);
   float e=length(b/BD);
   float x=(e-1.0)*BD.y/WD;
-  return clamp(1.0-x*x,0.0,1.0)*sweepOn(sweepF(vec2(b.x,-b.y)),u_bditch);
+  if(abs(x)>=1.0) return 0.0;
+  float v=1.0-x*x;
+  return u_bditch>0.999 ? v : v*sweepOn(sweepF(vec2(b.x,-b.y)),u_bditch);
 }
 float groundH(vec2 xz){
   float dep=max(ditchA(xz),ditchB(xz));
@@ -197,8 +203,9 @@ vec2 people(vec3 p){
 vec2 map(vec3 p){
   // ground: a height field with the mound and ditches
   float H=groundH(p.xz);
-  float dg=(p.y-H)*0.6;
   float r=length(p.xz);
+  bool steep=r<RD+WD+0.5 || length((p.xz-vec2(BX,0.0))/(BD+WD+0.5))<1.0;
+  float dg=(p.y-H)*(steep?0.45:0.9);
   float id=0.0;
   if(u_site<0.5){
     if(H<-0.25) id=1.0;
@@ -209,7 +216,7 @@ vec2 map(vec3 p){
   }
   vec2 res=vec2(dg,id);
   // forest behind
-  res=opU(res,pForest(p-vec3(8.0,0.0,0.0),5.0,40.0,-44.0,-26.0));
+  res=opU(res,pForest(p-vec3(8.0,0.0,0.0),6.0,32.0,-40.0,-28.0));
   if(u_site<0.5){
     // a rough outcrop: no time to cut stone
     res=opU(res,pRock(p-vec3(-16.0,0.0,9.0),1.6));
@@ -217,7 +224,10 @@ vec2 map(vec3 p){
     // a house for scale
     if(u_house>0.5) res=opU(res,hut(p-vec3(-8.5,0.0,14.5),vec3(1.8,1.3,1.5),1.6,13.0));
     // motte-top palisade with a gate facing the bridge
-    if(u_pal>0.01) res=opU(res,vec2(fence(p,vec2(0.0),vec2(RT-0.45),HM-0.05,2.0,u_pal,0.9),3.0));
+    if(u_pal>0.01){
+      float fb=sdBox(p-vec3(0.0,HM+1.0,0.0),vec3(RT+0.3,1.6,RT+0.3));
+      res=opU(res,fb>0.5 ? vec2(fb,3.0) : vec2(fence(p,vec2(0.0),vec2(RT-0.45),HM-0.05,2.0,u_pal,0.9),3.0));
+    }
     if(u_tower>0.01) res=opU(res,tower(p));
     if(u_bridge>0.01) res=opU(res,bridge(p));
     res=opU(res,bailey(p));
