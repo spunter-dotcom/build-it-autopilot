@@ -167,59 +167,53 @@ vec2 bailey(vec3 p){
   return r;
 }
 
-// people: diggers beside the ring ditch, carriers on the mound, a crowd in the yard, the lord and his men
+// people: diggers beside the ring ditch, carriers on the mound, a crowd in the yard, the lord and his men.
+// No loops: each group picks its nearest member (clamped repetition), so only one figure is evaluated.
 vec2 people(vec3 p){
   vec2 r=vec2(1e3,9.0);
-  float sw=0.5+0.5*sin(u_time*7.0);
+  if(u_dig+u_carry+u_crowd+u_army+u_cross<0.01) return r;
   if(u_dig>0.5){
-    float bb=abs(length(p.xz)-RD-2.4)-1.0;
-    if(bb<1.5) for(int i=0;i<3;i++){
-      float a=u_wa-0.8*float(i);
-      vec3 c=vec3(cos(a),0.0,sin(a))*(RD+2.4);
-      vec3 q=p-c; q.xz=rot(-a)*q.xz;
-      float ph=fract(0.37*float(i));
-      float s=0.5+0.5*sin(u_time*7.0+6.0*ph);
-      r=opU(r,personB(q,s,ph));
-      r=opU(r,pLog(q,vec3(0.25,0.9,0.15),vec3(-0.6-0.3*s,0.1+0.6*s,0.1),0.04));    // wooden shovel
-    } else r.x=min(r.x,max(bb,0.5));
+    float a0=atan(p.z,p.x);
+    float d=u_wa-a0; d-=6.2832*floor(d/6.2832+0.5);
+    float k=clamp(floor(d/0.8+0.5),0.0,2.0);
+    float a=u_wa-0.8*k;
+    vec3 q=p-vec3(cos(a),0.0,sin(a))*(RD+2.4); q.xz=rot(-a)*q.xz;
+    float ph=fract(0.37*k+0.1);
+    float s=0.5+0.5*sin(u_time*7.0+6.0*ph);
+    r=opU(r,personB(q,s,ph));
+    r=opU(r,pLog(q,vec3(0.25,0.9,0.15),vec3(-0.6-0.3*s,0.1+0.6*s,0.1),0.04));    // wooden shovel
   }
   if(u_carry>0.5 && u_mound>0.01){
-    float bb=abs(length(p.xz)-6.2)-0.8;
-    if(bb<1.5) for(int i=0;i<3;i++){
-      float a=1.2+2.1*float(i)+0.15*u_time;
-      vec3 c=vec3(cos(a)*6.2,moundH(6.2)-0.05,sin(a)*6.2);
-      vec3 q=p-c; q.xz=rot(-a)*q.xz;
-      r=opU(r,personB(q,0.6,0.2+0.2*float(i)));
-      r=opU(r,vec2(sdBox(q-vec3(0.0,1.45,0.0),vec3(0.3,0.12,0.25)),1.0));   // basket of earth
-    } else r.x=min(r.x,max(bb,0.5));
+    float st=1.2+0.15*u_time;
+    float a0=atan(p.z,p.x);
+    float d=a0-st; d=d-6.2832*floor(d/6.2832);
+    float k=mod(floor(d/2.0944+0.5),3.0);
+    float a=st+2.0944*k;
+    vec3 q=p-vec3(cos(a)*6.2,moundH(6.2)-0.05,sin(a)*6.2); q.xz=rot(-a)*q.xz;
+    r=opU(r,personB(q,0.6,0.2+0.2*k));
+    r=opU(r,vec2(sdBox(q-vec3(0.0,1.45,0.0),vec3(0.3,0.12,0.25)),1.0));   // basket of earth
   }
   if(u_crowd>0.01){
     vec3 q=p-vec3(BX,0.0,0.0);
-    float bb=sdBox(q-vec3(0.0,0.7,0.0),vec3(6.0,1.0,4.0));
     float n=count(u_crowd,5.0);
-    if(bb<1.0) for(int i=0;i<5;i++){
-      if(float(i)>=n) break;
-      vec2 o=vec2(-4.0+2.0*float(i)+0.6*hash2(vec2(float(i),1.3)),hash2(vec2(float(i),5.7))*1.5-0.6);
-      r=opU(r,personB(q-vec3(o.x,0.0,o.y),0.0,0.3+0.06*float(i)));
-    } else r.x=min(r.x,max(bb,0.5));
+    if(n>0.5){
+      float k=clamp(floor((q.x+4.0)/2.0+0.5),0.0,n-1.0);
+      vec3 c=vec3(-4.0+2.0*k+0.6*hash2(vec2(k,1.3)),0.0,hash2(vec2(k,5.7))*1.5-0.6);
+      r=opU(r,personB(q-c,0.0,0.3+0.06*k));
+    }
   }
   if(u_cross>0.01){
     vec2 c=vec2(-15.5+8.0*clamp(u_cross,0.0,1.0),1.0);
     vec3 q=p-vec3(c.x,groundH(c),c.y); q.xz=rot(1.5708)*q.xz;
-    r=opU(r,pPerson(q,0.3*sw,0.55));
+    r=opU(r,personB(q,0.3*(0.5+0.5*sin(u_time*7.0)),0.55));
   }
   if(u_army>0.5){
     vec3 q=p-vec3(0.0,0.0,2.0);
-    float bb=sdBox(q-vec3(0.0,0.7,0.0),vec3(3.0,1.0,2.0));
-    if(bb<1.0){
-      r=opU(r,pPerson(q,u_work,0.15));                                           // the lord
-      r=opU(r,vec2(sdCapsule(q,vec3(0.3,0.0,0.4),vec3(0.3,2.4,0.4),0.04),3.0));  // banner pole
-      r=opU(r,vec2(sdBox(q-vec3(0.62,2.1,0.4),vec3(0.3,0.25,0.02)),9.2));        // banner
-      for(int i=0;i<2;i++){
-        float fi=float(i)*2.0+1.0;
-        r=opU(r,personB(q-vec3(-1.6+1.1*fi-(fi>1.5?0.0:0.4),0.0,-1.2-0.4*mod(fi,2.0)),0.0,0.7+0.05*fi));
-      }
-    } else r.x=min(r.x,bb);
+    r=opU(r,personB(q,u_work,0.15));                                           // the lord
+    r=opU(r,vec2(sdCapsule(q,vec3(0.3,0.0,0.4),vec3(0.3,2.4,0.4),0.04),3.0));  // banner pole
+    r=opU(r,vec2(sdBox(q-vec3(0.62,2.1,0.4),vec3(0.3,0.25,0.02)),9.2));        // banner
+    vec3 m=vec3(abs(q.x)-1.4,q.y,q.z+1.2);
+    r=opU(r,personB(m,0.0,0.75));                                              // two soldiers
   }
   return r;
 }
