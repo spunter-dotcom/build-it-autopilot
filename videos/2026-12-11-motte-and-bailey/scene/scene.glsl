@@ -1,0 +1,227 @@
+// scene.glsl: motte-and-bailey castle (Norman England, 1066).
+// Motte (earth mound) centred at the origin with a ring ditch; bailey (yard) to +x with its own ditch.
+// Site 0: the build. Site 1: the castle today, a grassy mound and ditches with no timber.
+
+float sdBox(vec3 p, vec3 b){ return sdRoundBox(p,b,0.0); }
+
+const float HM = 7.0;    // motte height
+const float RT = 3.6;    // motte top radius
+const float RB = 9.2;    // motte base radius
+const float RD = 11.2;   // ring ditch centre radius
+const float WD = 1.9;    // ditch half width
+const float DD = 1.9;    // ditch depth
+const float BX = 22.0;   // bailey centre x
+const vec2  BP = vec2(8.5, 5.8);   // bailey palisade radii
+const vec2  BD = vec2(10.3, 7.6);  // bailey ditch radii
+const float PI = 3.14159265;
+
+// 0..1 around a centre, starting at -x and going round; used to sweep things in
+float sweepF(vec2 d){ return (atan(d.y,d.x)+PI)/(2.0*PI); }
+float sweepOn(float f, float k){ return clamp((k*1.04-f)*25.0,0.0,1.0); }
+
+float moundH(float r){ return HM*clamp(u_mound,0.0,1.0)*(1.0-smoothstep(RT,RB,r)); }
+float ditchA(vec2 xz){
+  float r=length(xz);
+  float x=(r-RD)/WD;
+  return clamp(1.0-x*x,0.0,1.0)*sweepOn(1.0-sweepF(xz),u_ditch);
+}
+float ditchB(vec2 xz){
+  vec2 b=xz-vec2(BX,0.0);
+  float e=length(b/BD);
+  float x=(e-1.0)*BD.y/WD;
+  return clamp(1.0-x*x,0.0,1.0)*sweepOn(sweepF(vec2(b.x,-b.y)),u_bditch);
+}
+float groundH(vec2 xz){
+  float dep=max(ditchA(xz),ditchB(xz));
+  float s=u_site>0.5 ? 0.6 : 1.0;          // today: ditches partly silted up
+  return moundH(length(xz))-DD*s*dep;
+}
+
+// sharpened-log fence on a ring (radius vector rr for an ellipse), centre c, base y0, height ht
+float fence(vec3 p, vec2 c, vec2 rr, float y0, float ht, float k, float gap){
+  vec2 d=p.xz-c;
+  float e=length(d/rr);
+  float m=min(rr.x,rr.y);
+  float ring=abs((e-1.0)*m)-0.17;
+  float a=atan(d.y,d.x);
+  float tooth=abs(fract(a*m/0.6)-0.5);          // posts about 0.6 m wide, sharpened tops
+  float top=y0+ht-0.9*tooth;
+  float d0=max(ring,max(p.y-top,y0-1.0-p.y));
+  float f=(a+PI)/(2.0*PI);
+  d0=max(d0,(f-clamp(k,0.0,1.0)*1.02)*m*6.2832);       // grows round as k goes 0 -> 1
+  if(gap>0.0) d0=max(d0,gap-abs(d.y));                      // gate gap where |z| < gap on the -x/+x side
+  return d0*0.8;
+}
+
+vec2 tower(vec3 p){
+  vec3 q=p-vec3(0.0,HM,0.0);
+  float bb=sdBox(q-vec3(0.0,3.5,0.0),vec3(2.2,4.3,2.2));
+  if(bb>0.6) return vec2(bb,3.0);
+  float H=5.6*clamp(u_tower,0.0,1.0);
+  vec2 r=vec2(1e3,3.0);
+  // plank walls with corner posts
+  float w=sdBox(q-vec3(0.0,2.8,0.0),vec3(1.5,2.8,1.5));
+  float posts=sdBox(vec3(abs(q.x)-1.5,q.y-3.1,abs(q.z)-1.5),vec3(0.18,3.1,0.18));
+  float par=max(sdBox(q-vec3(0.0,5.9,0.0),vec3(1.7,0.35,1.7)),-sdBox(q-vec3(0.0,6.1,0.0),vec3(1.5,0.6,1.5)));
+  float plat=sdBox(q-vec3(0.0,5.55,0.0),vec3(1.7,0.08,1.7));
+  float t=min(min(w,posts),min(par,plat));
+  if(u_tower<0.999) t=max(t,q.y-H);
+  // hides cover the walls from the top down
+  float cov=step(6.4-6.6*clamp(u_hide,0.0,1.0),q.y)*step(0.01,u_hide);
+  r=opU(r,vec2(t-0.04*cov,mix(3.0,9.6,cov)));
+  // door facing the bridge (+x)
+  r=opU(r,vec2(sdBox(q-vec3(1.52,0.75,0.0),vec3(0.05,0.75,0.45)),15.0));
+  // lookout on the platform
+  if(u_look>0.5 && u_tower>0.99) r=opU(r,pPerson(q-vec3(0.6,5.6,0.6),0.0,0.4));
+  // flames on the bare walls, dying as the hides go on
+  if(u_fire>0.01){
+    float k=clamp(u_fire,0.0,1.0)*(1.0-clamp(u_hide*1.3,0.0,1.0));
+    if(k>0.01){
+      vec3 f=q; f.xz=abs(f.xz);
+      f-=vec3(1.6,4.2,0.6);
+      float hh=(0.6+0.9*k)*(0.8+0.2*sin(u_time*11.0+q.x*3.0+q.z*2.0));
+      f.x+=0.08*sin(u_time*9.0+q.y*5.0);
+      r=opU(r,vec2(sdEllipsoid(f-vec3(0.0,0.5*hh,0.0),vec3(0.25*k+0.08,0.5*hh,0.3*k+0.08)),14.0));
+      vec3 g=q-vec3(0.0,5.8,0.0);
+      r=opU(r,vec2(sdEllipsoid(g-vec3(0.0,0.6*hh,0.0),vec3(0.9*k,0.7*hh,0.9*k)),14.0));
+    }
+  }
+  return r;
+}
+
+vec2 bridge(vec3 p){
+  // timber bridge from inside the bailey gate (x=13.2, y=0.3) up to the tower door (x=3.2, y=HM)
+  vec3 a=vec3(13.4,0.25,0.0), b=vec3(3.0,HM+0.05,0.0);
+  float bb=sdBox(p-vec3(8.2,3.0,0.0),vec3(5.8,5.0,1.4));
+  if(bb>0.6) return vec2(bb,3.0);
+  vec3 ab=b-a; float L=length(ab);
+  float s=clamp(dot(p-a,ab)/(L*L),0.0,1.0);
+  float shown=clamp(u_bridge,0.0,1.0);
+  vec2 r=vec2(1e3,3.0);
+  float u=dot(p-a,ab)/L;
+  float deck=max(max(abs(p.y-(a.y+ab.y*s))-0.09,abs(p.z)-0.75),max(u-L*shown,-u));
+  r=opU(r,vec2(deck*0.7,3.0));
+  // rails
+  vec3 rp=p; rp.z=abs(rp.z)-0.72;
+  r=opU(r,vec2(max(sdCapsule(rp,a+vec3(0.0,0.9,0.0),a+ab*shown+vec3(0.0,0.9,0.0),0.06),-1.0),3.0));
+  // posts every 1.3 m along x
+  float px=p.x-3.6;
+  float k=clamp(floor(px/1.3+0.5),0.0,7.0);
+  float x0=3.6+k*1.3;
+  float sk=(x0-a.x)/(b.x-a.x);
+  if(sk<=shown){
+    float ytop=a.y+ab.y*sk;
+    vec3 pp=vec3(p.x-x0,p.y,abs(p.z)-0.6);
+    r=opU(r,vec2(sdBox(pp-vec3(0.0,0.5*(ytop-2.0),0.0),vec3(0.13,0.5*(ytop+2.0),0.13)),3.0));
+  }
+  return r;
+}
+
+vec2 hut(vec3 q, vec3 hs, float rh, float id){
+  vec2 r=vec2(sdBox(q-vec3(0.0,hs.y,0.0),hs),3.0);
+  r=opU(r,pRoof(q-vec3(0.0,2.0*hs.y,0.0),2.0*hs.x+0.5,hs.z+0.4,rh,id));
+  r=opU(r,vec2(sdBox(q-vec3(0.0,0.6,hs.z),vec3(0.35,0.6,0.04)),15.0));
+  return r;
+}
+
+vec2 bailey(vec3 p){
+  vec2 r=vec2(1e3,3.0);
+  vec3 q=p-vec3(BX,0.0,0.0);
+  float bb=sdBox(q-vec3(0.0,1.8,0.0),vec3(BP.x+0.6,2.6,BP.y+0.6));
+  if(bb>0.6) return vec2(bb,3.0);
+  if(u_bpal>0.01) r=opU(r,vec2(fence(p,vec2(BX,0.0),BP,0.0,2.4,u_bpal,1.0),3.0));
+  float n=count(u_bld,3.0);
+  if(n>0.5) r=opU(r,hut(drop(q-vec3(1.5,0.0,-2.4),clamp(u_bld*3.0,0.0,1.0)),vec3(3.0,1.3,1.5),1.7,13.0));   // hall
+  if(n>1.5) r=opU(r,hut(drop(q-vec3(-3.0,0.0,2.8),clamp(u_bld*3.0-1.0,0.0,1.0)),vec3(2.2,0.9,1.1),1.1,13.0)); // stables
+  if(n>2.5) r=opU(r,hut(drop(q-vec3(4.4,0.0,2.8),clamp(u_bld*3.0-2.0,0.0,1.0)),vec3(1.2,1.0,1.1),1.2,13.0)); // kitchen
+  return r;
+}
+
+// people: diggers beside the ring ditch, carriers on the mound, a crowd in the yard, the lord and his men
+vec2 people(vec3 p){
+  vec2 r=vec2(1e3,9.0);
+  float sw=0.5+0.5*sin(u_time*7.0);
+  if(u_dig>0.5){
+    float bb=abs(length(p.xz)-RD-2.4)-1.0;
+    if(bb<1.5) for(int i=0;i<5;i++){
+      float a=u_wa-0.5*float(i);
+      vec3 c=vec3(cos(a),0.0,sin(a))*(RD+2.4);
+      vec3 q=p-c; q.xz=rot(-a)*q.xz;
+      float ph=fract(0.37*float(i));
+      float s=0.5+0.5*sin(u_time*7.0+6.0*ph);
+      r=opU(r,pPerson(q,s,ph));
+      r=opU(r,pLog(q,vec3(0.25,0.9,0.15),vec3(-0.6-0.3*s,0.1+0.6*s,0.1),0.04));    // wooden shovel
+    } else r.x=min(r.x,max(bb,0.5));
+  }
+  if(u_carry>0.5 && u_mound>0.01){
+    float bb=abs(length(p.xz)-6.2)-0.8;
+    if(bb<1.5) for(int i=0;i<4;i++){
+      float a=1.2+1.4*float(i)+0.15*u_time;
+      vec3 c=vec3(cos(a)*6.2,moundH(6.2)-0.05,sin(a)*6.2);
+      vec3 q=p-c; q.xz=rot(-a)*q.xz;
+      r=opU(r,pPerson(q,0.6,0.2+0.2*float(i)));
+      r=opU(r,vec2(sdBox(q-vec3(0.0,1.45,0.0),vec3(0.3,0.12,0.25)),1.0));   // basket of earth
+    } else r.x=min(r.x,max(bb,0.5));
+  }
+  if(u_crowd>0.01){
+    vec3 q=p-vec3(BX,0.0,0.0);
+    float bb=sdBox(q-vec3(0.0,0.7,0.0),vec3(6.0,1.0,4.0));
+    float n=count(u_crowd,10.0);
+    if(bb<1.0) for(int i=0;i<10;i++){
+      if(float(i)>=n) break;
+      vec2 o=vec2(hash2(vec2(float(i),1.3))*10.0-5.0,hash2(vec2(float(i),5.7))*1.5-0.6);
+      r=opU(r,pPerson(q-vec3(o.x,0.0,o.y),0.0,hash2(vec2(float(i),9.1))));
+    } else r.x=min(r.x,max(bb,0.5));
+  }
+  if(u_cross>0.01){
+    vec2 c=vec2(-15.5+8.0*clamp(u_cross,0.0,1.0),1.0);
+    vec3 q=p-vec3(c.x,groundH(c),c.y); q.xz=rot(1.5708)*q.xz;
+    r=opU(r,pPerson(q,0.3*sw,0.55));
+  }
+  if(u_army>0.5){
+    vec3 q=p-vec3(0.0,0.0,2.0);
+    float bb=sdBox(q-vec3(0.0,0.7,0.0),vec3(3.0,1.0,2.0));
+    if(bb<1.0){
+      r=opU(r,pPerson(q,u_work,0.15));                                           // the lord
+      r=opU(r,vec2(sdCapsule(q,vec3(0.3,0.0,0.4),vec3(0.3,2.4,0.4),0.04),3.0));  // banner pole
+      r=opU(r,vec2(sdBox(q-vec3(0.62,2.1,0.4),vec3(0.3,0.25,0.02)),9.2));        // banner
+      for(int i=0;i<4;i++){
+        float fi=float(i);
+        r=opU(r,pPerson(q-vec3(-1.6+1.1*fi-(fi>1.5?0.0:0.4),0.0,-1.2-0.4*mod(fi,2.0)),0.0,0.7+0.05*fi));
+      }
+    } else r.x=min(r.x,bb);
+  }
+  return r;
+}
+
+vec2 map(vec3 p){
+  // ground: a height field with the mound and ditches
+  float H=groundH(p.xz);
+  float dg=(p.y-H)*0.6;
+  float r=length(p.xz);
+  float id=0.0;
+  if(u_site<0.5){
+    if(H<-0.25) id=1.0;
+    if(r<RB && u_mound>0.01 && p.y>0.05){
+      id=u_turf>0.5 ? 0.0 : 1.0;
+      if(u_band>0.5){ float k=mod(floor(p.y/0.7),3.0); id=k<0.5?1.0:(k<1.5?12.0:11.0); }
+    }
+  }
+  vec2 res=vec2(dg,id);
+  // forest behind
+  res=opU(res,pForest(p-vec3(8.0,0.0,0.0),5.0,40.0,-44.0,-26.0));
+  if(u_site<0.5){
+    // a rough outcrop: no time to cut stone
+    res=opU(res,pRock(p-vec3(-16.0,0.0,9.0),1.6));
+    res=opU(res,pBlock(p-vec3(-14.0,0.3,10.6),vec3(0.5,0.3,0.35),2.0));
+    // a house for scale
+    if(u_house>0.5) res=opU(res,hut(p-vec3(-8.5,0.0,14.5),vec3(1.8,1.3,1.5),1.6,13.0));
+    // motte-top palisade with a gate facing the bridge
+    if(u_pal>0.01) res=opU(res,vec2(fence(p,vec2(0.0),vec2(RT-0.45),HM-0.05,2.0,u_pal,0.9),3.0));
+    if(u_tower>0.01) res=opU(res,tower(p));
+    if(u_bridge>0.01) res=opU(res,bridge(p));
+    res=opU(res,bailey(p));
+    res=opU(res,people(p));
+  }
+  return res;
+}
