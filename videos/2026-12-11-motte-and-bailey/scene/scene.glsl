@@ -173,8 +173,8 @@ vec2 people(vec3 p){
   float sw=0.5+0.5*sin(u_time*7.0);
   if(u_dig>0.5){
     float bb=abs(length(p.xz)-RD-2.4)-1.0;
-    if(bb<1.5) for(int i=0;i<5;i++){
-      float a=u_wa-0.5*float(i);
+    if(bb<1.5) for(int i=0;i<3;i++){
+      float a=u_wa-0.8*float(i);
       vec3 c=vec3(cos(a),0.0,sin(a))*(RD+2.4);
       vec3 q=p-c; q.xz=rot(-a)*q.xz;
       float ph=fract(0.37*float(i));
@@ -185,8 +185,8 @@ vec2 people(vec3 p){
   }
   if(u_carry>0.5 && u_mound>0.01){
     float bb=abs(length(p.xz)-6.2)-0.8;
-    if(bb<1.5) for(int i=0;i<4;i++){
-      float a=1.2+1.4*float(i)+0.15*u_time;
+    if(bb<1.5) for(int i=0;i<3;i++){
+      float a=1.2+2.1*float(i)+0.15*u_time;
       vec3 c=vec3(cos(a)*6.2,moundH(6.2)-0.05,sin(a)*6.2);
       vec3 q=p-c; q.xz=rot(-a)*q.xz;
       r=opU(r,personB(q,0.6,0.2+0.2*float(i)));
@@ -196,10 +196,10 @@ vec2 people(vec3 p){
   if(u_crowd>0.01){
     vec3 q=p-vec3(BX,0.0,0.0);
     float bb=sdBox(q-vec3(0.0,0.7,0.0),vec3(6.0,1.0,4.0));
-    float n=count(u_crowd,8.0);
-    if(bb<1.0) for(int i=0;i<8;i++){
+    float n=count(u_crowd,5.0);
+    if(bb<1.0) for(int i=0;i<5;i++){
       if(float(i)>=n) break;
-      vec2 o=vec2(hash2(vec2(float(i),1.3))*10.0-5.0,hash2(vec2(float(i),5.7))*1.5-0.6);
+      vec2 o=vec2(-4.0+2.0*float(i)+0.6*hash2(vec2(float(i),1.3)),hash2(vec2(float(i),5.7))*1.5-0.6);
       r=opU(r,personB(q-vec3(o.x,0.0,o.y),0.0,0.3+0.06*float(i)));
     } else r.x=min(r.x,max(bb,0.5));
   }
@@ -215,8 +215,8 @@ vec2 people(vec3 p){
       r=opU(r,pPerson(q,u_work,0.15));                                           // the lord
       r=opU(r,vec2(sdCapsule(q,vec3(0.3,0.0,0.4),vec3(0.3,2.4,0.4),0.04),3.0));  // banner pole
       r=opU(r,vec2(sdBox(q-vec3(0.62,2.1,0.4),vec3(0.3,0.25,0.02)),9.2));        // banner
-      for(int i=0;i<4;i++){
-        float fi=float(i);
+      for(int i=0;i<2;i++){
+        float fi=float(i)*2.0+1.0;
         r=opU(r,personB(q-vec3(-1.6+1.1*fi-(fi>1.5?0.0:0.4),0.0,-1.2-0.4*mod(fi,2.0)),0.0,0.7+0.05*fi));
       }
     } else r.x=min(r.x,bb);
