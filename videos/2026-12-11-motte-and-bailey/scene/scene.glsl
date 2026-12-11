@@ -35,27 +35,30 @@ float moundD(vec3 p){
   float hh=0.5*HM*k;
   return sdCone2(p-vec3(0.0,hh-0.3,0.0),hh,RB-0.3,RT-0.3+0.4*(1.0-k))-0.3;
 }
-float ditchA(vec2 xz){
-  if(u_ditch<0.001) return 0.0;
-  float r=length(xz);
-  float x=(r-RD)/WD;
-  if(abs(x)>=1.0) return 0.0;
-  float v=1.0-x*x;
-  return u_ditch>0.999 ? v : v*sweepOn(1.0-sweepF(xz),u_ditch);
+// ditch voids as exact-ish SDFs (semicircular cross-section), so the ground can be marched at full step
+float ditchSD(vec3 p){
+  float dd=DD*(u_site>0.5 ? 0.6 : 1.0);   // today: ditches partly silted up
+  float m=min(WD,dd);
+  float res=1e3;
+  if(u_ditch>0.001){
+    float x=length(p.xz)-RD;
+    float d=(length(vec2(x/WD,p.y/dd))-1.0)*m;
+    if(u_ditch<0.999) d=max(d,(1.0-sweepF(p.xz)-u_ditch*1.04)*6.2832*RD);
+    res=min(res,d);
+  }
+  if(u_bditch>0.001){
+    vec2 b=p.xz-vec2(BX,0.0);
+    float x=(length(b/BD)-1.0)*BD.y;
+    float d=(length(vec2(x/WD,p.y/dd))-1.0)*m;
+    if(u_bditch<0.999) d=max(d,(sweepF(vec2(b.x,-b.y))-u_bditch*1.04)*6.2832*BD.y);
+    res=min(res,d);
+  }
+  return res;
 }
-float ditchB(vec2 xz){
-  if(u_bditch<0.001) return 0.0;
-  vec2 b=xz-vec2(BX,0.0);
-  float e=length(b/BD);
-  float x=(e-1.0)*BD.y/WD;
-  if(abs(x)>=1.0) return 0.0;
-  float v=1.0-x*x;
-  return u_bditch>0.999 ? v : v*sweepOn(sweepF(vec2(b.x,-b.y)),u_bditch);
-}
+// ground height in the ring ditch (for placing a person)
 float groundH(vec2 xz){
-  float dep=max(ditchA(xz),ditchB(xz));
-  float s=u_site>0.5 ? 0.6 : 1.0;          // today: ditches partly silted up
-  return -DD*s*dep;
+  float x=(length(xz)-RD)/WD;
+  return -DD*sqrt(max(1.0-x*x,0.0));
 }
 
 // sharpened-log fence on a ring (radius vector rr for an ellipse), centre c, base y0, height ht
@@ -229,16 +232,13 @@ vec2 people(vec3 p){
 
 vec2 map(vec3 p){
   // ground: a height field with the mound and ditches
-  float H=groundH(p.xz);
   float r=length(p.xz);
-  float eb=length((p.xz-vec2(BX,0.0))/BD);
-  bool steep=abs(r-RD)<WD+0.5 || abs(eb-1.0)*BD.y<WD+0.5;
-  float dg=(p.y-H)*(steep?0.5:0.9);
+  float dg=max(p.y,-ditchSD(p));
   float md=moundD(p);
   dg=smin(dg,md,0.8);
   float id=0.0;
   if(u_site<0.5){
-    if(H<-0.25) id=1.0;
+    if(p.y<-0.25) id=1.0;
     if(r<RB+0.3 && u_mound>0.01 && md<0.05 && p.y>0.08){
       id=u_turf>0.5 ? 0.0 : 1.0;
       if(u_band>0.5){ float k=mod(floor(p.y/0.7),3.0); id=k<0.5?1.0:(k<1.5?12.0:11.0); }
