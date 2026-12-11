@@ -48,8 +48,8 @@ export default async ({ project }) => {
       </Scene>
       <Scene t0={c14} t1={c15} set={{ site: 0, ...MOTTE, pal: 1, tower: 1, bditch: 1, bpal: 1, bld: 1 }} anims={{ tx: [[c14, 6], [c15, 5]], ty: [[c14, 5], [c15, 6]], ang: [[c14, 1.75], [c15, 1.55]], dist: [[c14, 14], [c15, 13]], h: [[c14, -2], [c15, -1.5]], lens: [[c14, 1.0], [c15, 1.0]] }} />
       <Scene t0={c15} t1={c16} set={{ site: 0, ...MOTTE, pal: 1, tower: 1, bditch: 1, bpal: 1, bld: 1 }} anims={{ bridge: [[K("long"), 0], [K("tower gate"), 1]], tx: [[c15, 8], [c16, 7]], ty: [[c15, 3.5], [c16, 4]], ang: [[c15, 0.55], [c16, 0.3]], dist: [[c15, 19], [c16, 17]], h: [[c15, 3], [c16, 3.5]], lens: [[c15, 1.0], [c16, 1.0]] }} />
-      <Scene t0={c16} t1={c17} set={{ site: 0, ...FULL }} anims={{ fire: [[c16 + 0.2, 0], [c17, 1]], ty: [[c16, 10], [c17, 10]], ang: [[c16, -0.5], [c17, -0.25]], dist: [[c16, 13], [c17, 12]], h: [[c16, 1.0], [c17, 1.5]], lens: [[c16, 1.1], [c17, 1.1]] }} />
-      <Scene t0={c17} t1={c18} set={{ site: 0, ...FULL, fire: 1 }} anims={{ hide: [[K("hides") - 0.6, 0], [c18 - 0.1, 1]], ty: [[c17, 10], [c18, 10]], ang: [[c17, -0.1], [c18, 0.25]], dist: [[c17, 12], [c18, 12]], h: [[c17, 1.5], [c18, 2.0]], lens: [[c17, 1.1], [c18, 1.1]] }} />
+      <Scene t0={c16} t1={c17} set={{ site: 0, ...FULL }} anims={{ fire: [[c16 + 0.2, 0], [c17, 1]], ty: [[c16, 10], [c17, 10]], ang: [[c16, -0.5], [c17, -0.25]], dist: [[c16, 18], [c17, 17]], h: [[c16, 1.0], [c17, 1.5]], lens: [[c16, 1.1], [c17, 1.1]] }} />
+      <Scene t0={c17} t1={c18} set={{ site: 0, ...FULL, fire: 1 }} anims={{ hide: [[K("hides") - 0.6, 0], [c18 - 0.1, 1]], ty: [[c17, 10], [c18, 10]], ang: [[c17, -0.1], [c18, 0.25]], dist: [[c17, 17], [c18, 16]], h: [[c17, 1.5], [c18, 2.0]], lens: [[c17, 1.1], [c18, 1.1]] }} />
       <Scene t0={c18} t1={c19} set={{ site: 0, ditch: 1, dig: 1, carry: 1, wa: 1.0 }} anims={{ mound: [[c18, 0.45], [c19, 0.75]], ang: [[c18, -0.4], [c19, -0.1]], dist: [[c18, 26], [c19, 23]], h: [[c18, 9], [c19, 8]], ty: [[c18, 2], [c19, 2]], lens: [[c18, 1.0], [c19, 1.0]] }}>
         <Card s={c18} t0={K("24000")} t1={c19} title="24,000" sub="DAYS OF WORK" />
       </Scene>

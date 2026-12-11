@@ -19,7 +19,22 @@ const float PI = 3.14159265;
 float sweepF(vec2 d){ return (atan(d.y,d.x)+PI)/(2.0*PI); }
 float sweepOn(float f, float k){ return clamp((k*1.04-f)*25.0,0.0,1.0); }
 
-float moundH(float r){ return HM*clamp(u_mound,0.0,1.0)*(1.0-smoothstep(RT,RB,r)); }
+float moundH(float r){ return HM*clamp(u_mound,0.0,1.0)*clamp((RB-r)/(RB-RT),0.0,1.0); }
+// exact capped cone (iq): p centred at mid-height, half height h, bottom radius r1, top radius r2
+float sdCone2(vec3 p, float h, float r1, float r2){
+  vec2 q=vec2(length(p.xz),p.y);
+  vec2 k1=vec2(r2,h), k2=vec2(r2-r1,2.0*h);
+  vec2 ca=vec2(q.x-min(q.x,(q.y<0.0)?r1:r2),abs(q.y)-h);
+  vec2 cb=q-k1+k2*clamp(dot(k1-q,k2)/dot(k2,k2),0.0,1.0);
+  float s=(cb.x<0.0 && ca.y<0.0)?-1.0:1.0;
+  return s*sqrt(min(dot(ca,ca),dot(cb,cb)));
+}
+float moundD(vec3 p){
+  float k=clamp(u_mound,0.0,1.0);
+  if(k<0.01) return 1e3;
+  float hh=0.5*HM*k;
+  return sdCone2(p-vec3(0.0,hh-0.3,0.0),hh,RB-0.3,RT-0.3+0.4*(1.0-k))-0.3;
+}
 float ditchA(vec2 xz){
   if(u_ditch<0.001) return 0.0;
   float r=length(xz);
@@ -40,7 +55,7 @@ float ditchB(vec2 xz){
 float groundH(vec2 xz){
   float dep=max(ditchA(xz),ditchB(xz));
   float s=u_site>0.5 ? 0.6 : 1.0;          // today: ditches partly silted up
-  return moundH(length(xz))-DD*s*dep;
+  return -DD*s*dep;
 }
 
 // sharpened-log fence on a ring (radius vector rr for an ellipse), centre c, base y0, height ht
@@ -204,12 +219,15 @@ vec2 map(vec3 p){
   // ground: a height field with the mound and ditches
   float H=groundH(p.xz);
   float r=length(p.xz);
-  bool steep=r<RD+WD+0.5 || length((p.xz-vec2(BX,0.0))/(BD+WD+0.5))<1.0;
-  float dg=(p.y-H)*(steep?0.45:0.9);
+  float eb=length((p.xz-vec2(BX,0.0))/BD);
+  bool steep=abs(r-RD)<WD+0.5 || abs(eb-1.0)*BD.y<WD+0.5;
+  float dg=(p.y-H)*(steep?0.5:0.9);
+  float md=moundD(p);
+  dg=smin(dg,md,0.8);
   float id=0.0;
   if(u_site<0.5){
     if(H<-0.25) id=1.0;
-    if(r<RB && u_mound>0.01 && p.y>0.05){
+    if(r<RB+0.3 && u_mound>0.01 && md<0.05 && p.y>0.08){
       id=u_turf>0.5 ? 0.0 : 1.0;
       if(u_band>0.5){ float k=mod(floor(p.y/0.7),3.0); id=k<0.5?1.0:(k<1.5?12.0:11.0); }
     }
