@@ -53,10 +53,10 @@ export default async ({ project }) => {
       <Scene t0={c18} t1={c19} set={{ site: 0, ditch: 1, dig: 1, carry: 1, wa: 1.0 }} anims={{ mound: [[c18, 0.45], [c19, 0.75]], ang: [[c18, -0.4], [c19, -0.1]], dist: [[c18, 26], [c19, 23]], h: [[c18, 9], [c19, 8]], ty: [[c18, 2], [c19, 2]], lens: [[c18, 1.0], [c19, 1.0]] }}>
         <Card s={c18} t0={K("24000")} t1={c19} title="24,000" sub="DAYS OF WORK" />
       </Scene>
-      <Scene t0={c19} t1={c20} set={{ site: 1, ditch: 1, mound: 1, bditch: 1 }} anims={{ tx: [[c19, 9], [c20, 9]], ty: [[c19, 2], [c20, 2]], ang: [[c19, 0.6], [c20, 0.35]], dist: [[c19, 34], [c20, 31]], h: [[c19, 12], [c20, 11]], lens: [[c19, 1.0], [c20, 1.0]] }}>
+      <Scene t0={c19} t1={c20} set={{ site: 1, ditch: 1, mound: 1, bditch: 1 }} anims={{ tx: [[c19, 9], [c20, 9]], ty: [[c19, 1], [c20, 1]], ang: [[c19, 1.9], [c20, 1.6]], dist: [[c19, 28], [c20, 26]], h: [[c19, 15], [c20, 14]], lens: [[c19, 1.0], [c20, 1.0]] }}>
         <Card s={c19} t0={c19 + 0.2} t1={c20} title="~700" sub="STILL SURVIVE IN ENGLAND" />
       </Scene>
-      <Scene t0={c20} t1={DUR} set={{ site: 0, ...FULL, hide: 1, look: 1, crowd: 1 }} anims={{ tx: [[c20, 9], [DUR, 10]], ty: [[c20, 4], [DUR, 4]], ang: [[c20, 0.15], [DUR, 0.5]], dist: [[c20, 31], [DUR, 28]], h: [[c20, 11], [DUR, 10]], lens: [[c20, 1.0], [DUR, 1.0]] }}>
+      <Scene t0={c20} t1={DUR} set={{ site: 0, ...FULL, hide: 1, look: 1, crowd: 1 }} anims={{ tx: [[c20, 9], [DUR, 9]], ty: [[c20, 3], [DUR, 3]], ang: [[c20, 1.25], [DUR, 1.6]], dist: [[c20, 30], [DUR, 28]], h: [[c20, 17], [DUR, 15]], lens: [[c20, 1.0], [DUR, 1.0]] }}>
         <Label s={c20} t0={K("motte and")} t1={DUR} text="MOTTE-AND-BAILEY CASTLE" />
       </Scene>
       <Captions />

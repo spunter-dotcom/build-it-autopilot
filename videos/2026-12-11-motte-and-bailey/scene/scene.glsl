@@ -234,7 +234,7 @@ vec2 map(vec3 p){
   }
   vec2 res=vec2(dg,id);
   // forest behind
-  res=opU(res,pForest(p-vec3(8.0,0.0,0.0),6.0,32.0,-40.0,-28.0));
+  res=opU(res,pForest(p-vec3(8.0,0.0,0.0),7.0,28.0,-35.0,-28.0));
   if(u_site<0.5){
     // a rough outcrop: no time to cut stone
     res=opU(res,pRock(p-vec3(-16.0,0.0,9.0),1.6));
