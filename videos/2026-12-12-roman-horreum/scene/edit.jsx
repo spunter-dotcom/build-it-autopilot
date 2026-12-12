@@ -24,7 +24,7 @@ export default async ({ project }) => {
     c13 = C("last a covered"), c14 = C("this is a horreum"), c15 = C("rome had"), c16 = C("congratulations");
   p.compose(
     <frame width={1080} height={1920} layout="none">
-      <Scene t0={0} t1={c1} set={{ heap: 1, cut: 1, work: 1 }} anims={{ rot: [[0.3, 0], [c1, 0.8]], ang: [[0, 0.5], [c1, 0.2]], dist: [[0, 17], [c1, 14]], h: [[0, 9], [c1, 7]], ty: [[0, 1.0], [c1, 1.0]], lens: [[0, 1.0], [c1, 1.0]] }} />
+      <Scene t0={0} t1={c1} set={{ heap: 1, cut: 1, work: 1 }} anims={{ rot: [[0.3, 0], [c1, 0.8]], ang: [[0, 0.5], [c1, 0.2]], dist: [[0, 20], [c1, 17]], h: [[0, 5], [c1, 4]], ty: [[0, 1.5], [c1, 1.5]], lens: [[0, 1.0], [c1, 1.0]] }} />
       <Scene t0={c1} t1={c2} set={{ work: 1 }} anims={{ ang: [[c1, 0.9], [c2, 0.5]], dist: [[c1, 30], [c2, 26]], h: [[c1, 6], [c2, 5]], ty: [[c1, 3], [c2, 3]], lens: [[c1, 1.0], [c2, 1.0]] }}>
         <Card s={c1} t0={c1 + 0.3} t1={c2} title="ANCIENT ROME" sub="A CITY OF BREAD" />
       </Scene>
@@ -41,7 +41,7 @@ export default async ({ project }) => {
       <Scene t0={c10} t1={c11} set={{ ...PROPPED }} anims={{ stone: [[K("build"), 0], [K("thick"), 1]], ang: [[c10, -0.5], [c11, -0.2]], dist: [[c10, 25], [c11, 22]], h: [[c10, 4], [c11, 5]], ty: [[c10, 3], [c11, 3]], lens: [[c10, 1.0], [c11, 1.0]] }}>
         <Card s={c10} t0={K("up to")} t1={c11} title="UP TO 1 M" sub="THICK STONE WALLS" />
       </Scene>
-      <Scene t0={c11} t1={c12} set={{ ...PROPPED, stone: 1 }} anims={{ win: [[K("windows"), 0], [K("high"), 1]], door: [[K("few small"), 0], [K("doors"), 1]], ang: [[c11, 0.7], [c12, 1.2]], dist: [[c11, 17], [c12, 16]], h: [[c11, 4], [c12, 3]], ty: [[c11, 3], [c12, 2.5]], lens: [[c11, 1.0], [c12, 1.0]] }} />
+      <Scene t0={c11} t1={c12} set={{ ...PROPPED, stone: 1 }} anims={{ win: [[K("windows"), 0], [K("high"), 1]], door: [[K("few small"), 0], [K("doors"), 1]], ang: [[c11, 0.4], [c12, 0.75]], dist: [[c11, 19], [c12, 17]], h: [[c11, 4], [c12, 3]], ty: [[c11, 3], [c12, 2.5]], lens: [[c11, 1.0], [c12, 1.0]] }} />
       <Scene t0={c12} t1={c13} set={{ ...PROPPED, stone: 1, win: 1, door: 1, cut: 1 }} anims={{ plaster: [[K("coat"), 0], [K("dregs"), 1]], ang: [[c12, 0.1], [c13, 0.3]], dist: [[c12, 12], [c13, 10]], h: [[c12, 2.5], [c13, 2]], ty: [[c12, 3], [c13, 3]], tx: [[c12, -3], [c13, -1]], lens: [[c12, 1.0], [c13, 1.0]] }} />
       <Scene t0={c13} t1={c14} set={{ ...PROPPED, stone: 1, win: 1, door: 1, plaster: 1 }} anims={{ porch: [[K("covered"), 0], [K("porch") + 0.4, 1]], carry: [[K("sacks"), 0], [c14, 1]], ang: [[c13, 1.1], [c14, 1.35]], dist: [[c13, 15], [c14, 13]], h: [[c13, 3], [c14, 2.5]], ty: [[c13, 2], [c14, 2]], tx: [[c13, 10], [c14, 11]], lens: [[c13, 1.0], [c14, 1.0]] }} />
       <Scene t0={c14} t1={c15} set={{ ...DONE }} anims={{ ang: [[c14, 0.9], [c15, 0.6]], dist: [[c14, 30], [c15, 27]], h: [[c14, 5], [c15, 4]], ty: [[c14, 3], [c15, 3]], tx: [[c14, 1.5], [c15, 1.5]], lens: [[c14, 1.0], [c15, 1.0]] }}>

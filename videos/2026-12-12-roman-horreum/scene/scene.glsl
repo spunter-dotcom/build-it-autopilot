@@ -29,7 +29,7 @@ vec2 building(vec3 p){
   res=opU(res,pRoof(p-vec3(0.0,6.0,0.0),21.2,4.8,2.3,6.0));
   // ---- grain heap on the ground (barn), rotting from the bottom ----
   if(u_heap>0.01){
-    float h=max(sdEllipsoid(p,vec3(8.0,2.3*u_heap,2.8)),-p.y);
+    float h=max(sdEllipsoid(p,vec3(8.0,3.0*u_heap,3.0)),-p.y);
     float rotLine=0.9*u_rot+0.15*noise2(p.xz*2.0)*u_rot;
     res=opU(res,vec2(h,p.y<rotLine?15.0:13.0));
   }
