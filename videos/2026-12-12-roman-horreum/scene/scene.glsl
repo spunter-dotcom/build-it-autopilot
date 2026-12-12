@@ -17,7 +17,7 @@ vec2 building(vec3 p){
   float kx=clamp(floor((x+8.75)/2.5+0.5),0.0,7.0);
   vec3 o=vec3(x-(-8.75+2.5*kx),p.y,abs(p.z)-off-3.6);
   if(u_vent>0.01) w=max(w,-sdBox(o-vec3(0.0,0.5,0.0),vec3(0.3*u_vent,0.2,0.6)));
-  if(u_win>0.01) w=max(w,-sdBox(o-vec3(0.0,5.0,0.0),vec3(0.14,0.55*u_win,0.6)));
+  if(u_win>0.01) w=max(w,-sdBox(o-vec3(0.0,5.0,0.0),vec3(0.24,0.6*u_win,0.6)));
   // door in the +x gable: wide barn door, then a small door at floor level
   float dw=mix(2.0,0.65,u_door), db=1.0*u_floor, dt=mix(3.8,3.1,u_door);
   w=max(w,-sdBox(vec3(x-9.6,p.y-0.5*(db+dt),p.z),vec3(0.6,0.5*(dt-db),dw)));
@@ -54,7 +54,7 @@ vec2 building(vec3 p){
   // ---- air puffs blowing under the floor, along z, through the vents ----
   if(u_air>0.01){
     vec3 a=vec3(x-(-8.75+2.5*kx),p.y-0.5,mod(p.z+u_time*3.0+0.7*kx,2.0)-1.0);
-    float d=length(a)-0.13*u_air;
+    float d=length(a)-0.09*u_air;
     d=min(d,max(1.0-abs(a.z),0.05));
     d=max(d,abs(p.z)-5.5);
     res=opU(res,vec2(d,12.0));
