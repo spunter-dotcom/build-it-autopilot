@@ -3,7 +3,6 @@
 ## Next (the producer takes the first unchecked one)
 Rewritten 2026-12-13 by the weekly analyst from the 2026-12-13 Metricool snapshot. Leads: food storage (yakhchal 1,304, ice house 1,301; median engagement 14.0%), ships (merchant ship 1,359, Syracusia 2,761), siege (siege tower 1,391, ballista 1,018) and castles (drawbridge 1,094). 5 resemble them, 2 are experiments (new families, carried over, marked). Open with a question (rule 3), use 2 naming beats (rule 5), and alternate length arms S/L (Active experiment; next is S). Keep scenes light: two of this week's five builds timed out in the finisher.
 
-- [ ] Egyptian mud-brick grain silos (domed beehive silos filled from the top, emptied through a low hatch)
 - [ ] Onager (Roman one-armed torsion catapult with a twisted-rope spring)
 - [ ] Polynesian double-hulled voyaging canoe (two hulls lashed to cross-beams with coconut-fibre cord)
 - [ ] Smokehouse (curing and preserving meat and fish with slow smoke)
@@ -15,6 +14,7 @@ Rewritten 2026-12-13 by the weekly analyst from the 2026-12-13 Metricool snapsho
 charcoal clamp · pottery kiln · saw pit · ropewalk · warp-weighted loom · straw beehive (skep) · bread oven · weir · hand quern · rope-and-pulley hoist · wooden barrel · thatched roof · timber-frame house · stone fireplace and chimney · palisade fort
 
 ## Done
+- [x] 2026-12-14 Egyptian mud-brick grain silos (domed beehive silos filled from the top, emptied through a low hatch)
 - [x] 2026-12-12 Roman horreum (raised-floor granary)
 - [x] 2026-12-11 Motte-and-bailey castle (earth mound, timber keep and palisade)
 - [x] 2026-12-10 Chinese junk with watertight bulkhead compartments
