@@ -63,8 +63,10 @@ vec2 map(vec3 p){
   }
   if(u_mice>0.01){
     for(int i=0;i<3;i++){
-      float a=u_time*(1.4+0.4*float(i))+2.1*float(i);
-      vec3 m=p-vec3(3.5*cos(a),0.0,3.1*sin(a));
+      float a=u_time*1.3+2.09*float(i);
+      vec2 mp=vec2(1.7*cos(a),1.4*sin(a));
+      float r2=dot(mp/vec2(2.8,2.4),mp/vec2(2.8,2.4));
+      vec3 m=p-vec3(mp.x,1.5*u_heap*sqrt(max(1.0-r2,0.0))-0.06,mp.y);
       float d=min(sdEllipsoid(m-vec3(0.0,0.16,0.0),vec3(0.28,0.16,0.28)),sdCapsule(m,vec3(0.0,0.06,0.0),vec3(0.5*sin(a),0.03,-0.5*cos(a)),0.03));
       res=opU(res,vec2(d,7.0));
     }
