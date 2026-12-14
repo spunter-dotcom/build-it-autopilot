@@ -1,6 +1,6 @@
 // scene.glsl: Egyptian mud-brick grain silos. One world.
 // Hero silo at the origin (radius 2.6, wall to y=3.2, dome to y=5.8), steps on its -x side, door on +x.
-// Six more silos and a low enclosure wall ring a courtyard centred at (0,0,-8.5).
+// Six more silos and a low enclosure wall ring a courtyard centred at (0,0,-10).
 // Wheat field at x 12..24, z 2..12. Brick yard at x -16..-12, z 3..8. Village and river far back.
 
 const float SR=2.6, SH=3.2, SI=2.25;
@@ -75,7 +75,7 @@ vec2 map(vec3 p){
     vec3 s=drop(p-vec3(4.0,-0.45,1.9),u_scribe);
     res=opU(res,pPerson(s,0.35,0.55));
     res=opU(res,pPlank(s-vec3(0.0,1.05,0.28),vec3(0.24,0.17,0.02)));
-    res=opU(res,pBlock(s-vec3(0.0,0.42,0.0),vec3(0.5,0.04,0.45),9.3));
+    res=opU(res,pBlock(s-vec3(0.0,0.42,0.0),vec3(0.5,0.04,0.45),13.0));
   }
   if(u_sacks>0.01){
     float n=count(u_sacks,3.0);
@@ -87,20 +87,20 @@ vec2 map(vec3 p){
   res=opU(res,pPerson(p-vec3(-3.9,0.0,3.2),u_work,0.4));
   // ---- the other six silos and the courtyard wall ----
   if(u_more>0.01){
-    vec3 c=p-vec3(0.0,0.0,-8.5);
-    float rb=abs(length(c.xz)-8.5)-3.0;
+    vec3 c=p-vec3(0.0,0.0,-10.0);
+    float rb=abs(length(c.xz)-10.0)-3.0;
     if(rb>0.5 || p.y>6.5) res=opU(res,vec2(max(rb,p.y-6.0),0.0));
     else {
       float n=count(u_more,6.0);
       for(int k=1;k<7;k++){
         if(float(k)>n) break;
         float a=6.2832*float(k)/7.0;
-        vec3 q=c-8.5*vec3(sin(a),0.0,cos(a));
+        vec3 q=c-10.0*vec3(sin(a),0.0,cos(a));
         float d=silOuter(q,SR);
         res=opU(res,vec2(d,1.0));
       }
     }
-    float w=max(abs(length(c.xz)-13.0)-0.3,p.y-1.8*clamp(u_more*1.5,0.0,1.0));
+    float w=max(abs(length(c.xz)-14.5)-0.3,p.y-1.8*clamp(u_more*1.5,0.0,1.0));
     w=max(w,-max(3.5-abs(p.x),-p.z));
     res=opU(res,vec2(w,1.0));
   }
