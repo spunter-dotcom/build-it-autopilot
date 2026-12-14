@@ -64,8 +64,8 @@ vec2 map(vec3 p){
   if(u_mice>0.01){
     for(int i=0;i<3;i++){
       float a=u_time*(1.4+0.4*float(i))+2.1*float(i);
-      vec3 m=p-vec3(3.2*cos(a),0.0,2.8*sin(a));
-      float d=min(sdEllipsoid(m-vec3(0.0,0.1,0.0),vec3(0.16,0.1,0.16)),length(m-vec3(0.0,0.14,0.0))-0.07);
+      vec3 m=p-vec3(3.5*cos(a),0.0,3.1*sin(a));
+      float d=min(sdEllipsoid(m-vec3(0.0,0.16,0.0),vec3(0.28,0.16,0.28)),sdCapsule(m,vec3(0.0,0.06,0.0),vec3(0.5*sin(a),0.03,-0.5*cos(a)),0.03));
       res=opU(res,vec2(d,7.0));
     }
   }
@@ -110,7 +110,7 @@ vec2 map(vec3 p){
     float fb=sdRoundBox(f-vec3(0.0,0.6,0.0),vec3(6.0,0.6,5.0),0.0);
     if(fb>0.5) res=opU(res,vec2(fb,0.0));
     else {
-      float h=mix(1.0,0.12,u_harv)+0.08*noise2(f.xz*6.0);
+      float h=mix(1.0,0.12,u_harv)+0.08*noise2(f.xz*6.0)-mix(0.18,0.03,u_harv)*(0.5+0.5*sin(f.z*9.0));
       res=opU(res,vec2(max(sdRoundBox(f,vec3(6.0,2.0,5.0),0.1),p.y-h)*0.8,13.0));
     }
     res=opU(res,pPerson(p-vec3(12.4,0.0,4.0),1.0,0.15));
@@ -122,7 +122,7 @@ vec2 map(vec3 p){
     float yb=sdRoundBox(y-vec3(0.0,0.5,0.0),vec3(3.5,0.8,3.0),0.0);
     if(yb>0.5) res=opU(res,vec2(yb,0.0));
     else {
-      res=opU(res,vec2(sdEllipsoid(y-vec3(-2.2,0.0,-1.5),vec3(1.0,0.12,0.8)),15.0));
+      res=opU(res,vec2(sdEllipsoid(y-vec3(-2.2,0.0,-1.5),vec3(1.0,0.15,0.8)),3.0));
       vec3 b=y-vec3(-1.2,0.0,0.0);
       float ix=clamp(floor(b.x/0.7+0.5),0.0,5.0), iz=clamp(floor(b.z/0.55+0.5),0.0,3.0);
       vec3 q=b-vec3(0.7*ix,0.0,0.55*iz);
