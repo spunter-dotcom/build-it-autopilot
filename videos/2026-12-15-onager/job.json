@@ -1,1 +1,12 @@
-{"status": "built", "mode": "schedule", "title": "You built an onager", "dur": 69.0, "voice_job": "f1ff455b-ba76-4489-a7aa-369e9f7f18b0", "credits": 5.29}
+{
+ "status": "done",
+ "mode": "schedule",
+ "title": "You built an onager",
+ "dur": 69.0,
+ "voice_job": "f1ff455b-ba76-4489-a7aa-369e9f7f18b0",
+ "credits": 5.29,
+ "media_id": "eec2464b-05eb-4177-b14e-e3473eb4222d",
+ "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3LvT5i9PefYlBMVDjl5avV3QPFV/eec2464b-05eb-4177-b14e-e3473eb4222d.mp4",
+ "metricool_post_id": 469133661,
+ "post_time": "2026-12-15 18:30"
+}
