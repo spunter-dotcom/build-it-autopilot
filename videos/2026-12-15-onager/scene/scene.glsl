@@ -42,7 +42,7 @@ vec2 machine(vec3 mp){
       res=opU(res,pBeam(l,vec3(0.7,0.05,0.05)));
     }
   }
-  float ab=sdCapsule(mp,PIV,armTip(),0.12)-1.0;
+  float ab=sdCapsule(drop(mp,u_arm),PIV,armTip(),0.12)-1.0;
   if(u_arm>0.01 && ab>0.3) res=opU(res,vec2(ab,0.0));
   else if(u_arm>0.01){
     vec3 q=drop(mp,u_arm);
@@ -57,7 +57,7 @@ vec2 machine(vec3 mp){
     }
   }
   if(u_cush>0.01) res=opU(res,vec2(sdEllipsoid(mp-vec3(0.36,2.55,0.0),vec3(0.2,0.3,0.55)*u_cush),13.0));
-  float wb=sdRoundBox(mp-vec3(-2.6,0.75,0.0),vec3(0.75,0.75,1.4),0.0);
+  float wb=sdRoundBox(drop(mp,u_wind)-vec3(-2.6,0.75,0.0),vec3(0.75,0.75,1.4),0.0);
   if(u_wind>0.01 && wb>0.3) res=opU(res,vec2(wb,0.0));
   else if(u_wind>0.01){
     vec3 w=drop(mp,u_wind);
