@@ -19,12 +19,10 @@ vec2 machine(vec3 mp){
     vec3 fz=vec3(f.x,f.y,abs(f.z));
     res=opU(res,pBeam(fz-vec3(-0.9,0.22,0.85),vec3(2.2,0.2,0.14)));
     res=opU(res,pBeam(f-vec3(-3.0,0.22,0.0),vec3(0.14,0.18,0.85)));
-    res=opU(res,pBeam(f-vec3(-1.7,0.22,0.0),vec3(0.14,0.18,0.85)));
     res=opU(res,pBeam(f-vec3(1.15,0.22,0.0),vec3(0.14,0.18,0.85)));
     // upright with the stop beam at the front
     res=opU(res,pBeam(fz-vec3(0.55,1.35,0.85),vec3(0.12,1.3,0.12)));
     res=opU(res,pBeam(f-vec3(0.55,2.55,0.0),vec3(0.15,0.15,0.98)));
-    res=opU(res,pLog(fz,vec3(1.25,0.4,0.85),vec3(0.62,2.2,0.85),0.08));
   }
   if(u_rope>0.01){
     vec3 s=mp-vec3(PIV.x,PIV.y,0.0);
@@ -35,12 +33,6 @@ vec2 machine(vec3 mp){
     res=opU(res,vec2(d*0.8,13.0));
     vec3 sz=vec3(s.x,s.y,abs(s.z));
     if(u_rope>0.95) res=opU(res,pBlock(sz-vec3(0.0,0.0,1.04),vec3(0.3,0.3,0.05),7.0));
-    // twisting levers on the iron caps
-    if(u_twist>0.01 && u_twist<0.99){
-      float ta=u_twist*9.0;
-      vec3 l=sz-vec3(0.0,0.0,1.14); l.xy=rot(ta)*l.xy;
-      res=opU(res,pBeam(l,vec3(0.7,0.05,0.05)));
-    }
   }
   float ab=sdCapsule(drop(mp,u_arm),PIV,armTip(),0.12)-1.0;
   if(u_arm>0.01 && ab>0.3) res=opU(res,vec2(ab,0.0));
@@ -67,7 +59,6 @@ vec2 machine(vec3 mp){
     res=opU(res,vec2(max(length(dr.xy)-0.14,abs(dr.z)-1.05),3.0));
     vec3 h=wz-vec3(-2.6,0.8,1.12); h.xy=rot(u_cock*14.0)*h.xy;
     res=opU(res,pBeam(h,vec3(0.55,0.04,0.04)));
-    res=opU(res,pBeam(h,vec3(0.04,0.55,0.04)));
   }
   if(u_wind>0.01 && u_cock>0.02){ float t=armTh(); res=opU(res,pRope(drop(mp,u_wind),vec3(-2.6,0.94,0.0),PIV+2.2*vec3(sin(t),cos(t),0.0))); }
   if(u_pin>0.01) res=opU(res,vec2(sdCapsule(drop(mp,u_pin),vec3(-3.05,0.3,0.0),vec3(-3.05,1.0,0.0),0.05),7.0));
@@ -96,20 +87,15 @@ vec2 donkey(vec3 p){
   d=smin(d,sdCapsule(p,vec3(0.55,1.25,0.0),vec3(0.95,1.7,0.0),0.15),0.1);
   d=smin(d,sdEllipsoid(p-vec3(1.15,1.62,0.0),vec3(0.3,0.14,0.13)),0.06);
   vec3 pz=vec3(p.x,p.y,abs(p.z));
-  d=min(d,sdCapsule(pz,vec3(0.95,1.78,0.06),vec3(0.85,2.12,0.1),0.04));
   d=min(d,sdCapsule(pz,vec3(0.45,1.0,0.14),vec3(0.45,0.0,0.14),0.06));
   float k=1.4*u_dkick;
   vec3 hip=vec3(-0.5,1.05,0.14), foot=hip+0.98*vec3(-sin(k),-cos(k),0.0);
   d=min(d,sdCapsule(pz,hip,foot,0.065));
-  d=min(d,sdCapsule(p,vec3(-0.72,1.25,0.0),vec3(-0.95,0.75,0.0),0.03));
   vec2 res=vec2(d,1.0);
   // stones kicked back
   if(u_spray>0.01 && u_spray<0.99){
-    for(int i=0;i<3;i++){
-      float fi=float(i);
-      vec3 sp=vec3(-1.2-5.0*u_spray*(1.0+0.15*fi),0.3+3.0*u_spray*(1.0-u_spray)*(1.2-0.2*fi),-0.4+0.4*fi);
-      res=opU(res,vec2(length(p-sp)-0.12,2.0));
-    }
+    vec3 sp=vec3(-1.2-5.0*u_spray,0.3+3.6*u_spray*(1.0-u_spray),0.0);
+    res=opU(res,vec2(length(vec3(p.x,p.y,abs(p.z)-0.25)-sp)-0.13,2.0));
   }
   return res;
 }
@@ -136,8 +122,7 @@ vec2 map(vec3 p){
     float i=clamp(floor(-db.x/0.9+0.5),0.0,3.0);
     res=opU(res,pBlock(db+vec3(0.9*i,0.0,0.9-0.6*i),vec3(0.35,0.25,0.3)*u_hit,2.0));
   }
-  float t1=length(q.xz-vec2(-8.0,-9.0))-2.5, t2=length(q.xz-vec2(14.0,-12.0))-2.5;
-  res=opU(res, t1>0.5 ? vec2(t1,0.0) : pTree(q-vec3(-8.0,0.0,-9.0),5.5));
+  float t2=length(q.xz-vec2(14.0,-12.0))-2.5;
   res=opU(res, t2>0.5 ? vec2(t2,0.0) : pTree(q-vec3(14.0,0.0,-12.0),6.0));
   // site 1: stone wall under the machine, cracking
   {
@@ -157,7 +142,7 @@ vec2 map(vec3 p){
     vec3 h=d-vec3(-4.2,0.0,-1.2);
     float hb=length(h-vec3(0.6,0.9,0.0))-1.4;
     if(hb>0.4) res=opU(res,vec2(hb,0.0));
-    else { res=opU(res,pPerson(h,1.0,0.3)); res=opU(res,pLog(h,vec3(0.3,1.3,0.0),vec3(1.4,1.6,0.0),0.025)); }
+    else res=opU(res,pPerson(h,1.0,0.3));
     float rb=length(d-vec3(2.5,0.0,-2.0))-0.8;
     res=opU(res, rb>0.3 ? vec2(rb,0.0) : pRock(d-vec3(2.5,0.0,-2.0),0.6));
   }
