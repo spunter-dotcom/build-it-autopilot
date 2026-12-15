@@ -68,7 +68,9 @@ vec2 machine(vec3 mp){
     if(u_cock>0.02) res=opU(res,pRope(w,vec3(-2.6,0.94,0.0),PIV+2.2*vec3(sin(t),cos(t),0.0)));
   }
   if(u_pin>0.01) res=opU(res,vec2(sdCapsule(drop(mp,u_pin),vec3(-3.05,0.3,0.0),vec3(-3.05,1.0,0.0),0.05),7.0));
-  if(u_crew>0.01){
+  float cb=sdRoundBox(vec3(mp.x,mp.y,abs(mp.z))-vec3(-3.22,0.8,1.55),vec3(0.95,0.9,0.4),0.0);
+  if(u_crew>0.01 && cb>0.3) res=opU(res,vec2(cb,0.0));
+  else if(u_crew>0.01){
     vec3 c=drop(vec3(mp.x,mp.y,abs(mp.z)),u_crew);
     for(int i=0;i<4;i++) res=opU(res,pPerson(c-vec3(-3.9+0.45*float(i),0.0,1.55),0.6+0.4*sin(u_cock*20.0+float(i)),0.2+0.17*float(i)));
   }
@@ -123,10 +125,10 @@ vec2 map(vec3 p){
     float wd=sdRoundBox(w-vec3(0.0,4.0,0.0),vec3(1.2,4.0,14.0),0.02);
     wd=max(wd,-(length(w-vec3(-1.2,3.6,0.0))-1.6*u_hit));
     res=opU(res,vec2(wd,2.0));
-    for(int i=0;i<4;i++) res=opU(res,pBlock(p-vec3(43.0-0.9*float(i),0.25,-0.8+0.6*float(i)),vec3(0.35,0.25,0.3)*u_hit,2.0));
-    res=opU(res,pTree(p-vec3(-8.0,0.0,-9.0),5.5));
-    res=opU(res,pTree(p-vec3(14.0,0.0,-12.0),6.0));
-    res=opU(res,pTree(p-vec3(-14.0,0.0,6.0),5.0));
+    if(u_hit>0.01) for(int i=0;i<4;i++) res=opU(res,pBlock(p-vec3(43.0-0.9*float(i),0.25,-0.8+0.6*float(i)),vec3(0.35,0.25,0.3)*u_hit,2.0));
+    float t1=length(p.xz-vec2(-8.0,-9.0))-2.5, t2=length(p.xz-vec2(14.0,-12.0))-2.5;
+    res=opU(res, t1>0.5 ? vec2(t1,0.0) : pTree(p-vec3(-8.0,0.0,-9.0),5.5));
+    res=opU(res, t2>0.5 ? vec2(t2,0.0) : pTree(p-vec3(14.0,0.0,-12.0),6.0));
   } else if(u_site<1.5){
     vec3 mp=p-vec3(0.0,4.0,0.0);
     vec3 kp=mp-vec3(1.3,0.0,0.0); kp.xy=rot(-0.16*u_kick)*kp.xy; kp+=vec3(1.3,0.0,0.0);
@@ -136,7 +138,7 @@ vec2 map(vec3 p){
     float id=2.0;
     float cr=abs(w.y-2.0+0.9*sin(w.z*1.7)+0.5*sin(w.z*4.3));
     float cr2=abs(w.z-0.5+0.6*sin(w.y*2.3));
-    if(min(cr,cr2)<0.07*u_crack && wd<0.02) id=15.0;
+    if(min(cr,cr2)<0.035*u_crack && wd<0.02) id=15.0;
     res=opU(res,vec2(wd,id));
     res=opU(res,pWall(p-vec3(-1.4,4.0,2.9),vec3(4.2,0.5,0.12),2.0));
   } else {
