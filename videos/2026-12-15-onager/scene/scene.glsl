@@ -58,7 +58,7 @@ vec2 machine(vec3 mp){
   }
   if(u_cush>0.01) res=opU(res,vec2(sdEllipsoid(mp-vec3(0.36,2.55,0.0),vec3(0.2,0.3,0.55)*u_cush),13.0));
   float wb=sdRoundBox(mp-vec3(-2.6,0.75,0.0),vec3(0.75,0.75,1.4),0.0);
-  if(u_wind>0.01 && wb>0.3) res=opU(res,vec2(min(wb,sdCapsule(mp,vec3(-2.6,0.94,0.0),armTip(),0.05)),0.0));
+  if(u_wind>0.01 && wb>0.3) res=opU(res,vec2(wb,0.0));
   else if(u_wind>0.01){
     vec3 w=drop(mp,u_wind);
     vec3 wz=vec3(w.x,w.y,abs(w.z));
@@ -68,9 +68,8 @@ vec2 machine(vec3 mp){
     vec3 h=wz-vec3(-2.6,0.8,1.12); h.xy=rot(u_cock*14.0)*h.xy;
     res=opU(res,pBeam(h,vec3(0.55,0.04,0.04)));
     res=opU(res,pBeam(h,vec3(0.04,0.55,0.04)));
-    float t=armTh();
-    if(u_cock>0.02) res=opU(res,pRope(w,vec3(-2.6,0.94,0.0),PIV+2.2*vec3(sin(t),cos(t),0.0)));
   }
+  if(u_wind>0.01 && u_cock>0.02){ float t=armTh(); res=opU(res,pRope(drop(mp,u_wind),vec3(-2.6,0.94,0.0),PIV+2.2*vec3(sin(t),cos(t),0.0))); }
   if(u_pin>0.01) res=opU(res,vec2(sdCapsule(drop(mp,u_pin),vec3(-3.05,0.3,0.0),vec3(-3.05,1.0,0.0),0.05),7.0));
   if(u_crew>0.01){
     vec3 c=drop(vec3(mp.x,mp.y,abs(mp.z)),u_crew);
