@@ -42,7 +42,9 @@ vec2 machine(vec3 mp){
       res=opU(res,pBeam(l,vec3(0.7,0.05,0.05)));
     }
   }
-  if(u_arm>0.01){
+  float ab=sdCapsule(mp,PIV,armTip(),0.12)-1.0;
+  if(u_arm>0.01 && ab>0.3) res=opU(res,vec2(ab,0.0));
+  else if(u_arm>0.01){
     vec3 q=drop(mp,u_arm);
     float t=armTh(); vec3 d=vec3(sin(t),cos(t),0.0);
     res=opU(res,pLog(q,PIV-0.15*d,PIV+ALEN*d,0.12));
@@ -55,7 +57,9 @@ vec2 machine(vec3 mp){
     }
   }
   if(u_cush>0.01) res=opU(res,vec2(sdEllipsoid(mp-vec3(0.36,2.55,0.0),vec3(0.2,0.3,0.55)*u_cush),13.0));
-  if(u_wind>0.01){
+  float wb=sdRoundBox(mp-vec3(-2.6,0.75,0.0),vec3(0.75,0.75,1.4),0.0);
+  if(u_wind>0.01 && wb>0.3) res=opU(res,vec2(min(wb,sdCapsule(mp,vec3(-2.6,0.94,0.0),armTip(),0.05)),0.0));
+  else if(u_wind>0.01){
     vec3 w=drop(mp,u_wind);
     vec3 wz=vec3(w.x,w.y,abs(w.z));
     res=opU(res,pBeam(wz-vec3(-2.6,0.6,0.85),vec3(0.1,0.3,0.1)));
@@ -155,7 +159,8 @@ vec2 map(vec3 p){
     float hb=length(h-vec3(0.6,0.9,0.0))-1.4;
     if(hb>0.4) res=opU(res,vec2(hb,0.0));
     else { res=opU(res,pPerson(h,1.0,0.3)); res=opU(res,pLog(h,vec3(0.3,1.3,0.0),vec3(1.4,1.6,0.0),0.025)); }
-    res=opU(res,pRock(d-vec3(2.5,0.0,-2.0),0.6));
+    float rb=length(d-vec3(2.5,0.0,-2.0))-0.8;
+    res=opU(res, rb>0.3 ? vec2(rb,0.0) : pRock(d-vec3(2.5,0.0,-2.0),0.6));
   }
   return res;
 }
