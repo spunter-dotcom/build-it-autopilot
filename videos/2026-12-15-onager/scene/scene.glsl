@@ -68,13 +68,14 @@ vec2 machine(vec3 mp){
     if(u_cock>0.02) res=opU(res,pRope(w,vec3(-2.6,0.94,0.0),PIV+2.2*vec3(sin(t),cos(t),0.0)));
   }
   if(u_pin>0.01) res=opU(res,vec2(sdCapsule(drop(mp,u_pin),vec3(-3.05,0.3,0.0),vec3(-3.05,1.0,0.0),0.05),7.0));
-  float cb=sdRoundBox(vec3(mp.x,mp.y,abs(mp.z))-vec3(-3.22,0.8,1.55),vec3(0.95,0.9,0.4),0.0);
-  if(u_crew>0.01 && cb>0.3) res=opU(res,vec2(cb,0.0));
-  else if(u_crew>0.01){
+  if(u_crew>0.01){
     vec3 c=drop(vec3(mp.x,mp.y,abs(mp.z)),u_crew);
-    for(int i=0;i<4;i++) res=opU(res,pPerson(c-vec3(-3.9+0.45*float(i),0.0,1.55),0.6+0.4*sin(u_cock*20.0+float(i)),0.2+0.17*float(i)));
+    float i=clamp(floor((c.x+3.9)/0.45+0.5),0.0,3.0);
+    res=opU(res,pPerson(c-vec3(-3.9+0.45*i,0.0,1.55),0.6+0.4*sin(u_cock*20.0+i),0.2+0.17*i));
   }
-  if(u_gun>0.01){
+  float gb=length(mp-vec3(-3.4,0.9,0.4))-1.3;
+  if(u_gun>0.01 && gb>0.4) res=opU(res,vec2(gb,0.0));
+  else if(u_gun>0.01){
     vec3 g=drop(mp-vec3(-3.55,0.0,0.55),u_gun);
     res=opU(res,pPerson(g,1.0,0.85));
     float sa=mix(-0.9,1.1,clamp(u_strike,0.0,1.0));
@@ -112,42 +113,49 @@ vec2 donkey(vec3 p){
 
 vec2 map(vec3 p){
   vec2 res=vec2(p.y,0.0);
-  if(u_site<0.5){
-    vec3 mp=p-vec3(1.3,0.0,0.0); mp.xy=rot(-0.16*u_kick)*mp.xy; mp+=vec3(1.3,0.0,0.0);
-    res=opU(res,machine(mp));
-    // flying stone
-    if(u_fly>0.01 && u_fly<0.99){
-      vec3 sp=mix(vec3(0.3,3.2,0.0),vec3(43.8,3.6,0.0),u_fly)+vec3(0.0,56.0*u_fly*(1.0-u_fly),0.0);
-      res=opU(res,vec2(length(p-sp)-0.2,2.0));
-    }
-    // target wall with a hole knocked in
-    vec3 w=p-vec3(45.0,0.0,0.0);
-    float wd=sdRoundBox(w-vec3(0.0,4.0,0.0),vec3(1.2,4.0,14.0),0.02);
-    wd=max(wd,-(length(w-vec3(-1.2,3.6,0.0))-1.6*u_hit));
-    res=opU(res,vec2(wd,2.0));
-    if(u_hit>0.01) for(int i=0;i<4;i++) res=opU(res,pBlock(p-vec3(43.0-0.9*float(i),0.25,-0.8+0.6*float(i)),vec3(0.35,0.25,0.3)*u_hit,2.0));
-    float t1=length(p.xz-vec2(-8.0,-9.0))-2.5, t2=length(p.xz-vec2(14.0,-12.0))-2.5;
-    res=opU(res, t1>0.5 ? vec2(t1,0.0) : pTree(p-vec3(-8.0,0.0,-9.0),5.5));
-    res=opU(res, t2>0.5 ? vec2(t2,0.0) : pTree(p-vec3(14.0,0.0,-12.0),6.0));
-  } else if(u_site<1.5){
-    vec3 mp=p-vec3(0.0,4.0,0.0);
-    vec3 kp=mp-vec3(1.3,0.0,0.0); kp.xy=rot(-0.16*u_kick)*kp.xy; kp+=vec3(1.3,0.0,0.0);
-    res=opU(res,machine(kp));
-    vec3 w=p-vec3(-1.4,0.0,0.0);
-    float wd=sdRoundBox(w-vec3(0.0,2.0,0.0),vec3(4.2,2.0,3.0),0.03);
+  float s1=step(0.5,u_site)*(1.0-step(1.5,u_site)), s2=step(1.5,u_site), s0=1.0-s1-s2;
+  // the machine (raised onto the wall in site 1, sent far away in site 2)
+  vec3 mp=p-vec3(0.0,4.0*s1,500.0*s2);
+  mp-=vec3(1.3,0.0,0.0); mp.xy=rot(-0.16*u_kick)*mp.xy; mp+=vec3(1.3,0.0,0.0);
+  res=opU(res,machine(mp));
+  // site 0: flying stone, target wall with a hole, debris, trees
+  vec3 q=p-vec3(0.0,0.0,500.0*(1.0-s0));
+  if(u_fly>0.01 && u_fly<0.99){
+    vec3 sp=mix(vec3(0.3,3.2,0.0),vec3(43.8,3.6,0.0),u_fly)+vec3(0.0,56.0*u_fly*(1.0-u_fly),0.0);
+    res=opU(res,vec2(length(q-sp)-0.2,2.0));
+  }
+  vec3 w=q-vec3(45.0,0.0,0.0);
+  float wd=sdRoundBox(w-vec3(0.0,4.0,0.0),vec3(1.2,4.0,14.0),0.02);
+  wd=max(wd,-(length(w-vec3(-1.2,3.6,0.0))-1.6*u_hit));
+  res=opU(res,vec2(wd,2.0));
+  if(u_hit>0.01){
+    vec3 db=q-vec3(41.6,0.25,0.1);
+    float i=clamp(floor(-db.x/0.9+0.5),0.0,3.0);
+    res=opU(res,pBlock(db+vec3(0.9*i,0.0,0.9-0.6*i),vec3(0.35,0.25,0.3)*u_hit,2.0));
+  }
+  float t1=length(q.xz-vec2(-8.0,-9.0))-2.5, t2=length(q.xz-vec2(14.0,-12.0))-2.5;
+  res=opU(res, t1>0.5 ? vec2(t1,0.0) : pTree(q-vec3(-8.0,0.0,-9.0),5.5));
+  res=opU(res, t2>0.5 ? vec2(t2,0.0) : pTree(q-vec3(14.0,0.0,-12.0),6.0));
+  // site 1: stone wall under the machine, cracking
+  {
+    vec3 v=p-vec3(-1.4,0.0,500.0*(1.0-s1));
+    float vd=sdRoundBox(v-vec3(0.0,2.0,0.0),vec3(4.2,2.0,3.0),0.03);
     float id=2.0;
-    float cr=abs(w.y-2.0+0.9*sin(w.z*1.7)+0.5*sin(w.z*4.3));
-    float cr2=abs(w.z-0.5+0.6*sin(w.y*2.3));
-    if(min(cr,cr2)<0.035*u_crack && wd<0.02) id=15.0;
-    res=opU(res,vec2(wd,id));
-    res=opU(res,pWall(p-vec3(-1.4,4.0,2.9),vec3(4.2,0.5,0.12),2.0));
-  } else {
-    res=opU(res,donkey(p));
-    vec3 h=p-vec3(-6.5,0.0,0.4);
-    res=opU(res,pPerson(h,1.0,0.3));
-    res=opU(res,pLog(h,vec3(0.3,1.3,0.0),vec3(1.4,1.6,0.0),0.025));
-    res=opU(res,pRock(p-vec3(2.5,0.0,-2.0),0.6));
-    res=opU(res,pRock(p-vec3(-3.0,0.0,-3.0),0.9));
+    float cr=abs(v.y-2.0+0.9*sin(v.z*1.7)+0.5*sin(v.z*4.3));
+    float cr2=abs(v.z-0.5+0.6*sin(v.y*2.3));
+    if(min(cr,cr2)<0.035*u_crack && vd<0.02) id=15.0;
+    res=opU(res,vec2(vd,id));
+    res=opU(res,pWall(v-vec3(0.0,4.0,2.9),vec3(4.2,0.5,0.12),2.0));
+  }
+  // site 2: wild donkey, hunter, rocks
+  {
+    vec3 d=p-vec3(0.0,0.0,500.0*(1.0-s2));
+    res=opU(res,donkey(d));
+    vec3 h=d-vec3(-4.2,0.0,-1.2);
+    float hb=length(h-vec3(0.6,0.9,0.0))-1.4;
+    if(hb>0.4) res=opU(res,vec2(hb,0.0));
+    else { res=opU(res,pPerson(h,1.0,0.3)); res=opU(res,pLog(h,vec3(0.3,1.3,0.0),vec3(1.4,1.6,0.0),0.025)); }
+    res=opU(res,pRock(d-vec3(2.5,0.0,-2.0),0.6));
   }
   return res;
 }
