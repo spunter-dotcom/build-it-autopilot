@@ -1,0 +1,8 @@
+# Sources: Polynesian double-hulled voyaging canoe
+
+- Hulls were carved from logs wherever timber of sufficient size was found; atoll builders used planks over a dugout keel. Double canoes were held together by rope lashings; the excavated Huahine canoe used coconut fibre (aha) cord. Ancient crossbeams were shaped from straight poles. Light deck planks rest across the crossbeams. Masts sit on beams spread over at least three crossbeams. Sails were pandanus matting (flax in New Zealand); two sails. A steering paddle is held against the lee side near the stern. The Huahine canoe was about 72 ft, ten feet longer than Hokule'a (so Hokule'a about 62 ft). Source: Polynesian Voyaging Society, "Canoe Building", https://archive.hokulea.com/designing.html
+- Waka hourua: two hulls of hollowed logs, six main crossbeams, all lashed; "not one nail or bolt"; lashing lets the waka flex with the waves, absorbing the pressure. Source: Science Learning Hub, "Waka hourua", https://www.sciencelearn.org.nz/resources/633-waka-hourua
+- 1976 Hokule'a voyage: left Honolua Bay, Maui, 1 May 1976; reached Tahiti 4 June 1976, thirty-four days after departing; navigator Mau Piailug of Satawal guided it without instruments, by the rising points of the stars, sun, moon and ocean swells; more than 17,000 people met it in Tahiti; round trip about 4,800 miles. Source: Ben Finney, Polynesian Voyaging Society archive, https://archive.hokulea.com/holokai/1976/ben_finney.html
+- More than 17,000 people at the 1976 arrival in Tahiti. Source: Smithsonian Ocean, https://ocean.si.edu/human-connections/hokulea-welcomed-tahiti-1976
+
+Not used (unsourced or soft): "proved" claims, crab-claw sail shape, crew and cargo lists, settlement dates.
