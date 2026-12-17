@@ -24,8 +24,9 @@ vec2 canoe(vec3 q){
     float d=max(sdEllipsoid(h,HR),h.y-0.45);
     g_hs=d;
     if(u_hollow>0.01){
-      vec3 ir=mix(vec3(0.05),HR-vec3(0.45,0.14,0.12),clamp(u_hollow,0.0,1.0));
-      d=max(d,-sdEllipsoid(h-vec3(0.0,0.14,0.0),ir));
+      float u=clamp(u_hollow,0.0,1.0);                 // a trench dug from the top, growing into the full hollow
+      vec3 ir=mix(vec3(1.2,0.18,0.25),HR-vec3(0.45,0.14,0.12),u);
+      d=max(d,-sdEllipsoid(h-vec3(0.0,mix(0.45,0.14,u),0.0),ir));
     }
     vec3 e=vec3(abs(h.x),h.y,h.z);                // carved end posts, bow and stern
     d=min(d,sdCapsule(e,vec3(6.9,0.3,0.0),vec3(7.8,1.35,0.0),0.11));

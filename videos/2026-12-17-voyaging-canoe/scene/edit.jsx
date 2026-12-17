@@ -28,7 +28,7 @@ export default async ({ project }) => {
       {/* need: empty open ocean */}
       <Scene t0={c1} t1={c2} set={{ site: 1, ship: 0 }} anims={{ ang: [[c1, -0.6], [c2, 0.2]], dist: [[c1, 30], [c2, 26]], h: [[c1, 9], [c2, 5]], ty: [[c1, 2], [c2, 3]], lens: [[c1, 0.9], [c2, 0.9]] }} />
       {/* hollow a log */}
-      <Scene t0={c2} t1={c3} set={{ site: 0, ground: 3 }} anims={{ log: [[c2, 0], [c2 + 0.9, 1]], hollow: [[c2 + 1.2, 0], [c3 - 0.3, 1]], work: [[c2, 0], [c2 + 1, 1], [c2 + 2, 0], [c3, 1]], ang: [[c2, 1.0], [c3, 0.75]], dist: [[c2, 12], [c3, 10]], h: [[c2, 7], [c3, 7.5]], ty: [[c2, 0.6], [c3, 0.6]], tz: [[c2, -1.8], [c3, -1.8]], lens: [[c2, 1.05], [c3, 1.05]] }} />
+      <Scene t0={c2} t1={c3} set={{ site: 0, ground: 3 }} anims={{ log: [[c2, 0], [c2 + 0.9, 1]], hollow: [[c2 + 1.2, 0], [c3 - 0.3, 1]], work: [[c2, 0], [c2 + 1, 1], [c2 + 2, 0], [c3, 1]], ang: [[c2, 1.0], [c3, 0.8]], dist: [[c2, 17], [c3, 15]], h: [[c2, 7], [c3, 7.5]], ty: [[c2, 0.6], [c3, 0.6]], tz: [[c2, -1.8], [c3, -1.8]], lens: [[c2, 1.05], [c3, 1.05]] }} />
       {/* one hull rolls over */}
       <Scene t0={c3} t1={c4} set={{ site: 1, ship: 1, log: 1, hollow: 1 }} anims={{ roll: [[c3, 0], [c3 + 0.8, 0.25], [c3 + 1.5, -0.2], [c4, 1.5]], ang: [[c3, 1.3], [c4, 1.0]], dist: [[c3, 11], [c4, 9]], h: [[c3, 2], [c4, 2.5]], ty: [[c3, 0.5], [c4, 0.5]], tz: [[c3, -1.8], [c4, -1.8]], lens: [[c3, 1.05], [c4, 1.05]] }} />
       {/* second hull, side by side */}
