@@ -18,7 +18,7 @@ vec2 canoe(vec3 q){
   bool two=u_hull2>0.01 && q.z>0.0;
   if(u_log>0.01){
     float k=two?u_hull2:u_log, zh=two?1.8:-1.8;
-    float a=0.045*sin(u_time*2.4)*u_flex*(two?-1.0:1.0);
+    float a=0.06*sin(u_time*2.4)*u_flex*(two?-1.0:1.0);
     vec3 h=drop(q,k)-vec3(0.0,0.55,zh);
     h.xy=rot(a)*h.xy;
     float d=max(sdEllipsoid(h,HR),h.y-0.45);

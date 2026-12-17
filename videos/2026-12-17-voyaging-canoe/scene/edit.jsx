@@ -44,7 +44,7 @@ export default async ({ project }) => {
         <Label s={c8} t0={K("lashing")} t1={c9} text="LASHING" />
       </Scene>
       {/* the boat flexes with the waves */}
-      <Scene t0={c9} t1={c10} set={{ site: 1, ship: 1, log: 1, hollow: 1, hull2: 1, beams: 1, lash: 1, flex: 1 }} anims={{ ang: [[c9, 0.15], [c10, -0.1]], dist: [[c9, 14], [c10, 12]], h: [[c9, 0.8], [c10, 1.2]], ty: [[c9, 0.6], [c10, 0.6]], lens: [[c9, 1.05], [c10, 1.05]] }} />
+      <Scene t0={c9} t1={c10} set={{ site: 1, ship: 1, log: 1, hollow: 1, hull2: 1, beams: 1, lash: 1, flex: 1 }} anims={{ ang: [[c9, 0.75], [c10, 0.5]], dist: [[c9, 15], [c10, 13]], h: [[c9, 4], [c10, 3.5]], ty: [[c9, 0.6], [c10, 0.6]], lens: [[c9, 1.05], [c10, 1.05]] }} />
       {/* planks for a deck */}
       <Scene t0={c10} t1={c11} set={{ site: 0, ground: 3, log: 1, hollow: 1, hull2: 1, beams: 1, lash: 1, work: 1 }} anims={{ deck: [[c10 + 0.3, 0], [c11 - 0.3, 1]], ang: [[c10, -0.5], [c11, -0.2]], dist: [[c10, 14], [c11, 12]], h: [[c10, 9], [c11, 8]], ty: [[c10, 1.3], [c11, 1.3]], lens: [[c10, 1.0], [c11, 1.0]] }} />
       {/* you can't paddle across an ocean */}
