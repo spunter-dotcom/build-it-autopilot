@@ -28,7 +28,7 @@ export default async ({ project }) => {
       {/* need: empty open ocean */}
       <Scene t0={c1} t1={c2} set={{ site: 1, ship: 0 }} anims={{ ang: [[c1, -0.6], [c2, 0.2]], dist: [[c1, 30], [c2, 26]], h: [[c1, 9], [c2, 5]], ty: [[c1, 2], [c2, 3]], lens: [[c1, 0.9], [c2, 0.9]] }} />
       {/* hollow a log */}
-      <Scene t0={c2} t1={c3} set={{ site: 0, ground: 3 }} anims={{ log: [[c2, 0], [c2 + 0.9, 1]], hollow: [[c2 + 1.2, 0], [c3 - 0.3, 1]], work: [[c2, 0], [c2 + 1, 1], [c2 + 2, 0], [c3, 1]], ang: [[c2, 0.5], [c3, 0.2]], dist: [[c2, 13], [c3, 10]], h: [[c2, 4.5], [c3, 5]], ty: [[c2, 0.8], [c3, 0.8]], tz: [[c2, -1.8], [c3, -1.8]], lens: [[c2, 1.05], [c3, 1.05]] }} />
+      <Scene t0={c2} t1={c3} set={{ site: 0, ground: 3 }} anims={{ log: [[c2, 0], [c2 + 0.9, 1]], hollow: [[c2 + 1.2, 0], [c3 - 0.3, 1]], work: [[c2, 0], [c2 + 1, 1], [c2 + 2, 0], [c3, 1]], ang: [[c2, 1.0], [c3, 0.75]], dist: [[c2, 12], [c3, 10]], h: [[c2, 7], [c3, 7.5]], ty: [[c2, 0.6], [c3, 0.6]], tz: [[c2, -1.8], [c3, -1.8]], lens: [[c2, 1.05], [c3, 1.05]] }} />
       {/* one hull rolls over */}
       <Scene t0={c3} t1={c4} set={{ site: 1, ship: 1, log: 1, hollow: 1 }} anims={{ roll: [[c3, 0], [c3 + 0.8, 0.25], [c3 + 1.5, -0.2], [c4, 1.5]], ang: [[c3, 1.3], [c4, 1.0]], dist: [[c3, 11], [c4, 9]], h: [[c3, 2], [c4, 2.5]], ty: [[c3, 0.5], [c4, 0.5]], tz: [[c3, -1.8], [c4, -1.8]], lens: [[c3, 1.05], [c4, 1.05]] }} />
       {/* second hull, side by side */}
@@ -52,7 +52,7 @@ export default async ({ project }) => {
       {/* two masts and pandanus sails */}
       <Scene t0={c12} t1={c13} set={{ site: 1, ship: 1, log: 1, hollow: 1, hull2: 1, beams: 1, lash: 1, deck: 1, crew: 1 }} anims={{ mast: [[c12 + 0.2, 0], [c12 + 1.2, 1]], sail: [[c12 + 1.6, 0], [c13 - 0.3, 1]], ang: [[c12, 0.5], [c13, 0.8]], dist: [[c12, 17], [c13, 20]], h: [[c12, 1.5], [c13, 2.5]], ty: [[c12, 3], [c13, 3.4]], lens: [[c12, 1.0], [c13, 1.0]] }} />
       {/* the wind shoves the bow off course */}
-      <Scene t0={c13} t1={c14} set={{ site: 1, ship: 1, log: 1, hollow: 1, hull2: 1, beams: 1, lash: 1, deck: 1, crew: 1, mast: 1, sail: 1 }} anims={{ yaw: [[c13, 0], [c14, 0.6]], ang: [[c13, 0.3], [c14, 0.6]], dist: [[c13, 20], [c14, 18]], h: [[c13, 14], [c14, 13]], ty: [[c13, 1], [c14, 1]], lens: [[c13, 1.0], [c13, 1.0]] }} />
+      <Scene t0={c13} t1={c14} set={{ site: 1, ship: 1, log: 1, hollow: 1, hull2: 1, beams: 1, lash: 1, deck: 1, crew: 1, mast: 1, sail: 1 }} anims={{ yaw: [[c13, 0], [c14, 0.6]], ang: [[c13, 0.3], [c14, 0.6]], dist: [[c13, 20], [c14, 18]], h: [[c13, 14], [c14, 13]], ty: [[c13, 1], [c14, 1]], lens: [[c13, 1.0], [c14, 1.0]] }} />
       {/* a long paddle against the side, near the back */}
       <Scene t0={c14} t1={c15} set={{ site: 1, ship: 1, log: 1, hollow: 1, hull2: 1, beams: 1, lash: 1, deck: 1, crew: 1, mast: 1, sail: 1 }} anims={{ paddle: [[c14 + 0.3, 0], [c14 + 1.3, 1]], yaw: [[c14, 0.6], [c15, 0]], ang: [[c14, -2.2], [c15, -2.5]], dist: [[c14, 13], [c15, 10]], h: [[c14, 3], [c15, 2.5]], tx: [[c14, -4], [c15, -5]], ty: [[c14, 1.5], [c15, 1.5]], tz: [[c14, -1.5], [c15, -1.5]], lens: [[c14, 1.05], [c15, 1.05]] }} />
       {/* this is a steering paddle */}
@@ -72,7 +72,7 @@ export default async ({ project }) => {
       </Scene>
       {/* the crowd at Tahiti */}
       <Scene t0={c20} t1={c21} set={{ site: 2, ground: 3, ...F, wave: 1 }} anims={{ go: [[c20, -8], [c21, -2]], ang: [[c20, 0.5], [c21, 0.2]], dist: [[c20, 26], [c21, 22]], h: [[c20, 7], [c21, 6]], tx: [[c20, -2], [c21, 0]], ty: [[c20, 1.5], [c21, 1.5]], tz: [[c20, -2], [c21, -2]], lens: [[c20, 1.0], [c21, 1.0]] }}>
-        <Card s={c20} t0={K("17")} t1={c21} title="17,000+" sub="CAME TO GREET IT" />
+        <Card s={c20} t0={K("17000")} t1={c21} title="17,000+" sub="CAME TO GREET IT" />
       </Scene>
       {/* congratulations */}
       <Scene t0={c21} t1={DUR} set={{ site: 1, ...F, wave: 1 }} anims={{ go: [[c21, 0], [DUR, 4]], tx: [[c21, 0], [DUR, 4]], ang: [[c21, -0.4], [DUR, 0.7]], dist: [[c21, 20], [DUR, 22]], h: [[c21, 2], [DUR, 4]], ty: [[c21, 3.3], [DUR, 3.3]], lens: [[c21, 1.0], [DUR, 1.0]] }}>
