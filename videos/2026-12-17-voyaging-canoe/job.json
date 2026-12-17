@@ -1,8 +1,12 @@
 {
- "status": "built",
+ "status": "done",
  "mode": "schedule",
  "title": "You built a double-hulled voyaging canoe",
- "dur": 68.7,
+ "dur": 68.77,
  "voice_job": "ecf262bb-8da6-42a1-914f-e788bad2d91c",
- "credits": 5.29
+ "credits": 5.29,
+ "media_id": "05b3edbe-88b8-4b31-8e4b-3f3636747410",
+ "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3LvT5i9PefYlBMVDjl5avV3QPFV/05b3edbe-88b8-4b31-8e4b-3f3636747410.mp4",
+ "metricool_id": "472476026",
+ "post_time": "2026-12-17 18:30"
 }
