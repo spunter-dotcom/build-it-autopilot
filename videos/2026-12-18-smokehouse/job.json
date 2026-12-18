@@ -1,1 +1,1 @@
-{"status": "built", "mode": "schedule", "title": "You built a smokehouse", "dur": 70.9, "voice_job": "bd0ba492-0236-486f-9eb0-b1c379fd8696", "credits": 5.29}
+{"status": "failed", "mode": "schedule", "title": "You built a smokehouse", "dur": 70.9, "voice_job": "bd0ba492-0236-486f-9eb0-b1c379fd8696", "credits": 5.29, "failure": "finisher 2026-12-18: render part 1 failed twice (render.sh on xl sandbox killed at the 15 min background limit, exit 124; shards ran 5.4-6.3 s/frame vs ~4 s expected, 425 frames, scene slower than previous videos); not posted"}
