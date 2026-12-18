@@ -83,8 +83,8 @@ vec2 house(vec3 p){
   return res;
 }
 
-// smoke: soft cones with drifting noise (cheap): a column inside from the fire, a streak out of a crack
-// in each wall (folded onto the +x wall), and a plume from the roof peak
+// smoke: soft shapes with drifting noise (cheap): a column inside from the fire, a band seeping out
+// under the eaves all round, and a plume from the roof peak
 float cone(vec3 p, vec3 a, vec3 b, float r0, float r1){
   vec3 pa=p-a, ba=b-a; float h=clamp(dot(pa,ba)/dot(ba,ba),0.0,1.0);
   return length(pa-ba*h)-mix(r0,r1,h);
@@ -95,9 +95,9 @@ float smoke(vec3 p){
   if(b>0.5) return b;
   float k=u_smoke;
   float d=cone(p,vec3(0.0,0.35,0.0),vec3(0.0,2.2,0.0),0.08*k,0.45*k);
-  vec3 q=vec3(abs(p.x),p.y,abs(p.z));
-  if(q.z>q.x) q.xz=q.zx;
-  d=min(d,cone(q,vec3(HW+0.06,1.1,0.6),vec3(HW+0.55,3.1,0.75),0.05*k,0.32*k));
+  // a soft band of smoke seeping out all round, under the eaves and through the top boards
+  float m=max(abs(p.x),abs(p.z));
+  d=min(d,length(vec2(m-(HW+0.12+0.1*k),p.y-2.3))-0.16*k);
   d=min(d,cone(p,vec3(0.0,WH+RH-0.15,0.0),vec3(0.7,WH+RH+2.2,0.3),0.1*k,0.65*k));
   d+=0.07*k*noise2(vec2(p.y*3.0-u_time*1.2,p.x*2.0+p.z*3.0));
   return d*0.7;
