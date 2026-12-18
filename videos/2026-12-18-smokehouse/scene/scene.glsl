@@ -83,32 +83,24 @@ vec2 house(vec3 p){
   return res;
 }
 
-// smoke: puffs rising inside from the fire, and wisps seeping out of the cracks and the roof
+// smoke: soft cones with drifting noise (cheap): a column inside from the fire, a streak out of a crack
+// in each wall (folded onto the +x wall), and a plume from the roof peak
+float cone(vec3 p, vec3 a, vec3 b, float r0, float r1){
+  vec3 pa=p-a, ba=b-a; float h=clamp(dot(pa,ba)/dot(ba,ba),0.0,1.0);
+  return length(pa-ba*h)-mix(r0,r1,h);
+}
 float smoke(vec3 p){
-  float d=1e3;
-  if(u_smoke<0.01) return d;
-  float b=sdBox(p-vec3(0.0,3.4,0.0),vec3(3.2,3.6,3.2));
+  if(u_smoke<0.01) return 1e3;
+  float b=sdBox(p-vec3(0.0,3.6,0.0),vec3(3.0,3.8,3.0));
   if(b>0.5) return b;
-  // inside column
-  for(int i=0;i<3;i++){
-    float f=fract(u_time*0.35+float(i)/3.0);
-    d=smin(d,sdSphere(p-vec3(0.15*sin(f*6.0+float(i)),0.4+1.8*f,0.0),(0.15+0.35*f)*u_smoke),0.25);
-  }
-  // wisps out of the wall cracks (folded onto the +x wall): two puffs per crack, merged into a curl
+  float k=u_smoke;
+  float d=cone(p,vec3(0.0,0.35,0.0),vec3(0.0,2.2,0.0),0.08*k,0.45*k);
   vec3 q=vec3(abs(p.x),p.y,abs(p.z));
   if(q.z>q.x) q.xz=q.zx;
-  float iz=clamp(floor(q.z/0.9),0.0,1.0);
-  for(int j=0;j<2;j++){
-    float f=fract(u_time*0.45+iz*0.37+float(j)*0.5);
-    d=smin(d,sdSphere(q-vec3(HW+0.05+0.6*f,1.3+0.9*iz+1.4*f,0.45+0.9*iz),(0.08+0.3*f)*u_smoke),0.3);
-  }
-  // plume from the roof peak
-  for(int j=0;j<3;j++){
-    float g=fract(u_time*0.3+float(j)/3.0);
-    d=smin(d,sdSphere(p-vec3(0.5*g,WH+RH-0.1+1.8*g,0.2*g),(0.15+0.45*g)*u_smoke),0.35);
-  }
-  d+=0.04*noise2(p.xy*5.0+p.z*2.0+u_time*0.5);
-  return d;
+  d=min(d,cone(q,vec3(HW+0.06,1.1,0.6),vec3(HW+0.55,3.1,0.75),0.05*k,0.32*k));
+  d=min(d,cone(p,vec3(0.0,WH+RH-0.15,0.0),vec3(0.7,WH+RH+2.2,0.3),0.1*k,0.65*k));
+  d+=0.07*k*noise2(vec2(p.y*3.0-u_time*1.2,p.x*2.0+p.z*3.0));
+  return d*0.7;
 }
 
 vec2 yard(vec3 p){
