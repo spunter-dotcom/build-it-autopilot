@@ -3,7 +3,6 @@
 ## Next (the producer takes the first unchecked one)
 Rewritten 2026-12-13 by the weekly analyst from the 2026-12-13 Metricool snapshot. Leads: food storage (yakhchal 1,304, ice house 1,301; median engagement 14.0%), ships (merchant ship 1,359, Syracusia 2,761), siege (siege tower 1,391, ballista 1,018) and castles (drawbridge 1,094). 5 resemble them, 2 are experiments (new families, carried over, marked). Open with a question (rule 3), use 2 naming beats (rule 5), and alternate length arms S/L (Active experiment; next is S). Keep scenes light: two of this week's five builds timed out in the finisher.
 
-- [ ] Smokehouse (curing and preserving meat and fish with slow smoke)
 - [ ] Portcullis and gatehouse murder holes (castle gate defence; the drawbridge video only showed the portcullis briefly)
 - [ ] Horse-powered mill (experiment: animal-power family)
 - [ ] Fire beacon tower chain (experiment: signalling family)
@@ -12,6 +11,7 @@ Rewritten 2026-12-13 by the weekly analyst from the 2026-12-13 Metricool snapsho
 charcoal clamp · pottery kiln · saw pit · ropewalk · warp-weighted loom · straw beehive (skep) · bread oven · weir · hand quern · rope-and-pulley hoist · wooden barrel · thatched roof · timber-frame house · stone fireplace and chimney · palisade fort
 
 ## Done
+- [x] 2026-12-18 Smokehouse (curing and preserving meat and fish with slow smoke)
 - [x] 2026-12-17 Polynesian double-hulled voyaging canoe (two hulls lashed to cross-beams with coconut-fibre cord)
 - [x] 2026-12-15 Onager (Roman one-armed torsion catapult with a twisted-rope spring)
 - [x] 2026-12-14 Egyptian mud-brick grain silos (domed beehive silos filled from the top, emptied through a low hatch)
