@@ -27,7 +27,7 @@ vec2 house(vec3 p){
     float g=abs(fract(t/0.28)-0.5)*0.28-0.012;
     w=max(w,-max(g,n-(HW-0.025)));                       // board seams
     w=rise(w,p,u_walls,WH);
-    if(u_cut>0.5) w=max(w,-(p.z-1.3));
+    if(u_cut>0.5) w=max(w,p.z-1.3);
     res=vec2(w,3.0);
     // door with hasp on the +x wall
     float dr=sdBox(p-vec3(HW+0.02,0.95,0.0),vec3(0.03,0.95,0.42));
@@ -40,7 +40,7 @@ vec2 house(vec3 p){
     float L=sqrt(RH*RH+RB*RB);
     float r=max(max(abs(q.x),abs(q.z))*RH/L+q.y*RB/L-RH*RB/L,-q.y);
     r=max(r,-(q.y-0.0)-0.12);
-    if(u_cut>0.5) r=max(r,-(p.z-1.3));
+    if(u_cut>0.5) r=max(r,p.z-1.3);
     res=opU(res,vec2(r,3.0));
   }
   // rafter poles across the inside, and hams on hooks
@@ -92,17 +92,22 @@ float smoke(vec3 p){
   // inside column
   for(int i=0;i<3;i++){
     float f=fract(u_time*0.35+float(i)/3.0);
-    d=min(d,sdSphere(p-vec3(0.15*sin(f*6.0+float(i)),0.4+1.8*f,0.0),(0.15+0.35*f)*u_smoke));
+    d=smin(d,sdSphere(p-vec3(0.15*sin(f*6.0+float(i)),0.4+1.8*f,0.0),(0.15+0.35*f)*u_smoke),0.25);
   }
-  // wisps out of the wall cracks (folded onto the +x wall)
+  // wisps out of the wall cracks (folded onto the +x wall): two puffs per crack, merged into a curl
   vec3 q=vec3(abs(p.x),p.y,abs(p.z));
   if(q.z>q.x) q.xz=q.zx;
   float iz=clamp(floor(q.z/0.9),0.0,1.0);
-  float f=fract(u_time*0.45+iz*0.37);
-  d=min(d,sdSphere(q-vec3(HW+0.1+0.5*f,1.5+0.9*iz+1.2*f,0.45+0.9*iz),(0.06+0.22*f)*u_smoke));
+  for(int j=0;j<2;j++){
+    float f=fract(u_time*0.45+iz*0.37+float(j)*0.5);
+    d=smin(d,sdSphere(q-vec3(HW+0.05+0.6*f,1.3+0.9*iz+1.4*f,0.45+0.9*iz),(0.08+0.3*f)*u_smoke),0.3);
+  }
   // plume from the roof peak
-  float g=fract(u_time*0.3);
-  d=min(d,sdSphere(p-vec3(0.3*g,WH+RH+0.1+1.4*g,0.0),(0.1+0.35*g)*u_smoke));
+  for(int j=0;j<3;j++){
+    float g=fract(u_time*0.3+float(j)/3.0);
+    d=smin(d,sdSphere(p-vec3(0.5*g,WH+RH-0.1+1.8*g,0.2*g),(0.15+0.45*g)*u_smoke),0.35);
+  }
+  d+=0.04*noise2(p.xy*5.0+p.z*2.0+u_time*0.5);
   return d;
 }
 
@@ -154,7 +159,7 @@ vec2 map(vec3 p){
   if(u_stone>0.01){
     float s=max(sdBox(p-vec3(0.0,0.0,0.0),vec3(HW+0.2,0.3,HW+0.2)),-sdBox(p,vec3(HW+0.02,1.0,HW+0.02)));
     s=rise(s+0.02*noise2(p.xz*9.0+p.y*4.0),p,u_stone,0.28);
-    if(u_cut>0.5) s=max(s,-(p.z-1.3));
+    if(u_cut>0.5) s=max(s,p.z-1.3);
     res=opU(res,vec2(s,2.0));
   }
   // rats running at the front wall (u_rats) and fleeing from the stones (u_flee), with dirt mounds

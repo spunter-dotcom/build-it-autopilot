@@ -31,7 +31,7 @@ export default async ({ project }) => {
       {/* fresh meat spoils fast */}
       <Scene t0={c2} t1={c3} set={{ meat: 1 }} anims={{ rot: [[c2, 0], [c3, 1]], ang: [[c2, 0.25], [c3, -0.05]], dist: [[c2, 2.4], [c3, 2.0]], h: [[c2, 0.9], [c3, 0.8]], tx: [[c2, 5], [c3, 5]], ty: [[c2, 1.0], [c3, 1.0]], tz: [[c2, 3], [c3, 3]], lens: [[c2, 1.3], [c3, 1.3]] }} />
       {/* pack every ham in a tub of coarse salt */}
-      <Scene t0={c3} t1={c4} set={{ work: 1 }} anims={{ meat: [[c3, 1], [c4 - 0.4, 0]], tub: [[c3, 0], [c3 + 0.8, 1]], salt: [[c3 + 0.9, 0], [c4 - 0.3, 1]], ang: [[c3, 0.9], [c4, 0.6]], dist: [[c3, 4.4], [c4, 3.6]], h: [[c3, 1.6], [c4, 1.5]], tx: [[c3, 5.3], [c4, 5.4]], ty: [[c3, 0.8], [c4, 0.8]], tz: [[c3, 1.3], [c4, 0.9]], lens: [[c3, 1.2], [c4, 1.2]] }} />
+      <Scene t0={c3} t1={c4} set={{ work: 1 }} anims={{ meat: [[c3, 1], [c4 - 0.4, 0]], tub: [[c3, 0], [c3 + 0.8, 1]], salt: [[c3 + 0.9, 0], [c4 - 0.3, 1]], ang: [[c3, 0.5], [c4, 0.25]], dist: [[c3, 3.6], [c4, 3.0]], h: [[c3, 2.0], [c4, 1.9]], tx: [[c3, 5.5], [c4, 5.5]], ty: [[c3, 0.8], [c4, 0.8]], tz: [[c3, 0.8], [c4, 0.6]], lens: [[c3, 1.2], [c4, 1.2]] }} />
       {/* the salt takes away the water: brine starts to drip */}
       <Scene t0={c4} t1={c5} set={{ tub: 1, salt: 1 }} anims={{ brine: [[c4 + 0.3, 0.05], [c5, 0.4]], ang: [[c4, 0.35], [c5, 0.05]], dist: [[c4, 2.6], [c5, 2.2]], h: [[c4, 0.25], [c5, 0.15]], tx: [[c4, 5.5], [c5, 5.5]], ty: [[c4, 0.5], [c5, 0.5]], tz: [[c4, 0.5], [c5, 0.5]], lens: [[c4, 1.3], [c5, 1.3]] }} />
       {/* six weeks: the brine drains away, days pass */}
