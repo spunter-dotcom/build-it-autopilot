@@ -15,6 +15,12 @@ float notches(vec3 p, float a, float h){
   return max(abs(la)-0.25, h-p.y);
 }
 
+vec2 man(vec3 q, float pose, float seed){
+  float b=length(q-vec3(0.0,0.72,0.0))-0.9;
+  if(b>0.3) return vec2(b,0.0);
+  return pPerson(q,pose,seed);
+}
+
 // portcullis, bottom centre at the origin, k = build 0..1 (bars, then iron straps, then spikes)
 vec2 portcullis(vec3 q, float k){
   float b=sdBox(q-vec3(0.0,1.8,0.0),vec3(1.42,1.8,0.13));
@@ -41,18 +47,20 @@ vec2 castle(vec3 p){
   // masonry
   float wallH=7.0*clamp(u_walls,0.0,1.0);
   float cw=sdBox(p-vec3(0.0,3.9,0.0),vec3(18.0,3.9,1.25));
-  cw=max(cw,notches(p,p.x,7.0));
+  cw=max(cw,-notches(p,p.x,7.0));
   cw=max(cw,p.y-wallH-0.8*step(0.99,u_walls));
+  // far from the gatehouse only the plain curtain wall matters
+  if(abs(p.x)>6.0) return vec2(cw,2.0);
   float gh=sdBox(p-vec3(0.0,5.0,0.9),vec3(3.5,5.0,2.15));
-  gh=max(gh,notches(p,p.x,9.2));
+  gh=max(gh,-notches(p,p.x,9.2));
   float tw=min(sdCylinder(p-vec3(-3.6,5.75,2.6),5.75,1.8),sdCylinder(p-vec3(3.6,5.75,2.6),5.75,1.8));
-  tw=max(tw,notches(p,atan(p.z-2.6,abs(p.x)-3.6)*1.8,10.7));
+  tw=max(tw,-notches(p,atan(p.z-2.6,abs(p.x)-3.6)*1.8,10.7));
   gh=min(gh,tw);
   gh=max(gh,p.y-10.0*clamp(u_walls,0.0,1.0)-1.5*step(0.99,u_walls));
   float d=min(cw,gh);
   if(u_deep>0.01){
     float bk=sdBox(p-vec3(0.0,5.0,-4.7),vec3(3.5,5.0,3.5));
-    bk=max(bk,notches(p,p.x,9.2));
+    bk=max(bk,-notches(p,p.x,9.2));
     bk=max(bk,p.y-10.0*u_deep);
     d=min(d,bk);
   }
@@ -104,7 +112,7 @@ vec2 map(vec3 p){
         for(int i=0;i<3;i++){
           float x=-0.7+0.7*float(i);
           float fl=1.0+0.25*sin(u_time*9.0+float(i)*2.1);
-          res=opU(res,vec2(sdEllipsoid(p-vec3(x,0.45*fl*u_fire,DZ+0.3),vec3(0.3,0.75*fl,0.25)*u_fire),14.0));
+          res=opU(res,vec2(sdEllipsoid(p-vec3(x,0.45*fl*u_fire,DZ+0.3),vec3(0.2,0.6*fl,0.16)*u_fire),14.0));
         }
       }
       // portcullises (raised into the room above when u_pc = 0)
@@ -132,13 +140,13 @@ vec2 map(vec3 p){
         res=opU(res,pWheel(vec3(w.z,w.y,w.x+2.05),0.75,0.06,0.12,6.0,3.0));
         res=opU(res,pBeam(p-vec3(-1.4,6.15,PZ1-0.5),vec3(0.08,1.75,0.08)));
         res=opU(res,pBeam(p-vec3(1.2,6.15,PZ1-0.5),vec3(0.08,1.75,0.08)));
-        res=opU(res,pPerson(p-vec3(-2.0,4.4,PZ1-0.9),u_work,0.62));
+        res=opU(res,man(p-vec3(-2.0,4.4,PZ1-0.9),u_work,0.62));
       }
       // defenders in the room above the holes
       if(u_def>0.01){
-        res=opU(res,pPerson(p-vec3(-0.9,4.4,-2.6),u_work,0.12));
-        res=opU(res,pPerson(p-vec3(-0.9,4.4,-4.6),1.0-u_work,0.37));
-        res=opU(res,pPerson(p-vec3(-0.9,4.4,0.6),u_work,0.81));
+        res=opU(res,man(p-vec3(-0.9,4.4,-2.6),u_work,0.12));
+        res=opU(res,man(p-vec3(-0.9,4.4,-4.6),1.0-u_work,0.37));
+        res=opU(res,man(p-vec3(-0.9,4.4,0.6),u_work,0.81));
       }
       // things falling through the holes
       if(u_rocks>0.01){
@@ -158,8 +166,8 @@ vec2 map(vec3 p){
       if(u_douse>0.01) res=opU(res,vec2(sdCapsule(p,vec3(0.0,4.3,1.7),vec3(0.0,4.3-4.3*u_douse,1.7),0.14),8.0));
       // two people straining to lift the portcullis by hand
       if(u_lift>0.01){
-        res=opU(res,pPerson(p-vec3(-0.6,0.0,PZ1+0.45),1.0,0.2));
-        res=opU(res,pPerson(p-vec3(0.6,0.0,PZ1+0.45),1.0,0.7));
+        res=opU(res,man(p-vec3(-0.6,0.0,PZ1+0.45),1.0,0.2));
+        res=opU(res,man(p-vec3(0.6,0.0,PZ1+0.45),1.0,0.7));
       }
     }
   }
@@ -171,7 +179,7 @@ vec2 map(vec3 p){
     else {
       for(int i=0;i<5;i++){
         float x=(i==0||i==2||i==4)?-0.6:0.6;
-        res=opU(res,pPerson(p-vec3(x,0.0,z0+0.4+1.3*float(i)),u_work,0.1+0.17*float(i)));
+        res=opU(res,man(p-vec3(x,0.0,z0+0.4+1.3*float(i)),u_work,0.1+0.17*float(i)));
       }
       if(u_ram>0.01) res=opU(res,pLog(p,vec3(0.0,1.15,z0-0.3),vec3(0.0,1.15,z0+4.4),0.2));
     }
