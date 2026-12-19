@@ -171,8 +171,8 @@ vec2 map(vec3 p){
       if(u_douse>0.01) res=opU(res,vec2(sdCapsule(p,vec3(0.0,4.3,1.7),vec3(0.0,4.3-4.3*u_douse,1.7),0.14),8.0));
       // two people straining to lift the portcullis by hand
       if(u_lift>0.01){
-        res=opU(res,man(p-vec3(-0.6,0.0,PZ1+0.45),1.0,0.2));
-        res=opU(res,man(p-vec3(0.6,0.0,PZ1+0.45),1.0,0.7));
+        res=opU(res,man(p-vec3(-0.6,0.0,PZ1-0.5),1.0,0.2));
+        res=opU(res,man(p-vec3(0.6,0.0,PZ1-0.5),1.0,0.7));
       }
     }
   }
