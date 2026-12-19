@@ -43,11 +43,11 @@ export default async ({ project }) => {
       {/* no battering ram can push it aside */}
       <Scene t0={c7} t1={c8} set={{ pcb: 1, pc1: 1, army: 1, ram: 1, march: M(2.9), work: 0 }} anims={{ ang: [[c7, 1.0], [c8, 0.7]], dist: [[c7, 12], [c8, 10]], h: [[c7, 2.5], [c8, 2]], ty: [[c7, 1.5], [c8, 1.5]], tz: [[c7, 4], [c8, 4]], lens: [[c7, 1.05], [c8, 1.05]] }} />
       {/* too heavy to lift by hand: section */}
-      <Scene t0={c8} t1={c9} set={{ pcb: 1, pc1: 1, cut: 1, lift: 1 }} anims={{ ang: [[c8, 1.0], [c9, 1.2]], dist: [[c8, 7.5], [c9, 6.3]], h: [[c8, 0.8], [c9, 0.5]], ty: [[c8, 1.6], [c9, 1.6]], tz: [[c8, 2.4], [c9, 2.4]], lens: [[c8, 1.15], [c9, 1.15]] }} />
+      <Scene t0={c8} t1={c9} set={{ pcb: 1, pc1: 1, cut: 1, lift: 1 }} anims={{ ang: [[c8, 2.3], [c9, 2.1]], dist: [[c8, 7.5], [c9, 6.3]], h: [[c8, 0.8], [c9, 0.5]], ty: [[c8, 1.6], [c9, 1.6]], tz: [[c8, 2.4], [c9, 2.4]], lens: [[c8, 1.15], [c9, 1.15]] }} />
       {/* chains and a winch in the room above */}
-      <Scene t0={c9} t1={c10} set={{ pcb: 1, cut: 1 }} anims={{ room: [[c9, 0], [c9 + 1.0, 1]], pc1: [[c9 + 1.2, 1], [c10, 0]], crank: [[c9 + 1.2, 0], [c10, -8]], work: [[c9, 0], [c9 + 1.2, 1]], ang: [[c9, 0.95], [c10, 1.15]], dist: [[c9, 13], [c10, 11.5]], h: [[c9, 1.0], [c10, 2.0]], ty: [[c9, 4.5], [c10, 5.2]], tz: [[c9, 2.0], [c10, 2.0]], lens: [[c9, 1.0], [c10, 1.0]] }} />
+      <Scene t0={c9} t1={c10} set={{ pcb: 1, cut: 1 }} anims={{ room: [[c9, 0], [c9 + 1.0, 1]], pc1: [[c9 + 1.2, 1], [c10, 0]], crank: [[c9 + 1.2, 0], [c10, -8]], work: [[c9, 0], [c9 + 1.2, 1]], ang: [[c9, 2.05], [c10, 2.25]], dist: [[c9, 13], [c10, 11.5]], h: [[c9, 1.0], [c10, 2.0]], ty: [[c9, 4.5], [c10, 5.2]], tz: [[c9, 2.0], [c10, 2.0]], lens: [[c9, 1.0], [c10, 1.0]] }} />
       {/* ready to drop */}
-      <Scene t0={c10} t1={c11} set={{ pcb: 1, cut: 1, room: 1, work: 1 }} anims={{ pc1: [[c10 + 0.3, 0], [c10 + 0.6, 1]], crank: [[c10 + 0.3, -8], [c10 + 0.6, 0]], ang: [[c10, 1.0], [c11, 1.1]], dist: [[c10, 14], [c11, 13]], h: [[c10, 2.0], [c11, 1.5]], ty: [[c10, 3.8], [c11, 3.8]], tz: [[c10, 2.0], [c11, 2.0]], lens: [[c10, 1.0], [c11, 1.0]] }} />
+      <Scene t0={c10} t1={c11} set={{ pcb: 1, cut: 1, room: 1, work: 1 }} anims={{ pc1: [[c10 + 0.3, 0], [c10 + 0.6, 1]], crank: [[c10 + 0.3, -8], [c10 + 0.6, 0]], ang: [[c10, 2.2], [c11, 2.1]], dist: [[c10, 14], [c11, 13]], h: [[c10, 2.0], [c11, 1.5]], ty: [[c10, 3.8], [c11, 3.8]], tz: [[c10, 2.0], [c11, 2.0]], lens: [[c10, 1.0], [c11, 1.0]] }} />
       {/* this is a portcullis */}
       <Scene t0={c11} t1={c12} set={{ pcb: 1, pc1: 0.75 }} anims={{ ang: [[c11, -0.3], [c12, -0.08]], dist: [[c11, 7.0], [c12, 5.8]], h: [[c11, 0.3], [c12, 0.1]], ty: [[c11, 2.3], [c12, 2.3]], tz: [[c11, 2.4], [c12, 2.4]], lens: [[c11, 1.15], [c12, 1.15]] }}>
         <Label s={c11} t0={K("portcullis", 0)} t1={c12} text="PORTCULLIS" />

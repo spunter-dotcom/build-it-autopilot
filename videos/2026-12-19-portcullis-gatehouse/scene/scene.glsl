@@ -11,6 +11,7 @@ float sdBox(vec3 p, vec3 b){ vec3 q=abs(p)-b; return length(max(q,0.0))+min(max(
 
 // crenellated top: carve notches of a repeated pattern along an axis coordinate a above height h
 float notches(vec3 p, float a, float h){
+  if(p.y<h-0.3) return 1.0;
   float la=a-1.0*floor(a/1.0+0.5);
   return max(abs(la)-0.25, h-p.y);
 }
@@ -64,7 +65,11 @@ vec2 castle(vec3 p){
     bk=max(bk,p.y-10.0*u_deep);
     d=min(d,bk);
   }
-  // passage, portcullis slots (grooves), room above, murder holes
+  // passage, portcullis slots (grooves), room above, murder holes: all inside this box
+  if(sdBox(p-vec3(0.0,4.4,-2.5),vec3(2.9,4.6,6.1))>0.0){
+    if(u_cut>0.01) d=max(d,-sdBox(p-vec3(5.2,5.5,-2.0),vec3(4.0,6.0,6.5)));
+    return vec2(d,2.0);
+  }
   float zb=u_deep>0.01?-8.4:-1.5;
   float pass=sdBox(p-vec3(0.0,1.7,0.5*(3.4+zb)),vec3(1.3,1.7,0.5*(3.4-zb)));
   d=max(d,-pass);
@@ -72,7 +77,7 @@ vec2 castle(vec3 p){
   if(u_deep>0.01) d=max(d,-sdBox(p-vec3(0.0,2.3,PZ2),vec3(1.55,2.3,0.12)));
   float rz0=u_deep>0.01?-7.9:-0.7;
   d=max(d,-sdBox(p-vec3(0.0,6.5,0.5*(2.6+rz0)),vec3(2.7,2.1,0.5*(2.6-rz0))));
-  if(u_holes>0.01){
+  if(u_holes>0.01 && abs(p.y-3.9)<1.0){
     float n=count(u_holes,4.0);
     for(int i=0;i<4;i++){
       if(float(i)<n){
@@ -82,7 +87,7 @@ vec2 castle(vec3 p){
     }
   }
   // section cut
-  if(u_cut>0.01) d=max(d,-sdBox(p-vec3(5.5,5.5,-2.0),vec3(4.0,6.0,6.5)));
+  if(u_cut>0.01) d=max(d,-sdBox(p-vec3(5.2,5.5,-2.0),vec3(4.0,6.0,6.5)));
   return vec2(d,2.0);
 }
 
