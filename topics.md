@@ -1,10 +1,15 @@
 # Topics
 
 ## Next (the producer takes the first unchecked one)
-Rewritten 2026-12-13 by the weekly analyst from the 2026-12-13 Metricool snapshot. Leads: food storage (yakhchal 1,304, ice house 1,301; median engagement 14.0%), ships (merchant ship 1,359, Syracusia 2,761), siege (siege tower 1,391, ballista 1,018) and castles (drawbridge 1,094). 5 resemble them, 2 are experiments (new families, carried over, marked). Open with a question (rule 3), use 2 naming beats (rule 5), and alternate length arms S/L (Active experiment; next is S). Keep scenes light: two of this week's five builds timed out in the finisher.
+Rewritten 2026-12-20 by the weekly analyst from the 2026-12-20 Metricool snapshot. Leads: food storage (n=5, median 906 views, best engagement 13.3%: silos 906, yakhchal 1,311, ice house 1,301), siege (n=6, median 871: siege tower 1,392, onager 831), ships (merchant ship 1,360, Syracusia 2,783) and castles (drawbridge 1,107). 5 resemble them, 2 are experiments (new families, carried over, marked). Open with a question (rule 3), use 2 naming beats (rule 5), and follow the length arm (next is S: 175–185 words). Keep scenes light: the smokehouse failed in the finisher at 5.4–6.3 s a frame; aim for 4 s or less.
 
+- [ ] Root cellar (earth-sheltered store that keeps vegetables cool and frost-free through winter)
+- [ ] Khufu ship (Egyptian cedar boat built from planks lashed with rope, found in a sealed pit by the Great Pyramid)
 - [ ] Horse-powered mill (experiment: animal-power family)
+- [ ] Hoarding (wooden fighting galleries hung on top of a castle wall)
+- [ ] Windlass crossbow (a crank-and-pulley winder to draw a bow too stiff for arms)
 - [ ] Fire beacon tower chain (experiment: signalling family)
+- [ ] Dhra' granary (Jordan, about 11,000 years old: a raised-floor store built before farming)
 
 ## Ideas (the analyst promotes them to Next)
 charcoal clamp · pottery kiln · saw pit · ropewalk · warp-weighted loom · straw beehive (skep) · bread oven · weir · hand quern · rope-and-pulley hoist · wooden barrel · thatched roof · timber-frame house · stone fireplace and chimney · palisade fort
