@@ -51,7 +51,7 @@ export default async ({ project }) => {
       {/* push a pipe up through the roof */}
       <Scene t0={c10} t1={c11} set={{ dig: 1, stone: 1, beams: 1, earth: 1, ...IN }} anims={{ pipe: [[K("pipe"), 0], [c11 - 0.2, 1]], ang: [[c10, 1.3], [c11, 1.45]], dist: [[c10, 8], [c11, 7.5]], h: [[c10, 1.0], [c11, 1.4]], ty: [[c10, 2.6], [c11, 2.8]], tz: [[c10, -3.5], [c11, -3.5]], lens: [[c10, 1.0], [c11, 1.0]] }} />
       {/* stale air out the top, cool night air in by the door */}
-      <Scene t0={c11} t1={c12} set={{ ...F, ...IN, air: 1, night: 0.5 }} anims={{ ang: [[c11, 1.15], [c12, 1.35]], dist: [[c11, 11], [c12, 10]], h: [[c11, 2.0], [c12, 1.6]], ty: [[c11, 2.0], [c12, 2.0]], tz: [[c11, -1.0], [c12, -1.0]], lens: [[c11, 1.0], [c12, 1.0]] }} />
+      <Scene t0={c11} t1={c12} set={{ ...F, ...IN, air: 1, night: 0.5 }} anims={{ ang: [[c11, 1.05], [c12, 1.25]], dist: [[c11, 13], [c12, 12]], h: [[c11, 1.6], [c12, 1.3]], ty: [[c11, 2.8], [c12, 2.8]], tz: [[c11, -1.8], [c12, -1.8]], lens: [[c11, 1.0], [c12, 1.0]] }} />
       {/* this is an air vent */}
       <Scene t0={c12} t1={c13} set={{ ...F, air: 1, night: 0.5 }} anims={{ ang: [[c12, 0.6], [c13, 0.8]], dist: [[c12, 4.5], [c13, 4.0]], h: [[c12, 0.6], [c13, 0.5]], tx: [[c12, 0.9], [c13, 0.9]], ty: [[c12, 4.4], [c13, 4.4]], tz: [[c12, -4.0], [c13, -4.0]], lens: [[c12, 1.1], [c13, 1.1]] }}>
         <Label s={c12} t0={K("air vent")} t1={c13} text="AIR VENT" />
@@ -59,7 +59,7 @@ export default async ({ project }) => {
       {/* wooden bins */}
       <Scene t0={c13} t1={c14} set={{ ...F, ...IN }} anims={{ bins: [[K("bins") - 0.6, 0], [K("bins") + 0.3, 1]], ang: [[c13, 1.6], [c14, 1.45]], dist: [[c13, 6.5], [c14, 6]], h: [[c13, 1.6], [c14, 1.4]], ty: [[c13, 0.6], [c14, 0.6]], tz: [[c13, -2.0], [c14, -2.0]], lens: [[c13, 1.05], [c14, 1.05]] }} />
       {/* carrots in damp sand */}
-      <Scene t0={c14} t1={c15} set={{ ...F, ...IN, bins: 1 }} anims={{ sand: [[c14 + 0.2, 0], [K("sand"), 1]], ang: [[c14, 1.25], [c15, 1.1]], dist: [[c14, 3.2], [c15, 2.8]], h: [[c14, 1.2], [c15, 1.0]], tx: [[c14, -1.1], [c15, -1.1]], ty: [[c14, 0.4], [c15, 0.4]], tz: [[c14, -4.0], [c15, -4.0]], lens: [[c14, 1.2], [c15, 1.2]] }} />
+      <Scene t0={c14} t1={c15} set={{ ...F, ...IN, bins: 1 }} anims={{ sand: [[c14, 0], [c14 + 0.6, 1]], ang: [[c14, 1.25], [c15, 1.1]], dist: [[c14, 3.2], [c15, 2.8]], h: [[c14, 1.2], [c15, 1.0]], tx: [[c14, -1.1], [c15, -1.1]], ty: [[c14, 0.4], [c15, 0.4]], tz: [[c14, -4.0], [c15, -4.0]], lens: [[c14, 1.2], [c15, 1.2]] }} />
       {/* apples on their own shelf */}
       <Scene t0={c15} t1={c16} set={{ ...F, ...IN, bins: 1, sand: 1 }} anims={{ apples: [[K("own shelf") - 0.8, 0], [K("own shelf"), 1]], ang: [[c15, 1.9], [c16, 2.1]], dist: [[c15, 5.5], [c16, 5.0]], h: [[c15, 1.2], [c16, 1.0]], tx: [[c15, 0.4], [c16, 0.4]], ty: [[c15, 1.1], [c16, 1.1]], tz: [[c15, -0.8], [c16, -0.8]], lens: [[c15, 1.05], [c16, 1.05]] }} />
       {/* hang a heavy door */}
