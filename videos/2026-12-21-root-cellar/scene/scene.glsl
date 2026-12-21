@@ -4,7 +4,7 @@
 // Trench carved from z=4 back to zb (u_dig). Beams across the top at y 2.45..2.69 (u_beams), earth fill back
 // over them (u_earth). Vent pipe at (0.9,*, -4.0) up through the roof (u_pipe), air puffs (u_air).
 // u_cut removes the hill, lining and roof at x>1.62 so a camera on +x sees inside.
-// Barn at (9,0,3). Crop piles (u_crop) at the barn (u_pileat 0) or on the cellar floor (u_pileat 1), rot with u_rot.
+// Barn at (-11,0,4). Crop piles (u_crop) at the barn (u_pileat 0) or on the cellar floor (u_pileat 1), rot with u_rot.
 // Inside: bins of potatoes, turnips, cabbage, sand box of carrots on the left wall (u_bins), apple shelf on the right (u_apples).
 
 float sdBox(vec3 p, vec3 b){ vec3 q=abs(p)-b; return length(max(q,0.0))+min(max(q.x,max(q.y,q.z)),0.0); }
@@ -72,7 +72,7 @@ vec2 inside(vec3 p){
 
 vec2 map(vec3 p){
   vec2 res=vec2(p.y,0.0);
-  float cutd=u_cut>0.5 ? p.x-1.62 : -1e3;
+  float cutd=u_cut>0.5 ? p.x-1.58 : -1e3;
 
   // ---- hill and trench ----
   float zb=mix(4.0,-4.8,clamp(u_dig,0.0,1.0));
@@ -148,15 +148,15 @@ vec2 map(vec3 p){
 
   // ---- produce ----
   if(u_crop>0.01){
-    vec3 c=mix(vec3(6.5,0.0,6.5),vec3(0.0,0.0,-2.3),step(0.5,u_pileat));
+    vec3 c=mix(vec3(-8.5,0.0,7.5),vec3(0.0,0.0,-2.3),step(0.5,u_pileat));
     res=opU(res,piles(drop(p-c,u_crop),u_rot));
   }
   res=opU(res,inside(p));
 
   // ---- barn and digger ----
-  res=opU(res,pWall(p-vec3(9.5,0.0,2.5),vec3(2.0,1.5,1.6),3.0));
-  res=opU(res,pRoof(p-vec3(9.5,3.0,2.5),4.4,1.9,1.4,6.0));
-  res=opU(res,pBlock(p-vec3(9.5,1.0,4.12),vec3(0.7,1.0,0.03),15.0));
+  res=opU(res,pWall(p-vec3(-11.0,0.0,4.0),vec3(2.0,1.5,1.6),3.0));
+  res=opU(res,pRoof(p-vec3(-11.0,3.0,4.0),4.4,1.9,1.4,6.0));
+  res=opU(res,pBlock(p-vec3(-11.0,1.0,5.62),vec3(0.7,1.0,0.03),15.0));
   if(u_man>0.01){
     vec3 q=p-vec3(u_mx,0.0,u_mz);
     float bb=length(q-vec3(0.0,0.72,0.0))-0.9;
