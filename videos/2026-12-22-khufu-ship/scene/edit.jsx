@@ -29,7 +29,7 @@ export default async ({ project }) => {
   p.compose(
     <frame width={1080} height={1920} layout="none">
       {/* hook: the finished ship rowing on the river */}
-      <Scene t0={0} t1={c1} set={{ site: 1, ...F }} anims={{ go: [[0, -2], [c1, 2]], tx: [[0, -2], [c1, 2]], ang: [[0, 0.9], [c1, 0.5]], dist: [[0, 36], [c1, 30]], h: [[0, 5], [c1, 4]], ty: [[0, 2.5], [c1, 2.5]], lens: [[0, 1.0], [c1, 1.0]] }} />
+      <Scene t0={0} t1={c1} set={{ site: 1, ground: 3, ...F }} anims={{ go: [[0, -2], [c1, 2]], tx: [[0, -2], [c1, 2]], ang: [[0, 0.9], [c1, 0.5]], dist: [[0, 36], [c1, 30]], h: [[0, 5], [c1, 4]], ty: [[0, 2.5], [c1, 2.5]], lens: [[0, 1.0], [c1, 1.0]] }} />
       {/* Pharaoh Khufu by the Great Pyramid */}
       <Scene t0={c1} t1={c2} set={{ site: 3, ground: 3, king: 1 }} anims={{ ang: [[c1, 0.35], [c2, 0.1]], dist: [[c1, 9], [c2, 13]], h: [[c1, 0.6], [c2, 2.5]], ty: [[c1, 2.0], [c2, 4]], tz: [[c1, 8], [c2, 8]], lens: [[c1, 1.0], [c2, 1.0]] }}>
         <Card s={c1} t0={K("pharaoh khufu")} t1={K("more than") - 0.1} title="C. 2500 BC" sub="PHARAOH KHUFU" />
@@ -50,21 +50,21 @@ export default async ({ project }) => {
       {/* looking down inside the hull: bare planks */}
       <Scene t0={c6a} t1={c6b} set={{ ...Y, ...H, lash: 0 }} anims={{ lash: [[c6a + 1.4, 0], [c6b, 0.25]], ang: [[c6a, 0.9], [c6b, 1.1]], dist: [[c6a, 7], [c6a + 3, 6]], h: [[c6a, 6], [c6b, 5.5]], tx: [[c6a, 2], [c6b, 2]], ty: [[c6a, 1.0], [c6b, 1.0]], lens: [[c6a, 1.1], [c6b, 1.1]] }} />
       {/* rope laced across, band after band */}
-      <Scene t0={c6b} t1={c7} set={{ ...Y, ...H }} anims={{ lash: [[c6b, 0.25], [c7 - 0.2, 1]], ang: [[c6b, -0.4], [c7, -0.1]], dist: [[c6b, 14], [c7, 12]], h: [[c6b, 10], [c7, 9]], ty: [[c6b, 1.0], [c7, 1.0]], lens: [[c6b, 1.0], [c7, 1.0]] }} />
+      <Scene t0={c6b} t1={c7} set={{ ...Y, ...H }} anims={{ lash: [[c6b, 0.25], [c7 - 0.2, 1]], ang: [[c6b, -0.5], [c7, -0.3]], dist: [[c6b, 11], [c7, 9]], h: [[c6b, 8], [c7, 7]], tx: [[c6b, -6], [c7, 4]], ty: [[c6b, 1.0], [c7, 1.0]], lens: [[c6b, 1.0], [c7, 1.0]] }} />
       {/* this is a lashing */}
       <Scene t0={c7} t1={c8} set={{ ...Y, ...H }} anims={{ ang: [[c7, 1.2], [c8, 1.0]], dist: [[c7, 4.5], [c8, 3.8]], h: [[c7, 3.5], [c8, 3.2]], tx: [[c7, 0.8], [c8, 0.8]], ty: [[c7, 1.2], [c8, 1.2]], tz: [[c7, -1.4], [c8, -1.4]], lens: [[c7, 1.3], [c8, 1.3]] }}>
         <Label s={c7} t0={K("lashing")} t1={c8} text="LASHING" />
       </Scene>
       {/* afloat: water seeps in through the seams */}
-      <Scene t0={c8} t1={c9} set={{ site: 1, ...H, gap: 1 }} anims={{ leak: [[c8 + 0.3, 0], [c9, 0.6]], ang: [[c8, 0.7], [c9, 0.5]], dist: [[c8, 10], [c9, 8]], h: [[c8, 7], [c9, 6]], tx: [[c8, 2], [c9, 2]], ty: [[c8, -0.2], [c9, -0.2]], lens: [[c8, 1.1], [c9, 1.1]] }} />
+      <Scene t0={c8} t1={c9} set={{ site: 1, ground: 3, ...H, gap: 1 }} anims={{ leak: [[c8 + 0.3, 0], [c9, 0.6]], ang: [[c8, 0.7], [c9, 0.5]], dist: [[c8, 10], [c9, 8]], h: [[c8, 7], [c9, 6]], tx: [[c8, 2], [c9, 2]], ty: [[c8, -0.2], [c9, -0.2]], lens: [[c8, 1.1], [c9, 1.1]] }} />
       {/* wood swells, seams squeeze shut, water drains */}
-      <Scene t0={c9} t1={c10} set={{ site: 1, ...H }} anims={{ gap: [[K("swells"), 1], [K("shut"), 0]], leak: [[c9, 0.6], [c10 - 0.3, 0]], ang: [[c9, 0.4], [c10, 0.9]], dist: [[c9, 22], [c10, 18]], h: [[c9, 5], [c10, 4]], ty: [[c9, 0.5], [c10, 0.5]], lens: [[c9, 1.0], [c10, 1.0]] }} />
+      <Scene t0={c9} t1={c10} set={{ site: 1, ground: 3, ...H }} anims={{ gap: [[K("swells"), 1], [K("shut"), 0]], leak: [[c9, 0.6], [c10 - 0.3, 0]], ang: [[c9, 0.4], [c10, 0.9]], dist: [[c9, 22], [c10, 18]], h: [[c9, 5], [c10, 4]], ty: [[c9, 0.5], [c10, 0.5]], lens: [[c9, 1.0], [c10, 1.0]] }} />
       {/* beams, deck, cabin, oars */}
       <Scene t0={c10} t1={c11} set={{ ...Y, ...H, work: 1 }} anims={{ beams: [[c10 + 0.2, 0], [K("crossbeams") + 0.6, 1]], deck: [[K("crossbeams") + 0.6, 0], [K("a long cabin"), 1]], cabin: [[K("cabin") - 0.1, 0], [K("cabin") + 0.6, 1]], oars: [[K("12"), 0], [c11 - 0.2, 1]], ang: [[c10, 0.7], [c11, 0.4]], dist: [[c10, 24], [c11, 28]], h: [[c10, 12], [c11, 9]], ty: [[c10, 1.8], [c11, 1.8]], lens: [[c10, 1.0], [c11, 1.0]] }} />
       {/* the two at the back steer */}
-      <Scene t0={c11} t1={c12} set={{ site: 1, ...F, steer: 0 }} anims={{ steer: [[c11 + 0.1, 0], [c11 + 1.0, 1]], ang: [[c11, -2.0], [c12, -2.2]], dist: [[c11, 18], [c12, 15]], h: [[c11, 4], [c12, 3.5]], tx: [[c11, -12], [c12, -13]], ty: [[c11, 1.5], [c12, 1.5]], lens: [[c11, 1.0], [c12, 1.0]] }} />
+      <Scene t0={c11} t1={c12} set={{ site: 1, ground: 3, ...F, steer: 0 }} anims={{ steer: [[c11 + 0.1, 0], [c11 + 1.0, 1]], ang: [[c11, -2.0], [c12, -2.2]], dist: [[c11, 18], [c12, 15]], h: [[c11, 4], [c12, 3.5]], tx: [[c11, -12], [c12, -13]], ty: [[c11, 1.5], [c12, 1.5]], lens: [[c11, 1.0], [c12, 1.0]] }} />
       {/* this is a steering oar */}
-      <Scene t0={c12} t1={c13} set={{ site: 1, ...F }} anims={{ ang: [[c12, -1.2], [c13, -1.0]], dist: [[c12, 9], [c13, 8]], h: [[c12, 1.2], [c13, 1.0]], tx: [[c12, -17], [c13, -17]], ty: [[c12, 0.8], [c13, 0.8]], tz: [[c12, 3], [c13, 3]], lens: [[c12, 1.15], [c13, 1.15]] }}>
+      <Scene t0={c12} t1={c13} set={{ site: 1, ground: 3, ...F }} anims={{ ang: [[c12, -1.2], [c13, -1.0]], dist: [[c12, 9], [c13, 8]], h: [[c12, 1.2], [c13, 1.0]], tx: [[c12, -17], [c13, -17]], ty: [[c12, 0.8], [c13, 0.8]], tz: [[c12, 3], [c13, 3]], lens: [[c12, 1.15], [c13, 1.15]] }}>
         <Label s={c12} t0={K("steering")} t1={c13} text="STEERING OAR" />
       </Scene>
       {/* the king dies: dusk at the pyramid */}
@@ -89,7 +89,7 @@ export default async ({ project }) => {
         <Card s={c18} t0={K("10 years")} t1={c19} title="10+ YEARS" sub="TO REBUILD" />
       </Scene>
       {/* congratulations */}
-      <Scene t0={c19} t1={DUR} set={{ site: 1, ...F }} anims={{ go: [[c19, 0], [DUR, 3]], tx: [[c19, 0], [DUR, 3]], ang: [[c19, -0.5], [DUR, 0.6]], dist: [[c19, 30], [DUR, 34]], h: [[c19, 3], [DUR, 6]], ty: [[c19, 3], [DUR, 3]], lens: [[c19, 1.0], [DUR, 1.0]] }}>
+      <Scene t0={c19} t1={DUR} set={{ site: 1, ground: 3, ...F }} anims={{ go: [[c19, 0], [DUR, 3]], tx: [[c19, 0], [DUR, 3]], ang: [[c19, -0.5], [DUR, 0.6]], dist: [[c19, 30], [DUR, 34]], h: [[c19, 3], [DUR, 6]], ty: [[c19, 3], [DUR, 3]], lens: [[c19, 1.0], [DUR, 1.0]] }}>
         <Label s={c19} t0={K("pharaoh's")} t1={DUR} text="KHUFU SHIP" />
       </Scene>
       <Captions />

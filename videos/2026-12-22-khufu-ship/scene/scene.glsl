@@ -15,6 +15,7 @@ vec2 ship(vec3 q){
   if(hb>0.5){ g_hs=hb; return vec2(hb,3.0); }
   vec2 res=vec2(1e3,3.0);
   vec3 h=q-vec3(0.0,1.9,0.0);
+  h.y-=1.3*(h.x/19.0)*(h.x/19.0);          // sheer: bow and stern sweep upward
   float outer=max(sdEllipsoid(h,HR),h.y);
   g_hs=outer;
   if(u_shell>0.01){
@@ -33,7 +34,7 @@ vec2 ship(vec3 q){
     // rope lashings laced across the inside of the planks
     if(u_lash>0.01){
       float i=clamp(floor(h.x/1.6+0.5),-11.0,11.0);
-      float sx=abs(h.x-i*1.6+0.08*sin(h.z*7.0+h.y*5.0))-0.07;
+      float sx=abs(h.x-i*1.6+0.1*sin(h.z*7.0+h.y*5.0))-0.09;
       float r=max(abs(inner+0.03)-0.035,max(sx,h.y+0.04));
       if(i+12.0<=count(u_lash,23.0)+0.5) res=opU(res,vec2(r*0.8,13.0));
     }
@@ -47,7 +48,7 @@ vec2 ship(vec3 q){
     if(i+7.0<=count(u_beams,13.0)+0.5) res=opU(res,vec2(b,3.0));
   }
   if(u_deck>0.01){
-    float d=max(sdEllipsoid(h,HR),abs(h.y-0.03)-0.05);
+    float d=max(sdEllipsoid(h,HR),abs(h.y-0.03)-0.05)*0.8;
     d=max(d,h.x-mix(-19.0,19.0,u_deck));
     res=opU(res,vec2(d,3.0));
   }
@@ -106,7 +107,7 @@ vec2 map(vec3 p){
     }
   }
   // the ship: on the sand at site 0, on the river at site 1, hidden elsewhere
-  vec3 off=s0 ? vec3(0.0,0.35,0.0) : vec3(u_go,-1.0,0.0);
+  vec3 off=s0 ? vec3(0.0,0.35,0.0) : vec3(u_go,-0.55,0.0);
   vec2 boat=(u_ship>0.5 && (s0||s1)) ? ship(p-off) : vec2(1e3,3.0);
   float cut=s1 ? g_hs : 1e3;
   // river
