@@ -120,8 +120,8 @@ vec2 map(vec3 p){
     res=opU(res,vec2(sdBox(p-vec3(i*6.0,0.2,0.0),vec3(0.3,0.2,1.3)),3.0));
   }
   // Great Pyramid: close at site 3, far across the river at sites 0 and 1
-  vec3 pc=s3 ? vec3(0.0,0.0,-140.0) : (s2 ? vec3(0.0,-900.0,0.0) : vec3(-160.0,0.0,-420.0));
-  res=opU(res,vec2(pyramid(p-pc,115.0,146.0),12.0));
+  vec3 pc=s3 ? vec3(-40.0,0.0,-200.0) : (s2 ? vec3(0.0,-900.0,0.0) : vec3(-160.0,0.0,-420.0));
+  res=opU(res,vec2(pyramid(p-pc,115.0,146.0),2.0));
   // plank bench in the yard: a stack of sawn planks, two planks with locking edges, tenons
   if(s0){
     vec3 r=p-vec3(-4.0,0.0,9.0);

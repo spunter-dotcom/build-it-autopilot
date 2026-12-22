@@ -31,7 +31,7 @@ export default async ({ project }) => {
       {/* hook: the finished ship rowing on the river */}
       <Scene t0={0} t1={c1} set={{ site: 1, ground: 3, ...F }} anims={{ go: [[0, -2], [c1, 2]], tx: [[0, -2], [c1, 2]], ang: [[0, 0.9], [c1, 0.5]], dist: [[0, 36], [c1, 30]], h: [[0, 5], [c1, 4]], ty: [[0, 2.5], [c1, 2.5]], lens: [[0, 1.0], [c1, 1.0]] }} />
       {/* Pharaoh Khufu by the Great Pyramid */}
-      <Scene t0={c1} t1={c2} set={{ site: 3, ground: 3, king: 1 }} anims={{ ang: [[c1, 0.35], [c2, 0.1]], dist: [[c1, 9], [c2, 13]], h: [[c1, 0.6], [c2, 2.5]], ty: [[c1, 2.0], [c2, 4]], tz: [[c1, 8], [c2, 8]], lens: [[c1, 1.0], [c2, 1.0]] }}>
+      <Scene t0={c1} t1={c2} set={{ site: 3, ground: 3, king: 1 }} anims={{ ang: [[c1, 0.3], [c2, 0.15]], dist: [[c1, 7], [c2, 11]], h: [[c1, -0.2], [c2, 0.4]], tx: [[c1, -2], [c2, -6]], ty: [[c1, 8], [c2, 14]], tz: [[c1, 5], [c2, 3]], lens: [[c1, 0.9], [c2, 0.9]] }}>
         <Card s={c1} t0={K("pharaoh khufu")} t1={K("more than") - 0.1} title="C. 2500 BC" sub="PHARAOH KHUFU" />
         <Card s={c1} t0={K("more than")} t1={c2} title="40+ METRES" sub="LONG" />
       </Scene>
@@ -68,7 +68,7 @@ export default async ({ project }) => {
         <Label s={c12} t0={K("steering")} t1={c13} text="STEERING OAR" />
       </Scene>
       {/* the king dies: dusk at the pyramid */}
-      <Scene t0={c13} t1={c14} set={{ ...P, night: 0.55 }} anims={{ ang: [[c13, 0.2], [c14, 0.05]], dist: [[c13, 60], [c14, 70]], h: [[c13, 6], [c14, 10]], ty: [[c13, 30], [c14, 30]], tz: [[c13, -40], [c14, -40]], lens: [[c13, 1.0], [c14, 1.0]] }} />
+      <Scene t0={c13} t1={c14} set={{ ...P, night: 0.55 }} anims={{ ang: [[c13, 0.2], [c14, 0.05]], dist: [[c13, 150], [c14, 170]], h: [[c13, -10], [c14, 0]], ty: [[c13, 30], [c14, 30]], tx: [[c13, -40], [c14, -40]], tz: [[c13, -100], [c14, -100]], lens: [[c13, 1.0], [c14, 1.0]] }} />
       {/* taken apart: pieces fill the pit */}
       <Scene t0={c14} t1={c14a} set={P} anims={{ pieces: [[c14 + 0.3, 0], [c14a, 0.55]], ang: [[c14, 0.6], [c14a, 0.4]], dist: [[c14, 14], [c14a, 12]], h: [[c14, 8], [c14a, 7]], tx: [[c14, 6], [c14a, 6]], ty: [[c14, -1], [c14a, -1]], lens: [[c14, 1.0], [c14a, 1.0]] }}>
         <Card s={c14} t0={K("1224")} t1={c14a} title="1,224 PIECES" sub="TAKEN APART" />
