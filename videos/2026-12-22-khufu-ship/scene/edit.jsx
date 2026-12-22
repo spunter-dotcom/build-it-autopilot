@@ -31,7 +31,7 @@ export default async ({ project }) => {
       {/* hook: the finished ship rowing on the river */}
       <Scene t0={0} t1={c1} set={{ site: 1, ground: 3, ...F }} anims={{ go: [[0, -2], [c1, 2]], tx: [[0, -2], [c1, 2]], ang: [[0, 0.9], [c1, 0.5]], dist: [[0, 36], [c1, 30]], h: [[0, 5], [c1, 4]], ty: [[0, 2.5], [c1, 2.5]], lens: [[0, 1.0], [c1, 1.0]] }} />
       {/* Pharaoh Khufu by the Great Pyramid */}
-      <Scene t0={c1} t1={c2} set={{ site: 3, ground: 3, king: 1 }} anims={{ ang: [[c1, 0.3], [c2, 0.15]], dist: [[c1, 7], [c2, 11]], h: [[c1, -0.2], [c2, 0.4]], tx: [[c1, -2], [c2, -6]], ty: [[c1, 8], [c2, 14]], tz: [[c1, 5], [c2, 3]], lens: [[c1, 0.9], [c2, 0.9]] }}>
+      <Scene t0={c1} t1={c2} set={{ site: 3, ground: 3, king: 1 }} anims={{ ang: [[c1, 0.2], [c2, 0.05]], dist: [[c1, 16], [c2, 21]], h: [[c1, -2.6], [c2, -1.8]], tx: [[c1, -1], [c2, -3]], ty: [[c1, 4.2], [c2, 4.0]], tz: [[c1, -10], [c2, -10]], lens: [[c1, 0.8], [c2, 0.8]] }}>
         <Card s={c1} t0={K("pharaoh khufu")} t1={K("more than") - 0.1} title="C. 2500 BC" sub="PHARAOH KHUFU" />
         <Card s={c1} t0={K("more than")} t1={c2} title="40+ METRES" sub="LONG" />
       </Scene>

@@ -158,7 +158,7 @@ vec2 map(vec3 p){
   vec3 o=vec3(0.0,-60.0,0.0); float ps=0.0, sd=0.5;
   if(s0){ o=vec3(-1.0,0.0,10.6); ps=u_work; sd=0.3; if(p.x<-4.0){ o=vec3(-7.6,0.0,9.4); ps=1.0-u_work; sd=0.6; } }
   else if(s2){ o=vec3(5.6,0.0,1.4); ps=u_work; sd=0.4; }
-  else if(s3 && u_king>0.5){ o=vec3(0.0,0.0,8.0); ps=0.0; sd=0.95; }
+  else if(s3 && u_king>0.5){ o=vec3(1.5,0.0,-4.0); ps=0.0; sd=0.95; }
   res=opU(res,pPerson(p-o,ps,sd));
   return res;
 }
