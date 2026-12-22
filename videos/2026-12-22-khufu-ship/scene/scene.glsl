@@ -3,7 +3,7 @@
 // One ship call for every site; sites only move it and change the surroundings.
 // Site 0: sandy shipyard by the river (river for z < -18), plank bench at (-4,0,9).
 // Site 1: on the river (water everywhere, far bank z < -80). Site 2: cedar forest.
-// Site 3: desert beside the Great Pyramid with the boat pit at the origin.
+// Site 3: desert beside the Great Pyramid (scaled down: base 60, height 38) with the boat pit at the origin.
 
 float sdBox(vec3 p, vec3 b){ return sdRoundBox(p,b,0.0); }
 const vec3 HR = vec3(19.0,1.9,2.9);
@@ -101,9 +101,11 @@ vec2 map(vec3 p){
     }
     if(u_blocks>0.01){
       float i=clamp(floor(p.x/0.85),-20.0,19.0);
-      float ly=(i==3.0) ? 3.2*u_lift : 0.0;
-      float b=sdRoundBox(p-vec3((i+0.5)*0.85,-0.36+ly,0.0),vec3(0.39,0.35,2.0),0.03);
-      if(i+20.0<count(u_blocks,40.0)) res=opU(res,vec2(b,12.0));
+      float b=sdRoundBox(p-vec3((i+0.5)*0.85,-0.36,0.0),vec3(0.39,0.35,2.0),0.03);
+      bool lifted=(i==3.0 && u_lift>0.01);
+      if(i+20.0<count(u_blocks,40.0) && !lifted) res=opU(res,vec2(b,12.0));
+      // the block lifted in 1954, evaluated on its own so no cell clips it
+      if(u_lift>0.01) res=opU(res,vec2(sdRoundBox(p-vec3(3.5*0.85,-0.36+3.2*u_lift,0.0),vec3(0.39,0.35,2.0),0.03),12.0));
     }
   }
   // the ship: on the sand at site 0, on the river at site 1, hidden elsewhere
@@ -120,8 +122,8 @@ vec2 map(vec3 p){
     res=opU(res,vec2(sdBox(p-vec3(i*6.0,0.2,0.0),vec3(0.3,0.2,1.3)),3.0));
   }
   // Great Pyramid: close at site 3, far across the river at sites 0 and 1
-  vec3 pc=s3 ? vec3(-40.0,0.0,-200.0) : (s2 ? vec3(0.0,-900.0,0.0) : vec3(-160.0,0.0,-420.0));
-  res=opU(res,vec2(pyramid(p-pc,115.0,146.0),2.0));
+  vec3 pc=s3 ? vec3(-12.0,0.0,-55.0) : (s1 ? vec3(-70.0,0.0,-115.0) : vec3(0.0,-900.0,0.0));
+  res=opU(res,vec2(pyramid(p-pc,30.0,38.0),2.0));   // scaled down to fit the draw distance
   // plank bench in the yard: a stack of sawn planks, two planks with locking edges, tenons
   if(s0){
     vec3 r=p-vec3(-4.0,0.0,9.0);

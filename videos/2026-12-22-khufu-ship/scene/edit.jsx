@@ -68,14 +68,14 @@ export default async ({ project }) => {
         <Label s={c12} t0={K("steering")} t1={c13} text="STEERING OAR" />
       </Scene>
       {/* the king dies: dusk at the pyramid */}
-      <Scene t0={c13} t1={c14} set={{ ...P, night: 0.55 }} anims={{ ang: [[c13, 0.2], [c14, 0.05]], dist: [[c13, 150], [c14, 170]], h: [[c13, -10], [c14, 0]], ty: [[c13, 30], [c14, 30]], tx: [[c13, -40], [c14, -40]], tz: [[c13, -100], [c14, -100]], lens: [[c13, 1.0], [c14, 1.0]] }} />
+      <Scene t0={c13} t1={c14} set={{ ...P, night: 0.55 }} anims={{ ang: [[c13, 0.2], [c14, 0.05]], dist: [[c13, 55], [c14, 62]], h: [[c13, -8], [c14, -3]], ty: [[c13, 12], [c14, 12]], tx: [[c13, -12], [c14, -12]], tz: [[c13, -40], [c14, -40]], lens: [[c13, 1.0], [c14, 1.0]] }} />
       {/* taken apart: pieces fill the pit */}
-      <Scene t0={c14} t1={c14a} set={P} anims={{ pieces: [[c14 + 0.3, 0], [c14a, 0.55]], ang: [[c14, 0.6], [c14a, 0.4]], dist: [[c14, 14], [c14a, 12]], h: [[c14, 8], [c14a, 7]], tx: [[c14, 6], [c14a, 6]], ty: [[c14, -1], [c14a, -1]], lens: [[c14, 1.0], [c14a, 1.0]] }}>
+      <Scene t0={c14} t1={c14a} set={P} anims={{ pieces: [[c14 + 0.3, 0], [c14a, 0.55]], ang: [[c14, 0.6], [c14a, 0.4]], dist: [[c14, 7], [c14a, 6]], h: [[c14, 11], [c14a, 10]], tx: [[c14, 6], [c14a, 6]], ty: [[c14, -1], [c14a, -1]], lens: [[c14, 1.0], [c14a, 1.0]] }}>
         <Card s={c14} t0={K("1224")} t1={c14a} title="1,224 PIECES" sub="TAKEN APART" />
       </Scene>
       <Scene t0={c14a} t1={c15} set={P} anims={{ pieces: [[c14a, 0.55], [c15 - 0.3, 1]], ang: [[c14a, -0.2], [c15, 0.1]], dist: [[c14a, 34], [c15, 40]], h: [[c14a, 9], [c15, 12]], ty: [[c14a, 4], [c15, 8]], tz: [[c14a, -6], [c15, -10]], lens: [[c14a, 1.0], [c15, 1.0]] }} />
       {/* forty limestone blocks */}
-      <Scene t0={c15} t1={c16} set={{ ...P, pieces: 1 }} anims={{ blocks: [[c15 + 0.2, 0], [c16 - 0.2, 1]], ang: [[c15, 0.9], [c16, 0.7]], dist: [[c15, 26], [c16, 22]], h: [[c15, 10], [c16, 9]], ty: [[c15, 0], [c16, 0]], lens: [[c15, 1.0], [c16, 1.0]] }}>
+      <Scene t0={c15} t1={c16} set={{ ...P, pieces: 1 }} anims={{ blocks: [[c15 + 0.2, 0], [c16 - 0.2, 1]], ang: [[c15, 0.9], [c16, 0.7]], dist: [[c15, 22], [c16, 18]], h: [[c15, 15], [c16, 13]], ty: [[c15, 0], [c16, 0]], lens: [[c15, 1.0], [c16, 1.0]] }}>
         <Card s={c15} t0={K("40 limestone")} t1={c16} title="40 BLOCKS" sub="OF LIMESTONE" />
       </Scene>
       {/* thousands of years pass */}
