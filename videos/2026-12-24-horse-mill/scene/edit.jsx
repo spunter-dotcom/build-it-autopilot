@@ -39,7 +39,7 @@ export default async ({ project }) => {
   p.compose(
     <frame width={1080} height={1920} layout="none">
       {/* hook: the finished mill turning */}
-      <Scene t0={0} t1={c1} set={{ ...MILL, flour: 1, sacks: 1 }} anims={{ turn: [[0, 0], [c1, 1.0]], ang: [[0, 0.55], [c1, 0.25]], dist: [[0, 15], [c1, 12]], h: [[0, 4.5], [c1, 3.5]], tx: [[0, 0.8], [c1, 0.8]], ty: [[0, 2.2], [c1, 2.2]], lens: [[0, 1.0], [c1, 1.0]] }} />
+      <Scene t0={0} t1={c1} set={{ ...MILL, flour: 1, sacks: 1 }} anims={{ turn: [[0, 0], [c1, 1.0]], ang: [[0, -0.55], [c1, -0.85]], dist: [[0, 15], [c1, 12.5]], h: [[0, 4.5], [c1, 3.5]], tx: [[0, 0.8], [c1, 0.8]], ty: [[0, 2.2], [c1, 2.2]], lens: [[0, 1.0], [c1, 1.0]] }} />
       {/* wheat and two flat stones */}
       <Scene t0={c1} t1={c2} set={{ saddle: 1, man: 1 }} anims={{ ang: [[c1, 0.9], [c2, 0.6]], dist: [[c1, 4.2], [c2, 3.6]], h: [[c1, 1.6], [c2, 1.4]], tx: [[c1, -6.4], [c2, -6.4]], ty: [[c1, 0.4], [c2, 0.4]], tz: [[c1, 4.4], [c2, 4.4]], lens: [[c1, 1.2], [c2, 1.2]] }} />
       {/* rub the grain */}

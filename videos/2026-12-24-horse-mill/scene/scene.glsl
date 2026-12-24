@@ -65,6 +65,9 @@ vec2 map(vec3 p){
 
   // ---- turning sweep ----
   vec3 q=p; q.xz=rot(A)*q.xz;
+  float sweepB=max(length(p.xz)-5.0,abs(p.y-2.0)-2.1);
+  if(sweepB>0.3) res=opU(res,vec2(sweepB,0.0));
+  else {
   if(u_post>0.01){
     float post=sdCylinder(q-vec3(0.0,1.8,0.0),1.8,0.22);
     res=opU(res,vec2(rise(post,q,u_post,3.6),3.0));
@@ -87,9 +90,13 @@ vec2 map(vec3 p){
   if(u_horse>0.01){
     res=opU(res,horse(drop(q,u_horse)-vec3(4.3,0.0,0.0)));
   }
+  }
 
   // ---- fixed gantry, lantern pinion, platform ----
   vec3 P=p-vec3(2.25,0.0,0.0);
+  float gB=sdBox(P-vec3(0.0,3.0,0.0),vec3(1.1,3.0,5.8));
+  if(gB>0.3) res=opU(res,vec2(gB,0.0));
+  else {
   if(u_pin>0.01){
     vec3 g=drop(P,u_pin);
     vec3 gz=vec3(g.x,g.y,abs(g.z));
@@ -125,6 +132,7 @@ vec2 map(vec3 p){
   }
   if(u_feed>0.01){
     res=opU(res,vec2(sdCapsule(P,vec3(0.0,4.65,0.0),vec3(0.0,4.25,0.0),0.04*u_feed),13.0));
+  }
   }
   if(u_sacks>0.01){
     vec3 s=drop(p,u_sacks)-vec3(3.9,0.0,-6.6);
