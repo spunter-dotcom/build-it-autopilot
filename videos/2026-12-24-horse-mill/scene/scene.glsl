@@ -83,7 +83,6 @@ vec2 map(vec3 p){
     vec3 gg=vec3(g.x,g.z,g.y);
     float gb=sdCylinder(g,0.2,2.2);
     if(gb<0.3){
-      res=opU(res,pWheel(gg,1.78,0.08,0.18,6.0,3.0));
       res=opU(res,pGear(gg,1.86,40.0,0.16,0.14,3.0));
     } else res=opU(res,vec2(gb,0.0));
   }
@@ -126,7 +125,7 @@ vec2 map(vec3 p){
     vec3 h=drop(P,u_hop)-vec3(0.0,4.95,0.0);
     float o=sdBox(h,vec3(0.42-0.25*clamp(0.5-h.y/0.7,0.0,1.0),0.3,0.42-0.25*clamp(0.5-h.y/0.7,0.0,1.0)));
     res=opU(res,vec2(o*0.8,3.0));
-    res=opU(res,pBeam(vec3(abs(h.x)-0.75,h.y+0.5,h.z),vec3(0.04,0.53,0.04)));
+    res=opU(res,pBeam(vec3(h.x,h.y+0.5,abs(h.z)-0.75),vec3(0.04,0.53,0.04)));
     res=opU(res,vec2(sdBox(h-vec3(0.0,0.27,0.0),vec3(0.36,0.04,0.36)),13.0));          // grain in the hopper
   }
   if(u_feed>0.01){
