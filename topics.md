@@ -3,7 +3,6 @@
 ## Next (the producer takes the first unchecked one)
 Rewritten 2026-12-20 by the weekly analyst from the 2026-12-20 Metricool snapshot. Leads: food storage (n=5, median 906 views, best engagement 13.3%: silos 906, yakhchal 1,311, ice house 1,301), siege (n=6, median 871: siege tower 1,392, onager 831), ships (merchant ship 1,360, Syracusia 2,783) and castles (drawbridge 1,107). 5 resemble them, 2 are experiments (new families, carried over, marked). Open with a question (rule 3), use 2 naming beats (rule 5), and follow the length arm (next is S: 175–185 words). Keep scenes light: the smokehouse failed in the finisher at 5.4–6.3 s a frame; aim for 4 s or less.
 
-- [ ] Horse-powered mill (experiment: animal-power family)
 - [ ] Hoarding (wooden fighting galleries hung on top of a castle wall)
 - [ ] Windlass crossbow (a crank-and-pulley winder to draw a bow too stiff for arms)
 - [ ] Fire beacon tower chain (experiment: signalling family)
@@ -13,6 +12,7 @@ Rewritten 2026-12-20 by the weekly analyst from the 2026-12-20 Metricool snapsho
 charcoal clamp · pottery kiln · saw pit · ropewalk · warp-weighted loom · straw beehive (skep) · bread oven · weir · hand quern · rope-and-pulley hoist · wooden barrel · thatched roof · timber-frame house · stone fireplace and chimney · palisade fort
 
 ## Done
+- [x] 2026-12-24 Horse-powered mill (experiment: animal-power family)
 - [x] 2026-12-22 Khufu ship (Egyptian cedar boat built from planks lashed with rope, found in a sealed pit by the Great Pyramid)
 - [x] 2026-12-21 Root cellar (earth-sheltered store that keeps vegetables cool and frost-free through winter)
 - [x] 2026-12-19 Portcullis and gatehouse murder holes (oak-and-iron portcullis on a winch, a long trap passage with a second portcullis, holes in the ceiling)
