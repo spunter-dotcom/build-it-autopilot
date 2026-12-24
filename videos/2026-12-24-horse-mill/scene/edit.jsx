@@ -14,7 +14,12 @@ const { Scene, Label, Card, Captions, K, C } = makeKit({ glsl: GLSL, words: WORD
 // the sweep turns at 0.3 rad/s once the horse starts walking
 const T0 = K("walks in");
 const tr = (t) => 0.3 * Math.max(0, t - T0);
-const TURN = (a, b) => (a < T0 && b > T0 ? [[a, tr(a)], [T0, 0], [b, tr(b)]] : [[a, tr(a)], [b, tr(b)]]);
+// sampled every ~0.4 s because the kit eases between keys
+const TURN = (a, b) => {
+  const n = Math.max(2, Math.ceil((b - a) / 0.4)), k = [];
+  for (let i = 0; i <= n; i++) { const t = a + ((b - a) * i) / n; k.push([t, tr(t)]); }
+  return k;
+};
 // follow the horse: target on the horse, camera outside the circle, a little ahead
 const follow = (a, b, dist, h, ahead) => {
   const tx = [], tz = [], ang = [], d = [];
@@ -26,7 +31,7 @@ const follow = (a, b, dist, h, ahead) => {
   return { tx, tz, ang, dist: d, h: [[a, h], [b, h]], ty: [[a, 1.2], [b, 1.2]], lens: [[a, 1.2], [b, 1.2]] };
 };
 // finished mill
-const MILL = { post: 1, beam: 1, wheel: 1, horse: 1, go: 1, pin: 1, plat: 1, hop: 1, feed: 1, man: 1, quern: 1 };
+const MILL = { post: 1, beam: 1, wheel: 1, horse: 1, go: 1, pin: 1, plat: 1, hop: 1, feed: 1, man: 1 };
 
 export default async ({ project }) => {
   const p = await project({ dir: ".", size: "1080x1920", fps: 30, background: "#7FB2E5" });
@@ -39,7 +44,7 @@ export default async ({ project }) => {
   p.compose(
     <frame width={1080} height={1920} layout="none">
       {/* hook: the finished mill turning */}
-      <Scene t0={0} t1={c1} set={{ ...MILL, flour: 1, sacks: 1 }} anims={{ turn: [[0, 0], [c1, 1.0]], ang: [[0, -0.55], [c1, -0.85]], dist: [[0, 15], [c1, 12.5]], h: [[0, 4.5], [c1, 3.5]], tx: [[0, 0.8], [c1, 0.8]], ty: [[0, 2.2], [c1, 2.2]], lens: [[0, 1.0], [c1, 1.0]] }} />
+      <Scene t0={0} t1={c1} set={{ ...MILL, flour: 1, sacks: 1 }} anims={{ turn: [[0, 0], [c1 / 2, 0.5], [c1, 1.0]], ang: [[0, -0.55], [c1, -0.85]], dist: [[0, 17], [c1, 15]], h: [[0, 5.0], [c1, 4.2]], tx: [[0, -0.5], [c1, -0.5]], ty: [[0, 2.2], [c1, 2.2]], lens: [[0, 1.0], [c1, 1.0]] }} />
       {/* wheat and two flat stones */}
       <Scene t0={c1} t1={c2} set={{ saddle: 1, man: 1 }} anims={{ ang: [[c1, 0.9], [c2, 0.6]], dist: [[c1, 4.2], [c2, 3.6]], h: [[c1, 1.6], [c2, 1.4]], tx: [[c1, -6.4], [c2, -6.4]], ty: [[c1, 0.4], [c2, 0.4]], tz: [[c1, 4.4], [c2, 4.4]], lens: [[c1, 1.2], [c2, 1.2]] }} />
       {/* rub the grain */}
@@ -55,7 +60,7 @@ export default async ({ project }) => {
       {/* lift the runner: furrows on the bedstone, flour */}
       <Scene t0={c6} t1={c7} set={{ man: 1, quern: 1, qspin: 1 }} anims={{ qlift: [[K("still bedstone"), 0], [K("still bedstone") + 0.8, 1], [K("into flour") - 0.3, 1], [K("into flour") + 0.3, 0]], qflour: [[K("into flour") - 0.2, 0], [c7, 1]], ang: [[c6, -0.6], [c7, -0.3]], dist: [[c6, 2.0], [c7, 2.2]], h: [[c6, 1.6], [c7, 1.5]], tx: [[c6, -6.5], [c7, -6.5]], ty: [[c6, 0.2], [c7, 0.2]], tz: [[c6, 4.5], [c7, 4.5]], lens: [[c6, 1.2], [c7, 1.2]] }} />
       {/* your arm tires, a horse doesn't */}
-      <Scene t0={c7} t1={c8} set={{ man: 1, quern: 1, qflour: 1 }} anims={{ horse: [[K("doesn't") - 0.4, 0], [K("doesn't") + 0.3, 1]], ang: [[c7, 0.9], [c8, 0.7]], dist: [[c7, 7.0], [c8, 6.2]], h: [[c7, 1.8], [c8, 1.6]], tx: [[c7, -5.0], [c8, -5.0]], ty: [[c7, 1.0], [c8, 1.0]], tz: [[c7, 3.5], [c8, 3.5]], lens: [[c7, 1.1], [c8, 1.1]] }} />
+      <Scene t0={c7} t1={c8} set={{ man: 1, quern: 1, qflour: 1 }} anims={{ horse: [[K("doesn't") - 0.4, 0], [K("doesn't") + 0.3, 1]], ang: [[c7, -0.35], [c8, -0.5]], dist: [[c7, 7.5], [c8, 6.8]], h: [[c7, 2.2], [c8, 2.0]], tx: [[c7, -4.6], [c8, -4.6]], ty: [[c7, 0.9], [c8, 0.9]], tz: [[c7, 3.6], [c8, 3.6]], lens: [[c7, 1.1], [c8, 1.1]] }} />
       {/* oak post and long beam */}
       <Scene t0={c8} t1={c9} set={{ man: 1, quern: 1, qflour: 1, horse: 1 }} anims={{ post: [[K("oak post") - 0.2, 0], [K("oak post") + 0.9, 1]], beam: [[K("long beam") - 0.3, 0], [K("long beam") + 0.4, 1]], ang: [[c8, 1.3], [c9, 1.0]], dist: [[c8, 10], [c9, 9]], h: [[c8, 3.0], [c9, 2.6]], tx: [[c8, -1.2], [c9, -1.2]], ty: [[c8, 1.6], [c9, 1.6]], tz: [[c8, 1.2], [c9, 1.2]], lens: [[c8, 1.0], [c9, 1.0]] }} />
       {/* hitch the horse, it walks in circles */}
@@ -73,9 +78,9 @@ export default async ({ project }) => {
       {/* each lap spins the stones many times */}
       <Scene t0={c14} t1={c15} set={{ man: 1, quern: 1, qflour: 1, horse: 1, post: 1, beam: 1, go: 1, wheel: 1, pin: 1 }} anims={{ turn: TURN(c14, c15), ang: [[c14, 0.85], [c15, 1.15]], dist: [[c14, 11], [c15, 10]], h: [[c14, 3.2], [c15, 2.8]], tx: [[c14, 1.4], [c15, 1.4]], ty: [[c14, 2.0], [c15, 2.0]], tz: [[c14, 0], [c15, 0]], lens: [[c14, 1.0], [c15, 1.0]] }} />
       {/* stones up on a platform, hopper, grain */}
-      <Scene t0={c15} t1={c16} set={{ man: 1, quern: 1, qflour: 1, horse: 1, post: 1, beam: 1, go: 1, wheel: 1, pin: 1 }} anims={{ turn: TURN(c15, c16), plat: [[K("platform") - 0.6, 0], [K("platform") + 0.2, 1]], hop: [[K("hopper") - 0.3, 0], [K("hopper") + 0.4, 1]], feed: [[K("the grain") - 0.1, 0], [K("the grain") + 0.4, 1]], ang: [[c15, 1.1], [c16, 1.35]], dist: [[c15, 6.0], [c16, 5.0]], h: [[c15, 1.6], [c16, 2.0]], tx: [[c15, 2.25], [c16, 2.25]], ty: [[c15, 4.2], [c16, 4.3]], tz: [[c15, 0], [c16, 0]], lens: [[c15, 1.05], [c16, 1.05]] }} />
+      <Scene t0={c15} t1={c16} set={{ man: 1, qflour: 1, horse: 1, post: 1, beam: 1, go: 1, wheel: 1, pin: 1 }} anims={{ turn: TURN(c15, c16), plat: [[K("platform") - 0.6, 0], [K("platform") + 0.2, 1]], hop: [[K("hopper") - 0.3, 0], [K("hopper") + 0.4, 1]], feed: [[K("the grain") - 0.1, 0], [K("the grain") + 0.4, 1]], ang: [[c15, 1.1], [c16, 1.35]], dist: [[c15, 6.0], [c16, 5.0]], h: [[c15, 1.6], [c16, 2.0]], tx: [[c15, 2.25], [c16, 2.25]], ty: [[c15, 4.2], [c16, 4.3]], tz: [[c15, 0], [c16, 0]], lens: [[c15, 1.05], [c16, 1.05]] }} />
       {/* flour spills out round the edge */}
-      <Scene t0={c16} t1={c16b} set={{ ...MILL }} anims={{ turn: TURN(c16, c16b), flour: [[c16, 0], [c16b, 1]], ang: [[c16, 1.7], [c16b, 1.5]], dist: [[c16, 2.8], [c16b, 2.5]], h: [[c16, 1.4], [c16b, 1.3]], tx: [[c16, 2.25], [c16b, 2.25]], ty: [[c16, 4.1], [c16b, 4.1]], tz: [[c16, 0], [c16b, 0]], lens: [[c16, 1.2], [c16b, 1.2]] }} />
+      <Scene t0={c16} t1={c16b} set={{ ...MILL }} anims={{ turn: TURN(c16, c16b), flour: [[c16, 0], [c16b, 1]], ang: [[c16, 1.7], [c16b, 1.45]], dist: [[c16, 4.2], [c16b, 3.8]], h: [[c16, 1.9], [c16b, 1.8]], tx: [[c16, 2.25], [c16b, 2.25]], ty: [[c16, 4.1], [c16b, 4.1]], tz: [[c16, 0], [c16b, 0]], lens: [[c16, 1.2], [c16b, 1.2]] }} />
       {/* sweep it into sacks */}
       <Scene t0={c16b} t1={c17} set={{ ...MILL, flour: 1 }} anims={{ turn: TURN(c16b, c17), sacks: [[K("sacks") - 0.4, 0], [K("sacks") + 0.2, 1]], ang: [[c16b, 2.0], [c17, 1.8]], dist: [[c16b, 4.5], [c17, 4.0]], h: [[c16b, 1.4], [c17, 1.2]], tx: [[c16b, 3.9], [c17, 3.9]], ty: [[c16b, 0.6], [c17, 0.6]], tz: [[c16b, -6.6], [c17, -6.6]], lens: [[c16b, 1.1], [c17, 1.1]] }} />
       {/* over two thousand years */}

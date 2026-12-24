@@ -1,5 +1,5 @@
 // scene.glsl: horse mill. One world, one site.
-// Central oak post at the origin turns with angle A = u_a0 + u_time*0.3*u_go (whole sweep: post, beam, great wheel, horse).
+// Central oak post at the origin turns with angle A = u_a0 + u_turn (whole sweep: post, beam, great wheel, horse).
 // Sweep beam at y 2.0 reaching r 4.6; horse walks at r 4.3, facing the direction of travel (+z in the turning frame).
 // Great wheel: horizontal gear on the post at y 2.8, radius 1.9, teeth round the rim (u_wheel).
 // Lantern pinion fixed at (2.25, 2.8, 0): vertical cage of 8 rods, spins 6.3x faster (u_pin), hung from a gantry
@@ -11,7 +11,7 @@
 float sdBox(vec3 p, vec3 b){ vec3 q=abs(p)-b; return length(max(q,0.0))+min(max(q.x,max(q.y,q.z)),0.0); }
 
 // pair of millstones, bedstone on y=0, radius r; runner turned by ang and lifted by lift
-vec2 stones(vec3 p, float r, float ang, float lift){
+vec2 stones(vec3 p, float r, float ang, float lift, float hand){
   float h=0.32*r;
   float bb=sdBox(p-vec3(0.0,h+0.5*lift+0.2*r,0.0),vec3(r+0.1,h+0.5*lift+0.3*r,r+0.1));
   if(bb>0.2) return vec2(bb,0.0);
@@ -31,7 +31,7 @@ vec2 stones(vec3 p, float r, float ang, float lift){
   run=max(run,-eye);
   res=opU(res,vec2(run,2.0));
   // handle peg near the rim, so the turning shows
-  res=opU(res,pLog(q,vec3(0.72*r,0.8*h,0.0),vec3(0.72*r,0.8*h+0.9*r,0.0),0.06*r));
+  if(hand>0.5) res=opU(res,pLog(q,vec3(0.72*r,0.8*h,0.0),vec3(0.72*r,0.8*h+0.9*r,0.0),0.06*r));
   return res;
 }
 
@@ -61,7 +61,7 @@ vec2 horse(vec3 p){
 
 vec2 map(vec3 p){
   vec2 res=vec2(p.y,0.0);
-  float A=u_a0+u_time*0.3*u_go;
+  float A=u_a0+u_turn;
 
   // ---- turning sweep ----
   vec3 q=p; q.xz=rot(A)*q.xz;
@@ -117,7 +117,6 @@ vec2 map(vec3 p){
     vec3 g=drop(P,u_plat);
     res=opU(res,pPlank(g-vec3(0.0,3.94,0.0),vec3(1.0,0.06,1.0)));
     vec3 s=g-vec3(0.0,4.0,0.0);
-    res=opU(res,stones(s,0.62,-A*6.3,0.0));
     if(u_flour>0.01){
       float ring=sdTorus(s-vec3(0.0,0.0,0.0),vec2(0.72,0.14*u_flour));
       res=opU(res,vec2(max(ring,-s.y),12.0));
@@ -127,7 +126,7 @@ vec2 map(vec3 p){
     vec3 h=drop(P,u_hop)-vec3(0.0,4.95,0.0);
     float o=sdBox(h,vec3(0.42-0.25*clamp(0.5-h.y/0.7,0.0,1.0),0.3,0.42-0.25*clamp(0.5-h.y/0.7,0.0,1.0)));
     res=opU(res,vec2(o*0.8,3.0));
-    res=opU(res,pBeam(vec3(abs(h.x)-0.5,h.y+0.35,h.z),vec3(0.04,0.4,0.04)));
+    res=opU(res,pBeam(vec3(abs(h.x)-0.75,h.y+0.5,h.z),vec3(0.04,0.53,0.04)));
     res=opU(res,vec2(sdBox(h-vec3(0.0,0.27,0.0),vec3(0.36,0.04,0.36)),13.0));          // grain in the hopper
   }
   if(u_feed>0.01){
@@ -150,7 +149,6 @@ vec2 map(vec3 p){
       res=opU(res,vec2(sdEllipsoid(Q-vec3(-0.6,0.0,-0.55),vec3(0.35,0.4,0.3)),13.0));   // heap of wheat
     }
     if(u_quern>0.01){
-      res=opU(res,stones(drop(Q,u_quern)-vec3(0.0,0.0,0.0),0.34,u_time*4.0*u_qspin,0.35*u_qlift));
       if(u_qflour>0.01) res=opU(res,vec2(max(sdTorus(Q,vec2(0.42,0.08*u_qflour)),-Q.y),12.0));
     }
     if(u_man>0.01){
@@ -158,6 +156,13 @@ vec2 map(vec3 p){
       res=opU(res,pPerson(m,u_work,0.3));
     }
   } else res=opU(res,vec2(qb,0.0));
+
+  // ---- one pair of millstones: on the platform once it is built, else the hand quern ----
+  if(u_plat>0.01 || u_quern>0.01){
+    bool up=u_plat>0.01;
+    vec3 sp=up ? drop(P,u_plat)-vec3(0.0,4.0,0.0) : drop(Q,u_quern);
+    res=opU(res,stones(sp,up ? 0.62 : 0.34,up ? -A*6.3 : u_time*4.0*u_qspin,up ? 0.0 : 0.35*u_qlift,up ? 0.0 : 1.0));
+  }
 
   // ---- yard ----
   res=opU(res,pWall(p-vec3(-5.0,0.0,-10.0),vec3(3.0,1.4,2.0),12.0));
