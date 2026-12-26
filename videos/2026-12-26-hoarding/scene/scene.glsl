@@ -117,8 +117,8 @@ vec2 map(vec3 p){
       res=opU(res,man(q,u_lean,0.41));
     }
     // defender inside the hoarding
-    if(u_in>0.01) res=opU(res,man(p-vec3(5.0,7.82,2.1),u_work,0.66));
-    if(u_in>0.01) res=opU(res,man(p-vec3(1.0,7.82,2.0),1.0-u_work,0.18));
+    if(u_in>0.01) res=opU(res,man(p-vec3(2.2,7.82,2.3),u_work,0.66));
+    if(u_in>0.01) res=opU(res,man(p-vec3(-1.0,7.82,2.0),1.0-u_work,0.18));
     // rocks dropped through the floor gaps
     if(u_rocks>0.01){
       for(int i=0;i<2;i++){

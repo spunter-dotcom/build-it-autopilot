@@ -68,7 +68,7 @@ export default async ({ project }) => {
       {/* the same idea in stone */}
       <Scene t0={c16} t1={c17} set={{ holes: 0 }} anims={{ stone: [[K("copied"), 0], [K("always"), 1]], ...cam(c16, c17, [0.7, 0.45], [12, 10], [-1.5, -1], [-1, 7.6, 1.5]) }} />
       {/* Carcassonne */}
-      <Scene t0={c17} t1={c18} set={{ ...F, gaps: 0, tower: 1 }} anims={{ ...cam(c17, c18, [-0.55, -0.4], [29, 26], [4, 3], [0, 9, 1], 1.0) }}>
+      <Scene t0={c17} t1={c18} set={{ ...F, gaps: 0, tower: 1 }} anims={{ ...cam(c17, c18, [-0.5, -0.38], [30, 27], [4, 3], [-5, 9, 1], 1.0) }}>
         <Card s={c17} t0={K("carcassonne")} t1={c18} title="CARCASSONNE" sub="FRANCE · 52 TOWERS" />
       </Scene>
       {/* congratulations */}
