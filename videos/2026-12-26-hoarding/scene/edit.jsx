@@ -30,7 +30,7 @@ export default async ({ project }) => {
   p.compose(
     <frame width={1080} height={1920} layout="none">
       {/* hook: attackers at the foot of the wall, a defender above */}
-      <Scene t0={0} t1={c1} set={{ att: 1, def: 1 }} anims={{ work: wk(0, c1), ...cam(0, c1, [0.55, 0.35], [17, 14], [-2.5, -2], [0, 4.5, 2]) }} />
+      <Scene t0={0} t1={c1} set={{ att: 1, def: 1 }} anims={{ work: wk(0, c1), ...cam(0, c1, [0.6, 0.4], [24, 21], [-3, -2.5], [0.5, 6, 2], 1.0) }} />
       {/* the wall rises, tall and thick */}
       <Scene t0={c1} t1={c2} set={{}} anims={{ walls: [[c1, 0], [c2 - 0.2, 1]], ...cam(c1, c2, [-0.6, -0.4], [34, 30], [8, 6], [0, 5, 0], 1.0) }} />
       {/* walkway behind the parapet */}
@@ -42,7 +42,7 @@ export default async ({ project }) => {
       {/* square holes left in the stone */}
       <Scene t0={c5} t1={c6} set={{}} anims={{ holes: [[K("square"), 0], [c6 - 0.3, 1]], ...cam(c5, c6, [-0.35, -0.1], [12, 10], [0, 0], [0, 7.6, 1.2]) }} />
       {/* this is a putlog hole: close-up */}
-      <Scene t0={c6} t1={c7} set={{ holes: 1 }} anims={{ ...cam(c6, c7, [0.5, 0.3], [3.2, 2.7], [0.4, 0.2], [0, 7.6, 1.2], 1.3) }}>
+      <Scene t0={c6} t1={c7} set={{ holes: 1 }} anims={{ ...cam(c6, c7, [0.45, 0.3], [5.5, 4.6], [0.6, 0.4], [0.8, 7.9, 1.2], 1.2) }}>
         <Label s={c6} t0={K("putlog")} t1={c7} text="PUTLOG HOLE" />
       </Scene>
       {/* beams slide through */}
