@@ -36,7 +36,7 @@ export default async ({ project }) => {
       {/* walkway behind the parapet */}
       <Scene t0={c2} t1={c3} set={{ def: 1 }} anims={{ ...cam(c2, c3, [-2.3, -2.6], [9, 7.5], [3, 2.5], [0, 8.5, 0.3]) }} />
       {/* lean out over the edge */}
-      <Scene t0={c3} t1={c4} set={{ def: 1 }} anims={{ lean: [[K("lean"), 0], [K("edge"), 1]], ...cam(c3, c4, [0.5, 0.3], [9, 7.5], [-1, -1.5], [0, 8.4, 1.5]) }} />
+      <Scene t0={c3} t1={c4} set={{ def: 1 }} anims={{ lean: [[K("lean"), 0], [K("edge"), 1]], ...cam(c3, c4, [0.75, 0.55], [9, 8], [1.2, 0.8], [0, 8.6, 1.0]) }} />
       {/* an archer below picks him off */}
       <Scene t0={c4} t1={c5} set={{ def: 1, lean: 1, arch: 1 }} anims={{ arrow: [[c4 + 0.4, 0], [c4 + 1.5, 1]], ...cam(c4, c5, [0.35, 0.2], [13, 11], [0.5, 1], [1, 4.5, 4.5]) }} />
       {/* square holes left in the stone */}
@@ -54,7 +54,7 @@ export default async ({ project }) => {
         <Label s={c9} t0={K("hoarding")} t1={c10} text="HOARDING" />
       </Scene>
       {/* standing out beyond the wall: look along the gallery */}
-      <Scene t0={c10} t1={c11} set={{ ...F, gaps: 0, open: 1, in: 1 }} anims={{ work: wk(c10, c11, 0.7), ...cam(c10, c11, [1.2, 1.35], [7, 6], [0.6, 0.4], [4, 8.6, 2.1], 1.15) }} />
+      <Scene t0={c10} t1={c11} set={{ ...F, gaps: 0, open: 1, in: 1 }} anims={{ work: wk(c10, c11, 0.7), ...cam(c10, c11, [1.5708, 1.5708], [3.6, 3.0], [0.35, 0.25], [4, 8.7, 2.1], 1.0) }} />
       {/* still need to see straight down */}
       <Scene t0={c11} t1={c12} set={{ ...F, gaps: 0, att: 1 }} anims={{ work: wk(c11, c12), ...cam(c11, c12, [0.35, 0.2], [8, 7], [-5.5, -5.5], [0.5, 7.2, 3]) }} />
       {/* gaps in the floor: from below */}
@@ -68,11 +68,11 @@ export default async ({ project }) => {
       {/* the same idea in stone */}
       <Scene t0={c16} t1={c17} set={{ holes: 0 }} anims={{ stone: [[K("copied"), 0], [K("always"), 1]], ...cam(c16, c17, [0.7, 0.45], [12, 10], [-1.5, -1], [-1, 7.6, 1.5]) }} />
       {/* Carcassonne */}
-      <Scene t0={c17} t1={c18} set={{ ...F, gaps: 0, tower: 1 }} anims={{ ...cam(c17, c18, [-0.55, -0.35], [40, 35], [5, 4], [0, 8, 1], 1.0) }}>
+      <Scene t0={c17} t1={c18} set={{ ...F, gaps: 0, tower: 1 }} anims={{ ...cam(c17, c18, [-0.55, -0.4], [29, 26], [4, 3], [0, 9, 1], 1.0) }}>
         <Card s={c17} t0={K("carcassonne")} t1={c18} title="CARCASSONNE" sub="FRANCE · 52 TOWERS" />
       </Scene>
       {/* congratulations */}
-      <Scene t0={c18} t1={DUR} set={{ ...F, gaps: 0, tower: 1 }} anims={{ ...cam(c18, DUR, [0.35, 0.8], [24, 22], [-1, 1], [5, 9, 1.5], 1.0) }}>
+      <Scene t0={c18} t1={DUR} set={{ ...F, gaps: 0, tower: 1 }} anims={{ ...cam(c18, DUR, [0.35, 0.8], [21, 19], [-1, 1], [5, 9.5, 1.5], 1.0) }}>
         <Label s={c18} t0={K("hoarding", 1)} t1={DUR} text="HOARDING" />
       </Scene>
       <Captions />

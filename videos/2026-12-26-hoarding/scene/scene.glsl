@@ -113,7 +113,7 @@ vec2 map(vec3 p){
     }
     // defender on the wall walk, leaning out through a crenel
     if(u_def>0.01){
-      vec3 q=p-vec3(0.0,8.0,0.15+0.45*u_lean); q.yz=rot(0.55*u_lean)*q.yz;
+      vec3 q=p-vec3(0.0,8.0,0.1+0.75*u_lean); q.yz=rot(0.8*u_lean)*q.yz;
       res=opU(res,man(q,u_lean,0.41));
     }
     // defender inside the hoarding
