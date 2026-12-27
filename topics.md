@@ -1,14 +1,18 @@
 # Topics
 
 ## Next (the producer takes the first unchecked one)
-Rewritten 2026-12-20 by the weekly analyst from the 2026-12-20 Metricool snapshot. Leads: food storage (n=5, median 906 views, best engagement 13.3%: silos 906, yakhchal 1,311, ice house 1,301), siege (n=6, median 871: siege tower 1,392, onager 831), ships (merchant ship 1,360, Syracusia 2,783) and castles (drawbridge 1,107). 5 resemble them, 2 are experiments (new families, carried over, marked). Open with a question (rule 3), use 2 naming beats (rule 5), and follow the length arm (next is S: 175–185 words). Keep scenes light: the smokehouse failed in the finisher at 5.4–6.3 s a frame; aim for 4 s or less.
+Rewritten 2026-12-27 by the weekly analyst from the 2026-12-27 Metricool snapshot. Leads: food storage (n=6, median 995 views, best engagement 15.0%: ice house 1,301, yakhchal 1,314, silos 1,186) and siege (n=6, median 968, 13.7%: siege tower 1,397, onager 1,242, ballista 1,026). Ships are no longer a lead (n=6, median 521; the last three are the weakest), so none are listed. 5 resemble the leads, 2 are experiments (marked). Open with a question (rule 3), use 2 naming beats (rule 5), and follow the length arm (next is S: 175–185 words, then L: 205–215). Keep scenes light (aim for 4 s a frame or less).
 
 - [ ] Windlass crossbow (a crank-and-pulley winder to draw a bow too stiff for arms)
-- [ ] Fire beacon tower chain (experiment: signalling family)
+- [ ] Hórreo (Galician granary raised on stone legs, with flat stone caps that stop rats climbing in, and slatted walls for air)
+- [ ] Gastraphetes (Greek "belly bow": brace the stock on your stomach, push to slide the bow back, a ratchet holds it; the first mechanical bow, ancestor of the ballista)
 - [ ] Dhra' granary (Jordan, about 11,000 years old: a raised-floor store built before farming)
+- [ ] Stockfish drying racks (Lofoten cod hung in pairs on tall wooden racks to dry in the cold wind for months, then kept for years)
+- [ ] Fire beacon tower chain (experiment: signalling family)
+- [ ] Ropewalk (experiment: rope-and-fibre family; a long shed where fibres are spun into yarn and twisted into rope)
 
 ## Ideas (the analyst promotes them to Next)
-charcoal clamp · pottery kiln · saw pit · ropewalk · warp-weighted loom · straw beehive (skep) · bread oven · weir · hand quern · rope-and-pulley hoist · wooden barrel · thatched roof · timber-frame house · stone fireplace and chimney · palisade fort
+charcoal clamp · pottery kiln · saw pit · warp-weighted loom · straw beehive (skep) · bread oven · weir · hand quern · rope-and-pulley hoist · wooden barrel · thatched roof · timber-frame house · stone fireplace and chimney · palisade fort
 
 ## Done
 - [x] 2026-12-26 Hoarding (wooden fighting galleries hung on top of a castle wall)
