@@ -49,13 +49,13 @@ export default async ({ project }) => {
       {/* the nut rolls forward and lets go */}
       <Scene t0={c7} t1={c8} set={{ ...BENCH, ...BASIC, trig: 1 }} anims={{ draw: [[K("rolls") + 0.1, 1], [K("rolls") + 0.35, 0]], ...cam(c7, c8, { ang: [0.2, 0.5], dist: [1.6, 1.9], h: [1.1, 1.2], tx: 0.05, ty: 0.85, tz: 0, lens: 1.2 }) }} />
       {/* grab the string with both hands and pull */}
-      <Scene t0={c8} t1={c9} set={{ site: 1, ...BASIC }} anims={{ pose: [[K("grab") - 0.1, 0], [K("pull") + 0.2, 1]], draw: [[K("hands") - 0.1, 0], [K("pull") + 0.3, 1]], ...cam(c8, c9, { ang: [0.9, 0.6], dist: [3.0, 2.6], h: [0.4, 0.3], tx: 0.2, ty: 0.7, tz: 0, lens: 1.25 }) }} />
+      <Scene t0={c8} t1={c9} set={{ site: 1, ...BASIC }} anims={{ pose: [[K("grab") - 0.1, 0], [K("pull") + 0.2, 1]], draw: [[K("hands") - 0.1, 0], [K("pull") + 0.3, 1]], ...cam(c8, c9, { ang: [0.3, 0.05], dist: [2.8, 2.4], h: [0.4, 0.3], tx: 0.15, ty: 0.7, tz: 0, lens: 1.25 }) }} />
       {/* a stronger bow won't budge */}
       <Scene t0={c9} t1={c10} set={{ site: 1, ...BASIC, pose: 1 }} anims={{ draw: [[c9, 0], [K("won't"), 0.08], [K("budge"), 0.02], [K("budge") + 0.3, 0.07], [c10, 0]], ...cam(c9, c10, { ang: [-0.4, -0.15], dist: [2.2, 1.9], h: [0.2, 0.25], tx: 0.15, ty: 0.75, tz: 0, lens: 1.3 }) }} />
       {/* an iron stirrup at the front */}
-      <Scene t0={c10} t1={c11} set={{ site: 1, ...BASIC }} anims={{ stir: [[K("stirrup") - 0.1, 0], [K("stirrup") + 0.5, 1]], ...cam(c10, c11, { ang: [0.4, 0.7], dist: [1.6, 1.3], h: [0.35, 0.3], tx: 0.05, ty: 0.25, tz: 0, lens: 1.3 }) }} />
+      <Scene t0={c10} t1={c11} set={{ site: 1, ...BASIC }} anims={{ stir: [[K("stirrup") - 0.1, 0], [K("stirrup") + 0.5, 1]], ...cam(c10, c11, { ang: [0.15, 0.35], dist: [1.6, 1.3], h: [0.35, 0.3], tx: 0.05, ty: 0.25, tz: 0, lens: 1.3 }) }} />
       {/* step in and heave */}
-      <Scene t0={c11} t1={c12} set={{ site: 1, ...BASIC, stir: 1 }} anims={{ pose: [[K("heave") - 0.3, 0], [K("heave") + 0.2, 1]], draw: [[K("heave") - 0.2, 0], [c12 - 0.2, 1]], ...cam(c11, c12, { ang: [1.1, 0.8], dist: [3.4, 3.0], h: [0.8, 0.6], tx: 0.2, ty: 0.7, tz: 0, lens: 1.2 }) }} />
+      <Scene t0={c11} t1={c12} set={{ site: 1, ...BASIC, stir: 1 }} anims={{ pose: [[K("heave") - 0.3, 0], [K("heave") + 0.2, 1]], draw: [[K("heave") - 0.2, 0], [c12 - 0.2, 1]], ...cam(c11, c12, { ang: [0.25, -0.1], dist: [3.2, 2.8], h: [0.8, 0.6], tx: 0.2, ty: 0.7, tz: 0, lens: 1.2 }) }} />
       {/* steel bows: over a thousand pounds */}
       <Scene t0={c12} t1={c13} set={{ ...BENCH, stock: 1, nut: 1 }} anims={{ bow: [[K("steel") - 0.1, 0], [K("steel") + 0.5, 1]], steel: [[c12, 1], [c13, 1]], ...cam(c12, c13, { ang: [-0.2, 0.25], dist: [2.3, 1.9], h: [1.4, 1.1], tx: 0.05, ty: 0.85, tz: 0, lens: 1.2 }) }}>
         <Card s={c12} t0={K("thousand") - 0.2} t1={c13} title="OVER 1,000 LB" sub="STEEL BOWS, 1300s" />
