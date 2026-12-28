@@ -126,7 +126,7 @@ vec2 map(vec3 p){
     res=opU(res,pBeam(p-vec3(0.0,0.6,0.0),vec3(0.75,0.03,0.42)));
     vec3 l=p; l.x=abs(l.x); l.z=abs(l.z);
     res=opU(res,pBeam(l-vec3(0.66,0.29,0.34),vec3(0.035,0.29,0.035)));
-    res=opU(res,pBlock(p-vec3(-0.30,0.675,0.0),vec3(0.06,0.045,0.06),3.0));
+    res=opU(res,pBlock(p-vec3(-0.40,0.675,0.0),vec3(0.06,0.045,0.06),3.0));
     res=opU(res,pBlock(p-vec3(0.20,0.70,0.0),vec3(0.04,0.065,0.05),3.0));
     res=opU(res,pWall(p-vec3(0.0,0.0,-1.6),vec3(3.5,1.6,0.12),12.0));
     res=opU(res,pBeam(p-vec3(0.0,1.6,-1.45),vec3(3.5,0.08,0.06)));

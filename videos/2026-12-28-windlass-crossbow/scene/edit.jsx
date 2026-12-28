@@ -45,7 +45,7 @@ export default async ({ project }) => {
         <Label s={c5} t0={K("nut")} t1={c6} text="NUT" />
       </Scene>
       {/* squeeze the trigger */}
-      <Scene t0={c6} t1={c7} set={{ ...BENCH, ...BASIC, draw: 1 }} anims={{ trig: [[K("squeeze") - 0.1, 0], [K("trigger") + 0.2, 1]], ...cam(c6, c7, { ang: [1.25, 1.35], dist: [1.0, 0.85], h: [-0.05, -0.02], tx: -0.25, ty: 0.75, tz: 0, lens: 1.3 }) }} />
+      <Scene t0={c6} t1={c7} set={{ ...BENCH, ...BASIC, draw: 1 }} anims={{ trig: [[K("squeeze") - 0.1, 0], [K("trigger") + 0.2, 1]], ...cam(c6, c7, { ang: [0.25, 0.1], dist: [0.9, 0.75], h: [0.1, 0.06], tx: -0.22, ty: 0.74, tz: 0, lens: 1.3 }) }} />
       {/* the nut rolls forward and lets go */}
       <Scene t0={c7} t1={c8} set={{ ...BENCH, ...BASIC, trig: 1 }} anims={{ draw: [[K("rolls") + 0.1, 1], [K("rolls") + 0.35, 0]], ...cam(c7, c8, { ang: [0.2, 0.5], dist: [1.6, 1.9], h: [1.1, 1.2], tx: 0.05, ty: 0.85, tz: 0, lens: 1.2 }) }} />
       {/* grab the string with both hands and pull */}
@@ -73,7 +73,7 @@ export default async ({ project }) => {
       {/* lift it off, drop a bolt in the groove, shoot */}
       <Scene t0={c17} t1={c18} set={{ ...BENCH, stock: 1, bow: 1, steel: 1, nut: 1 }} anims={{ wind: [[K("lift") - 0.1, 1], [K("lift") + 0.5, 0]], blk: [[c17, 1], [c18, 1]], draw: [[c17, 1], [K("shoot"), 1], [K("shoot") + 0.15, 0]], trig: [[K("shoot") - 0.15, 0], [K("shoot"), 1]], bolt: [[K("bolt") - 0.1, 0], [K("bolt") + 0.4, 1]], fly: [[K("shoot") + 0.05, 0], [K("shoot") + 0.7, 1]], ...cam(c17, c18, { ang: [-0.35, -0.15], dist: [2.0, 2.2], h: [0.9, 0.8], tx: 0.1, ty: 0.85, tz: 0, lens: 1.2 }) }} />
       {/* slow: two shots a minute */}
-      <Scene t0={c18} t1={c19} set={{ site: 2, ...FULL, pav: 1, bolt: 1 }} anims={{ draw: [[c18, 0.2], [c19, 0.6]], ...cam(c18, c19, { ang: [2.5, 2.8], dist: [2.0, 1.7], h: [0.5, 0.45], tx: 0.0, ty: 1.4, tz: -0.2, lens: 1.25 }) }}>
+      <Scene t0={c18} t1={c19} set={{ site: 2, ...FULL, pav: 1, bolt: 1 }} anims={{ draw: [[c18, 0.2], [c19, 0.6]], ...cam(c18, c19, { ang: [1.2, 1.5], dist: [1.9, 1.6], h: [0.45, 0.35], tx: 0.0, ty: 1.4, tz: -0.2, lens: 1.25 }) }}>
         <Card s={c18} t0={K("two shots") - 0.1} t1={c19} title="2 SHOTS A MINUTE" sub="AN ARCHER: 12 OR MORE" />
       </Scene>
       {/* crouch behind a tall shield */}
