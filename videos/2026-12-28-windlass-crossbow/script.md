@@ -1,6 +1,6 @@
 # You built a windlass crossbow
 
-Arm: len S. Hook: question. Naming beats: NUT, WINDLASS. 185 words.
+Arm: len S. Hook: question. Naming beats: NUT, WINDLASS. 198 words (first take, 185 words, ran 58.1 s, so one beat was added, "Then you lift it off, drop a bolt into the groove, and shoot.", and the take re-voiced once).
 
 How do you draw a bow too stiff for any arm?
 You have a wooden stock, with a short, thick bow across the front. So you cut a notch to hold the string back. But the string snags, and the shot jerks.

@@ -3,7 +3,7 @@
 ## Next (the producer takes the first unchecked one)
 Rewritten 2026-12-27 by the weekly analyst from the 2026-12-27 Metricool snapshot. Leads: food storage (n=6, median 995 views, best engagement 15.0%: ice house 1,301, yakhchal 1,314, silos 1,186) and siege (n=6, median 968, 13.7%: siege tower 1,397, onager 1,242, ballista 1,026). Ships are no longer a lead (n=6, median 521; the last three are the weakest), so none are listed. 5 resemble the leads, 2 are experiments (marked). Open with a question (rule 3), use 2 naming beats (rule 5), and follow the length arm (next is S: 175–185 words, then L: 205–215). Keep scenes light (aim for 4 s a frame or less).
 
-- [ ] Windlass crossbow (a crank-and-pulley winder to draw a bow too stiff for arms)
+- [x] Windlass crossbow (a crank-and-pulley winder to draw a bow too stiff for arms)
 - [ ] Hórreo (Galician granary raised on stone legs, with flat stone caps that stop rats climbing in, and slatted walls for air)
 - [ ] Gastraphetes (Greek "belly bow": brace the stock on your stomach, push to slide the bow back, a ratchet holds it; the first mechanical bow, ancestor of the ballista)
 - [ ] Dhra' granary (Jordan, about 11,000 years old: a raised-floor store built before farming)

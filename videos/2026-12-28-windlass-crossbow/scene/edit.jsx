@@ -45,7 +45,7 @@ export default async ({ project }) => {
         <Label s={c5} t0={K("nut")} t1={c6} text="NUT" />
       </Scene>
       {/* squeeze the trigger */}
-      <Scene t0={c6} t1={c7} set={{ ...BENCH, ...BASIC, draw: 1 }} anims={{ trig: [[K("squeeze") - 0.1, 0], [K("trigger") + 0.2, 1]], ...cam(c6, c7, { ang: [0.25, 0.1], dist: [0.9, 0.75], h: [0.1, 0.06], tx: -0.22, ty: 0.74, tz: 0, lens: 1.3 }) }} />
+      <Scene t0={c6} t1={c7} set={{ ...BENCH, ...BASIC, draw: 1 }} anims={{ trig: [[K("squeeze") - 0.1, 0], [K("trigger") + 0.2, 1]], ...cam(c6, c7, { ang: [0.9, 0.7], dist: [0.9, 0.8], h: [0.35, 0.3], tx: -0.15, ty: 0.84, tz: 0, lens: 1.3 }) }} />
       {/* the nut rolls forward and lets go */}
       <Scene t0={c7} t1={c8} set={{ ...BENCH, ...BASIC, trig: 1 }} anims={{ draw: [[K("rolls") + 0.1, 1], [K("rolls") + 0.35, 0]], ...cam(c7, c8, { ang: [0.2, 0.5], dist: [1.6, 1.9], h: [1.1, 1.2], tx: 0.05, ty: 0.85, tz: 0, lens: 1.2 }) }} />
       {/* grab the string with both hands and pull */}
