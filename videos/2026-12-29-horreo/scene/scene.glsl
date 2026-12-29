@@ -71,7 +71,7 @@ vec2 rat(vec3 p){
   float d=sdEllipsoid(p,vec3(0.06,0.12,0.06));
   d=min(d,sdSphere(p-vec3(0.0,0.12,0.03),0.045));
   d=min(d,sdCapsule(p,vec3(0.0,-0.1,0.0),vec3(0.0,-0.3,0.06),0.012));
-  return vec2(d,7.0);
+  return vec2(d,1.0);
 }
 
 vec2 map(vec3 p){
