@@ -68,10 +68,11 @@ vec2 horreo(vec3 p, float lh, float yb, float cap, float slit, float roof, float
 }
 
 vec2 rat(vec3 p){
+  p/=1.6;
   float d=sdEllipsoid(p,vec3(0.06,0.12,0.06));
   d=min(d,sdSphere(p-vec3(0.0,0.12,0.03),0.045));
   d=min(d,sdCapsule(p,vec3(0.0,-0.1,0.0),vec3(0.0,-0.3,0.06),0.012));
-  return vec2(d,1.0);
+  return vec2(d*1.6,1.0);
 }
 
 vec2 map(vec3 p){
@@ -93,7 +94,7 @@ vec2 map(vec3 p){
       for(int i=0;i<3;i++){
         float fi=float(i);
         float y=0.18+clamp(u_rat-0.12*fi,0.0,1.0)*max(yb-0.45,0.0);
-        res=opU(res,rat(p-vec3(x0+fi*sp,y,0.71)));
+        res=opU(res,rat(p-vec3(x0+fi*sp,y+0.1,0.75)));
       }
     }
   }
@@ -106,7 +107,7 @@ vec2 map(vec3 p){
       float yc=mix(0.5*yb,yb+1.0,u_airy);
       float ky=clamp(floor((p.y-yc)/0.6+0.5),-1.0,1.0);
       vec3 a=vec3(p.x-0.9*kx,p.y-yc-0.6*ky,mod(p.z+u_time*2.5+0.37*kx+0.5*ky,1.3)-0.65);
-      float d=length(a)-0.06*u_air;
+      float d=sdCapsule(a,vec3(0.0,0.0,-0.22),vec3(0.0,0.0,0.22),0.018*u_air);
       d=min(d,max(0.6-abs(a.z),0.05));
       res=opU(res,vec2(d,12.0));
     }

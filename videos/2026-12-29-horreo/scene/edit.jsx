@@ -38,7 +38,7 @@ export default async ({ project }) => {
       {/* rats arrive at the legs */}
       <Scene t0={c6} t1={c7} set={{ ...raised, rats: 1, rat: 0 }} anims={{ ang: [[c6, 0.25], [c7, 0.1]], dist: [[c6, 5.0], [c7, 4.5]], h: [[c6, 0.5], [c7, 0.4]], tx: [[c6, -1.05], [c7, -1.05]], ty: [[c6, 0.6], [c7, 0.7]], tz: [[c6, 0.6], [c7, 0.6]], lens: [[c6, 1.2], [c7, 1.2]] }} />
       {/* rats climb the legs */}
-      <Scene t0={c7} t1={c8} set={{ ...raised, rats: 1 }} anims={{ rat: [[c7, 0], [c8 - 0.3, 1.2]], ang: [[c7, -0.1], [c8, 0.05]], dist: [[c7, 4.5], [c8, 4.2]], h: [[c7, 0.3], [c8, 0.5]], tx: [[c7, -1.05], [c8, -1.05]], ty: [[c7, 0.8], [c8, 1.4]], tz: [[c7, 0.6], [c8, 0.6]], lens: [[c7, 1.2], [c8, 1.2]] }} />
+      <Scene t0={c7} t1={c8} set={{ ...raised, rats: 1 }} anims={{ rat: [[c7, 0], [c8 - 0.3, 1.2]], ang: [[c7, -0.2], [c8, 0.05]], dist: [[c7, 3.8], [c8, 3.6]], h: [[c7, 0.3], [c8, 0.5]], tx: [[c7, -2.1], [c8, -2.1]], ty: [[c7, 0.8], [c8, 1.4]], tz: [[c7, 0.6], [c8, 0.6]], lens: [[c7, 1.2], [c8, 1.2]] }} />
       {/* rat stones drop onto every leg */}
       <Scene t0={c8} t1={c9} set={capped} anims={{ cap: [[c8, 0], [c9 - 0.8, 1]], ang: [[c8, 0.7], [c9, 0.35]], dist: [[c8, 7], [c9, 6]], h: [[c8, 0.4], [c9, 0.6]], ty: [[c8, 1.4], [c9, 1.6]] }} />
       {/* hero: the rat stone */}
@@ -46,7 +46,7 @@ export default async ({ project }) => {
         <Label s={c9} t0={K("this is a rat") + 0.3} t1={c10} text="RAT STONE" />
       </Scene>
       {/* a rat climbs, hits the overhang, falls */}
-      <Scene t0={c10} t1={c11} set={{ ...capped, rats: 1 }} anims={{ rat: [[c10, 0], [K("hits the") + 0.2, 1.0], [K("drops back") - 0.1, 1.0], [K("drops back") + 0.4, 0]], ang: [[c10, 0.15], [c11, 0.0]], dist: [[c10, 4.2], [c11, 4.0]], h: [[c10, 0.2], [c11, 0.3]], tx: [[c10, -1.05], [c11, -1.05]], ty: [[c10, 1.0], [c11, 1.0]], tz: [[c10, 0.6], [c11, 0.6]], lens: [[c10, 1.2], [c11, 1.2]] }} />
+      <Scene t0={c10} t1={c11} set={{ ...capped, rats: 1 }} anims={{ rat: [[c10, 0], [K("hits the") + 0.2, 1.0], [K("drops back") - 0.1, 1.0], [K("drops back") + 0.4, 0]], ang: [[c10, 0.25], [c11, 0.1]], dist: [[c10, 3.4], [c11, 3.2]], h: [[c10, 0.1], [c11, 0.2]], tx: [[c10, -2.1], [c11, -2.1]], ty: [[c10, 1.0], [c11, 1.0]], tz: [[c10, 0.6], [c11, 0.6]], lens: [[c10, 1.2], [c11, 1.2]] }} />
       {/* inside the raised store, the grain sweats */}
       <Scene t0={c11} t1={c12} set={{ ...capped, cut: 1 }} anims={{ rot: [[c11, 0], [c12 - 0.3, 0.55]], ang: [[c11, 0.1], [c12, -0.15]], dist: [[c11, 6], [c12, 5.2]], h: [[c11, 0.8], [c12, 0.8]], ty: [[c11, 2.2], [c12, 2.2]] }} />
       {/* slits open along the walls */}
