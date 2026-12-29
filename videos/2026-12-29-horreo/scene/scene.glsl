@@ -114,10 +114,10 @@ vec2 map(vec3 p){
   }
   // ---- two more hórreos in the background ----
   if(u_many>0.01){
-    vec3 q=drop(p-vec3(-15.0,0.0,-13.0),u_many);
+    vec3 q=drop(p-vec3(-10.0,0.0,-18.0),u_many);
     float hb=sdBox(q-vec3(0.0,3.4,0.0),vec3(4.2,3.6,1.4));
     res=opU(res, hb>0.3 ? vec2(hb,0.0) : horreo(q,3.4,1.8,1.0,1.0,1.0,0.0,false));
-    q=drop(p-vec3(17.0,0.0,-16.0),clamp(u_many*1.4-0.4,0.0,1.0));
+    q=drop(p-vec3(8.0,0.0,-19.5),clamp(u_many*1.4-0.4,0.0,1.0));
     hb=sdBox(q-vec3(0.0,3.4,0.0),vec3(3.6,3.6,1.4));
     if(u_many>0.3) res=opU(res, hb>0.3 ? vec2(hb,0.0) : horreo(q,2.8,1.8,1.0,1.0,1.0,0.0,false));
   }
