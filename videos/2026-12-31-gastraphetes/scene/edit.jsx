@@ -50,7 +50,7 @@ export default async ({ project }) => {
       {/* mount the bow across a wooden stock */}
       <Scene t0={c5} t1={c6} set={{ ...BENCH, bow: 1, thick: 1 }} anims={{ stock: [[K("wooden") - 0.3, 0], [K("stock") + 0.3, 1]], ...cam(c5, c6, { ang: [0.7, 0.4], dist: [2.0, 1.7], h: [1.0, 0.9], tx: -0.2, ty: 0.7, tz: 0, lens: 1.2 }) }} />
       {/* groove, slider, channel for the bolt */}
-      <Scene t0={c6} t1={c7} set={{ ...BENCH, stock: 1, bow: 1, thick: 1 }} anims={{ groove: [[K("groove") - 0.1, 0], [K("groove") + 0.4, 1]], slide: [[K("slider") - 0.2, 0], [K("slider") + 0.4, 1]], bolt: [[K("bolt", 0) - 0.4, 0], [K("bolt", 0) + 0.1, 1], [c7 - 0.1, 1], [c7, 0]], ...cam(c6, c7, { ang: [-0.3, 0.1], dist: [1.3, 1.0], h: [0.7, 0.55], tx: [-0.25, -0.1], ty: 0.7, tz: 0, lens: 1.3 }) }} />
+      <Scene t0={c6} t1={c7} set={{ ...BENCH, stock: 1, bow: 1, thick: 1 }} anims={{ groove: [[K("groove") - 0.1, 0], [K("groove") + 0.4, 1]], slide: [[K("slider") - 0.2, 0], [K("slider") + 0.4, 1]], bolt: [[K("bolt", 0) - 0.4, 0], [K("bolt", 0) + 0.1, 1], [c7 - 0.1, 1], [c7, 0]], ...cam(c6, c7, { ang: [-0.3, 0.1], dist: [1.8, 1.5], h: [1.1, 0.95], tx: [-0.2, -0.05], ty: 0.7, tz: 0, lens: 1.3 }) }} />
       {/* an iron claw at the back of the slider */}
       <Scene t0={c7} t1={c8} set={{ ...BENCH, stock: 1, groove: 1, slide: 1, bow: 1, thick: 1 }} anims={{ claw: [[K("iron claw") - 0.1, 0], [K("iron claw") + 0.4, 1]], ...cam(c7, c8, { ang: [0.9, 0.6], dist: [0.7, 0.55], h: [0.3, 0.25], tx: 0.0, ty: 0.71, tz: 0, lens: 1.3 }) }} />
       {/* it grabs the string, a trigger locks it */}
@@ -58,7 +58,7 @@ export default async ({ project }) => {
       {/* how do you pull it back? the belly rest arrives */}
       <Scene t0={c9} t1={c10} set={{ ...BENCH, ...NORAT, rest: 0, trig: 1, pose: 1 }} anims={{ rest: [[kBelly - 0.1, 0], [kBelly + 0.5, 1]], ...cam(c9, c10, { ang: [-0.8, -1.1], dist: [1.6, 1.2], h: [0.6, 0.5], tx: -0.45, ty: 0.7, tz: 0, lens: 1.25 }) }} />
       {/* plant the front on the ground, lean in, push down */}
-      <Scene t0={c10} t1={c11} set={{ ...FIELD, ...NORAT, hold: 0, trig: 1 }} anims={{ pose: [[kLean - 0.2, 0], [kLean + 0.3, 1]], draw: [[kPush - 0.1, 0], [c11 + 0.2, 0.45]], ...cam(c10, c11, { ang: [1.3, 1.0], dist: [3.6, 3.0], h: [0.7, 0.6], tx: 0.0, ty: 0.5, tz: 0, lens: 1.2 }) }} />
+      <Scene t0={c10} t1={c11} set={{ ...FIELD, ...NORAT, hold: 0, trig: 1 }} anims={{ pose: [[kLean - 0.2, 0], [kLean + 0.3, 1]], draw: [[kPush - 0.1, 0], [c11 + 0.2, 0.45]], ...cam(c10, c11, { ang: [-0.2, 0.15], dist: [3.4, 2.9], h: [0.7, 0.6], tx: 0.0, ty: 0.5, tz: 0, lens: 1.2 }) }} />
       {/* the stock slides forward, the string bends the bow */}
       <Scene t0={c11} t1={c12} set={{ ...FIELD, ...NORAT, hold: 0, trig: 1, pose: 1 }} anims={{ draw: [[c11, 0.45], [c12 - 0.2, 1]], ...cam(c11, c12, { ang: [0.25, 0.45], dist: [1.6, 1.4], h: [0.5, 0.45], tx: 0.25, ty: 0.35, tz: 0, lens: 1.25 }) }} />
       {/* stop pushing: the slider snaps back */}
@@ -76,7 +76,7 @@ export default async ({ project }) => {
         <Label s={c16} t0={K("belly bow")} t1={c17} text="BELLY BOW" />
       </Scene>
       {/* builders kept making it bigger: the road to the ballista */}
-      <Scene t0={c17} t1={c18} set={{ site: 2, ground: 0, ...FULL, draw: 1, bolt: 1 }} anims={{ big: [[K("bigger") - 0.4, 0], [K("ballista") + 0.2, 1]], ...cam(c17, c18, { ang: [0.7, 0.4], dist: [3.5, 7.5], h: [0.6, 1.4], tx: [0.5, 1.4], ty: [0.8, 1.7], tz: 0, lens: 1.15 }) }} />
+      <Scene t0={c17} t1={c18} set={{ site: 2, ground: 0, ...FULL, draw: 1, bolt: 1 }} anims={{ big: [[K("bigger") - 0.4, 0], [K("ballista") + 0.2, 1]], ...cam(c17, c18, { ang: [0.9, 0.6], dist: [3.2, 6.5], h: [0.6, 1.2], tx: [0.3, 0.9], ty: [0.8, 1.6], tz: 0, lens: 1.15 }) }} />
       {/* congratulations */}
       <Scene t0={c18} t1={DUR} set={{ ...FIELD, ...FULL, hold: 1, draw: 1, bolt: 1 }} anims={{ ...cam(c18, DUR, { ang: [-0.7, 0.7], dist: [2.6, 3.0], h: [0.7, 0.9], tx: 0.1, ty: 0.75, tz: 0, lens: 1.2 }) }}>
         <Label s={c18} t0={K("gastraphetes")} t1={DUR} text="GASTRAPHETES" />

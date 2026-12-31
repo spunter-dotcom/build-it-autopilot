@@ -14,13 +14,19 @@ float sdBox(vec3 p, vec3 b){ vec3 q=abs(p)-b; return length(max(q,0.0))+min(max(
 float dropY(float k, float h){ float e=1.0-clamp(k,0.0,1.0); return h*e*e; }
 
 vec2 gast(vec3 q){
-  float bb=sdBox(q-vec3(0.85,0.0,0.0),vec3(1.12,0.2,0.58));
-  if(u_fly<0.01 && bb>0.2) return vec2(bb,0.0);
-  vec2 res=vec2(1e3,0.0);
   float draw=clamp(u_draw,0.0,1.0);
   float sx0=mix(0.93,0.25,draw);
-  if(bb<0.2){
-    if(u_stock>0.01){
+  // two tight bounds: the long core (stock, slider, rest) and the bow
+  float bc=sdBox(q-vec3(0.85,-0.02,0.0),vec3(1.05,0.1+0.9*(1.0-min(min(u_stock,u_slide),1.0)),0.2));
+  float bw=sdBox(q-vec3(0.88,0.0+0.45*(1.0-min(u_bow,1.0)),0.0),vec3(0.25,0.06+0.45*(1.0-min(u_bow,1.0)),0.54));
+  float bb=min(bc,bw);
+  if(u_fly<0.01 && bb>0.05) return vec2(bb,0.0);
+  bool core=bc<0.05; bool bowb=bw<0.05;
+  vec2 res=vec2(1e3,0.0);
+  if(!core) res.x=bc;
+  if(!bowb) res.x=min(res.x,bw);
+  {
+    if(core && u_stock>0.01){
       vec3 s=q-vec3(0.0,dropY(u_stock,0.9),0.0);
       float st=sdBox(s-vec3(0.5,-0.05,0.0),vec3(0.5,0.04,0.055))-0.004;
       if(u_groove>0.01) st=max(st,-sdBox(s-vec3(0.55,-0.012+0.05*(1.0-clamp(u_groove,0.0,1.0)),0.0),vec3(0.47,0.014,0.03)));
@@ -40,7 +46,7 @@ vec2 gast(vec3 q){
         res=opU(res,vec2(tb,7.0));
       }
     }
-    if(u_slide>0.01){
+    if(core && u_slide>0.01){
       vec3 s=q-vec3(0.0,dropY(u_slide,0.6),0.0);
       float sl=sdBox(s-vec3(sx0+0.45,-0.012,0.0),vec3(0.45,0.017,0.027))-0.002;
       sl=max(sl,-(length(s.yz-vec2(0.008,0.0))-0.011));
@@ -63,7 +69,7 @@ vec2 gast(vec3 q){
         res=opU(res,vec2(sdBox(w-vec3(0.0,0.0,0.047),vec3(0.022,0.008,0.009)),7.0));
       }
     }
-    if(u_bow>0.01){
+    if(bowb && u_bow>0.01){
       vec3 b=q-vec3(0.0,dropY(u_bow,0.9),0.0);
       float bd=draw*(1.0-clamp(u_fire,0.0,1.0));
       float bend=0.06+0.16*bd;
@@ -161,7 +167,7 @@ vec2 map(vec3 p){
       vec2 B=F.xy-mf*S*ax;
       float lean=acos(clamp((B.y+0.02)/0.82,0.0,1.0));
       vec3 feet=vec3(B.x-0.82*sin(lean)-0.17*cos(lean),0.0,0.0);
-      res=opU(res,man(p-feet,lean,u_pose,0.6));
+      res=opU(res,man(p-feet,lean,0.3+0.2*u_pose,0.6));
     } else {
       // held level at the belly, aiming at the shields (+x)
       res=opU(res,man(p-vec3(-0.18,0.0,0.0),0.05,0.25,0.6));
@@ -177,8 +183,8 @@ vec2 map(vec3 p){
     res=opU(res,pTree(p-vec3(7.0,0.0,-12.0),4.0));
     res=opU(res,temple(p-vec3(4.0,0.0,-40.0)));
     if(b>0.01){
-      res=opU(res,pLog(p,vec3(0.9*sc,0.0,0.0),vec3(0.9*sc,(hy-0.1)*b,0.0),0.09*b));
-      vec3 l=p-vec3(0.9*sc,0.0,0.0); l.z=abs(l.z);
+      res=opU(res,pLog(p,vec3(0.5*sc,0.0,0.0),vec3(0.5*sc,(hy-0.1)*b,0.0),0.09*b));
+      vec3 l=p-vec3(0.5*sc,0.0,0.0); l.z=abs(l.z);
       res=opU(res,pLog(l,vec3(-0.9*b,0.0,0.0),vec3(0.0,0.7*b,0.0),0.06*b));
       res=opU(res,pLog(l,vec3(0.5*b,0.0,0.8*b),vec3(0.0,0.7*b,0.0),0.06*b));
     }
