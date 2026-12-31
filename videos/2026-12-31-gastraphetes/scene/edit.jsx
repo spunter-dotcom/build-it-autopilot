@@ -70,7 +70,7 @@ export default async ({ project }) => {
         <Label s={c14} t0={K("ratchet")} t1={c15} text="RATCHET" />
       </Scene>
       {/* drop in a bolt, aim, pull the trigger */}
-      <Scene t0={c15} t1={c16} set={{ ...FIELD, ...FULL, hold: 1, draw: 1 }} anims={{ bolt: [[kBolt + 0.1, 0], [kBolt + 0.5, 1]], trig: [[kTrig + 0.2, 1], [kTrig + 0.4, 0]], fire: [[kTrig + 0.3, 0], [kTrig + 0.4, 1]], fly: [[kTrig + 0.35, 0], [c16, 1]], ...cam(c15, c16, { ang: [-0.6, -0.9], dist: [1.8, 2.2], h: [0.5, 0.45], tx: [0.2, 0.6], ty: 0.85, tz: 0, lens: 1.2 }) }} />
+      <Scene t0={c15} t1={c16} set={{ ...FIELD, ...FULL, hold: 1, draw: 1 }} anims={{ bolt: [[kBolt + 0.1, 0], [kBolt + 0.5, 1]], trig: [[kTrig + 0.2, 1], [kTrig + 0.4, 0]], fire: [[kTrig + 0.3, 0], [kTrig + 0.4, 1]], fly: [[kTrig + 0.35, 0], [c16, 1]], ...cam(c15, c16, { ang: [0.45, 0.75], dist: [1.9, 2.3], h: [0.5, 0.45], tx: [0.2, 0.6], ty: 0.85, tz: 0, lens: 1.2 }) }} />
       {/* this is a belly bow */}
       <Scene t0={c16} t1={c17} set={{ ...FIELD, ...FULL, hold: 1, draw: 1, bolt: 1 }} anims={{ ...cam(c16, c17, { ang: [0.9, 0.6], dist: [2.4, 2.1], h: [0.5, 0.4], tx: 0.1, ty: 0.8, tz: 0, lens: 1.2 }) }}>
         <Label s={c16} t0={K("belly bow")} t1={c17} text="BELLY BOW" />

@@ -139,13 +139,11 @@ vec2 map(vec3 p){
     res=opU(res,pBeam(l-vec3(0.7,0.29,0.34),vec3(0.035,0.29,0.035)));
     res=opU(res,pWall(p-vec3(0.0,0.0,-1.6),vec3(3.5,1.6,0.12),12.0));
     res=opU(res,pBeam(p-vec3(0.0,1.6,-1.45),vec3(3.5,0.08,0.06)));
-    res=opU(res,pBarrel(p-vec3(1.4,0.0,-1.0),0.32,0.9));
     if(u_man>0.01) res=opU(res,pPerson(p-vec3(0.35,0.0,-0.75),u_pose,0.3));
     vec3 m=(p-vec3(-0.55,0.69,0.0))/S;
     vec2 g=gast(m); g.x*=S; res=opU(res,g);
   } else if(u_site<1.5){
     res=opU(res,pTree(p-vec3(-5.0,0.0,-8.0),4.0));
-    res=opU(res,pTree(p-vec3(6.0,0.0,-10.0),4.5));
     res=opU(res,temple(p-vec3(-2.0,0.0,-32.0)));
     res=opU(res,shields(p-vec3(10.0,0.0,0.0)));
     if(u_arrow>0.01 && u_arrow<0.99){
