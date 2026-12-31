@@ -146,7 +146,6 @@ vec2 map(vec3 p){
   } else if(u_site<1.5){
     res=opU(res,pTree(p-vec3(-5.0,0.0,-8.0),4.0));
     res=opU(res,pTree(p-vec3(6.0,0.0,-10.0),4.5));
-    res=opU(res,pTree(p-vec3(-9.0,0.0,5.0),4.2));
     res=opU(res,temple(p-vec3(-2.0,0.0,-32.0)));
     res=opU(res,shields(p-vec3(10.0,0.0,0.0)));
     if(u_arrow>0.01 && u_arrow<0.99){
@@ -180,8 +179,6 @@ vec2 map(vec3 p){
     float sc=mix(S,1.7,b);
     float hy=mix(0.8,1.9,b);
     res=opU(res,pTree(p-vec3(-6.0,0.0,-9.0),4.5));
-    res=opU(res,pTree(p-vec3(7.0,0.0,-12.0),4.0));
-    res=opU(res,temple(p-vec3(4.0,0.0,-40.0)));
     if(b>0.01){
       res=opU(res,pLog(p,vec3(0.5*sc,0.0,0.0),vec3(0.5*sc,(hy-0.1)*b,0.0),0.09*b));
       vec3 l=p-vec3(0.5*sc,0.0,0.0); l.z=abs(l.z);
