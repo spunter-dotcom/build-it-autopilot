@@ -8,28 +8,40 @@
 // field into rows. A person (u_px, u_pz, u_pose, u_sheaf) and a grinder at a quern (u_grind).
 
 float sdBox(vec3 p, vec3 b){ return sdRoundBox(p,b,0.0); }
+float anim(float k){ return (k>0.01 && k<0.99) ? 1.0 : 0.0; }
 
+// One granary at p. st/no/bm/fl/wl/ct: 0..1 build params. cut: remove z > 0 of the wall.
+vec2 stoneRow(vec3 p, float zk, float xk, float g, float no){
+  vec3 q=vec3(abs(p.x)-xk,p.y,p.z-zk);
+  float s=sdRoundBox(q-vec3(0.0,0.27,0.0),vec3(0.13,0.27,0.13),0.04);
+  s=rise(s,q,g,0.58);
+  if(no>0.01) s=max(s,-sdBox(q-vec3(0.0,0.56,0.0),vec3(0.2,0.09*no,0.08)));
+  return vec2(s,2.0);
+}
+vec2 beam(vec3 p, float zk, float xk){
+  return vec2(sdCapsule(p-vec3(0.0,0.0,zk),vec3(-xk-0.12,0.5,0.0),vec3(xk+0.12,0.5,0.0),0.07),3.0);
+}
 // One granary at p. st/no/bm/fl/wl/ct: 0..1 build params. cut: remove z > 0 of the wall.
 vec2 gran(vec3 p, float st, float no, float bm, float fl, float wl, float ct, float cut){
   vec2 res=vec2(1e3,0.0);
   float R=1.3;
-  // stones and beams in 5 rows along z (spacing 0.55)
-  float k=clamp(floor(p.z/0.55+0.5),-2.0,2.0);
-  float zk=0.55*k, xk=sqrt(R*R-zk*zk);
-  float idx=k+2.0;
-  if(st>0.01){
-    float vis=step(idx+0.5,st*5.0+0.001);
-    vec3 q=vec3(abs(p.x)-xk,p.y,p.z-zk);
-    float g=clamp(st*5.0-idx,0.0,1.0);
-    float s=sdRoundBox(q-vec3(0.0,0.27,0.0),vec3(0.13,0.27,0.13),0.04);
-    s=rise(s,q,g,0.58);
-    if(no>0.01) s=max(s,-sdBox(q-vec3(0.0,0.56,0.0),vec3(0.2,0.09*no,0.08)));
-    if(vis>0.5) res=opU(res,vec2(s,2.0));
-    if(bm>0.01){
-      float gb=clamp(bm*5.0-idx,0.0,1.0);
-      if(gb>0.01){
-        vec3 b=drop(p-vec3(0.0,0.0,zk),gb);
-        res=opU(res,vec2(sdCapsule(b,vec3(-xk-0.12,0.5,0.0),vec3(xk+0.12,0.5,0.0),0.07),3.0));
+  // stones and beams in 5 rows along z (spacing 0.55), bounded below the floor
+  float lb=sdBox(p-vec3(0.0,0.35+2.0*anim(bm),0.0),vec3(1.65,0.4+2.0*anim(bm),1.45));
+  if(st>0.01 && lb>0.2) res=vec2(lb,0.0);
+  else if(st>0.01){
+    if(st>0.99 && (bm>0.99 || bm<0.01)){
+      float k=clamp(floor(p.z/0.55+0.5),-2.0,2.0);
+      float zk=0.55*k, xk=sqrt(R*R-zk*zk);
+      res=opU(res,stoneRow(p,zk,xk,1.0,no));
+      if(bm>0.99) res=opU(res,beam(p,zk,xk));
+    } else {
+      for(int i=0;i<5;i++){
+        float fi=float(i);
+        float zk=0.55*(fi-2.0), xk=sqrt(R*R-zk*zk);
+        float g=clamp(st*5.0-fi,0.0,1.0);
+        if(g>0.01) res=opU(res,stoneRow(p,zk,xk,g,no));
+        float gb=clamp(bm*5.0-fi,0.0,1.0);
+        if(gb>0.01) res=opU(res,beam(drop(p,gb),zk,xk));
       }
     }
   }
@@ -44,7 +56,9 @@ vec2 gran(vec3 p, float st, float no, float bm, float fl, float wl, float ct, fl
     res=opU(res,vec2(w,1.0));
   }
   if(ct>0.01){
-    for(int i=0;i<5;i++){
+    float cb=max(r-1.25,abs(p.y-(1.0+2.0*anim(ct)))-(0.45+2.0*anim(ct)));
+    if(cb>0.2) res=opU(res,vec2(cb,0.0));
+    else for(int i=0;i<5;i++){
       float fi=float(i);
       float gc=clamp(ct*5.0-fi,0.0,1.0);
       if(gc>0.01){
@@ -82,7 +96,6 @@ vec2 heap(vec3 p, float k, float rot){
   return vec2(g,m);
 }
 
-float anim(float k){ return (k>0.01 && k<0.99) ? 1.0 : 0.0; }
 
 // near group: G0, hut A, hut B, quern, mice, air, crowd
 vec2 nearGroup(vec3 p){
