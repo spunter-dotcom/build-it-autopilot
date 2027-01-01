@@ -60,11 +60,32 @@ vec2 gran(vec3 p, float st, float no, float bm, float fl, float wl, float ct, fl
   return res;
 }
 
+// Finished granary, cheap: stones (one row per point), floor, wall, optional containers.
+vec2 granLite(vec3 p, float ct){
+  float k=clamp(floor(p.z/0.55+0.5),-2.0,2.0);
+  float zk=0.55*k, xk=sqrt(1.69-zk*zk);
+  vec3 q=vec3(abs(p.x)-xk,p.y,p.z-zk);
+  float d=sdBox(q-vec3(0.0,0.27,0.0),vec3(0.13,0.27,0.13));
+  vec2 res=vec2(d,2.0);
+  float r=length(p.xz);
+  float w=max(r-1.52,abs(p.y-1.3)-0.75);
+  w=max(w,min(1.36-r,1.2-p.y));
+  res=opU(res,vec2(w,1.0));
+  if(ct>0.5){
+    float a=atan(p.z,p.x);
+    float sid=floor(a/1.5708+0.5);
+    vec2 c2=rot(-sid*1.5708)*p.xz;
+    float c=sdCylinder(vec3(c2.x-0.8,p.y-0.95,c2.y),0.3,0.26);
+    c=min(c,sdCylinder(p-vec3(0.0,0.99,0.0),0.34,0.28));
+    res=opU(res,vec2(c,13.0));
+  }
+  return res;
+}
+
 // Oval mud hut, door facing +z. cut removes z > 0.
 vec2 hut(vec3 p, float cut){
-  float o=sdEllipsoid(p,vec3(2.0,1.7,1.6));
-  float i=sdEllipsoid(p,vec3(1.82,1.52,1.42));
-  float d=max(max(o,-i),-p.y);
+  float d=abs((length(p/vec3(2.0,1.7,1.6))-1.0)*1.5)-0.09;
+  d=max(d,-p.y);
   d=max(d,-sdBox(p-vec3(0.0,0.6,1.5),vec3(0.35,0.6,0.4)));
   d=max(d,p.z-mix(30.0,0.0,cut));
   return vec2(d,12.0);
@@ -109,7 +130,7 @@ vec2 map(vec3 p){
       if(g>0.01){
         vec3 q=drop(p-c,g);
         float b=sdBox(q-vec3(0.0,1.0,0.0),vec3(1.8,1.2,1.8));
-        res=opU(res, b>0.3 ? vec2(b,0.0) : gran(q,1.0,1.0,1.0,1.0,1.0,u_bcont,0.0));
+        res=opU(res, b>0.3 ? vec2(b,0.0) : granLite(q,u_bcont));
       }
     }
   }
