@@ -33,6 +33,8 @@ vec2 gran(vec3 p, float st, float no, float bm, float fl, float wl, float ct, fl
   s=max(s,q.y-0.54*g);
   s=max(s,-sdBox(q-vec3(0.0,0.56,0.0),vec3(0.2,0.09*no,0.08)));
   if(g<0.01) s=1e3;
+  // neighbouring rows sit at other x: never step across a row boundary near the stones (march only)
+  if(g_bound>0.5 && p.y<0.75) s=min(s,max(0.275-abs(p.z-zk),0.03));
   res=opU(res,vec2(s,2.0));
   }
   if(bm>0.01){
