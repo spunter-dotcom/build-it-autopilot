@@ -111,7 +111,7 @@ vec2 map(vec3 p){
   // ---- main granary G0 ----
   if(u_stones+u_floor+u_wall>0.01){
     float hb=sdBox(p-vec3(0.0,1.0+2.0*anim(u_cont),0.0),vec3(1.8,1.2+2.0*anim(u_cont),1.8));
-    res=opU(res, hb>0.3 ? vec2(hb,0.0) : gran(p,u_stones,u_notch,u_beams,u_floor,u_wall,u_cont,u_cut));
+    if(hb>0.3) res=opU(res,vec2(hb,0.0)); else res=opU(res,gran(p,u_stones,u_notch,u_beams,u_floor,u_wall,u_cont,u_cut));
   }
   // marked circle on the dirt
   if(u_ring>0.01){
@@ -130,21 +130,21 @@ vec2 map(vec3 p){
       if(g>0.01){
         vec3 q=drop(p-c,g);
         float b=sdBox(q-vec3(0.0,1.0,0.0),vec3(1.8,1.2,1.8));
-        res=opU(res, b>0.3 ? vec2(b,0.0) : granLite(q,u_bcont));
+        if(b>0.3) res=opU(res,vec2(b,0.0)); else res=opU(res,granLite(q,u_bcont));
       }
     }
   }
   // ---- huts ----
   vec3 ha=p-vec3(-5.2,0.0,-1.2);
   float hbA=sdBox(ha-vec3(0.0,0.9,0.0),vec3(2.2,1.0,1.9));
-  res=opU(res, hbA>0.3 ? vec2(hbA,0.0) : hut(ha,u_hcut));
+  if(hbA>0.3) res=opU(res,vec2(hbA,0.0)); else res=opU(res,hut(ha,u_hcut));
   if(u_hp>0.01) res=opU(res,heap(ha-vec3(0.3,0.0,-0.2),u_hp,u_rot));
   vec3 hbp=p-vec3(5.6,0.0,-2.2);
   float hbB=sdBox(hbp-vec3(0.0,0.9,0.0),vec3(2.2,1.0,2.2));
   if(hbB>0.3) res=opU(res,vec2(hbB,0.0)); else { hbp.xz=rot(-0.5)*hbp.xz; res=opU(res,hut(hbp,0.0)); }
   vec3 hc=p-vec3(0.2,0.0,-10.0);
   float hbC=sdBox(hc-vec3(0.0,0.9,0.0),vec3(2.2,1.0,1.9));
-  res=opU(res, hbC>0.3 ? vec2(hbC,0.0) : hut(hc,0.0));
+  if(hbC>0.3) res=opU(res,vec2(hbC,0.0)); else res=opU(res,hut(hc,0.0));
   if(u_vill>0.01){
     for(int i=0;i<4;i++){
       float fi=float(i);
@@ -153,7 +153,7 @@ vec2 map(vec3 p){
         vec3 c=vec3(-14.0+9.0*fi,0.0,-17.0+3.0*fract(fi*0.61));
         vec3 q=drop(p-c,g);
         float b=sdBox(q-vec3(0.0,0.9,0.0),vec3(2.2,1.0,1.9));
-        res=opU(res, b>0.3 ? vec2(b,0.0) : hut(q,0.0));
+        if(b>0.3) res=opU(res,vec2(b,0.0)); else res=opU(res,hut(q,0.0));
       }
     }
   }
