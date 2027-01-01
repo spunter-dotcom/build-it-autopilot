@@ -69,7 +69,7 @@ vec2 granLite(vec3 p, float ct){
   vec2 res=vec2(d,2.0);
   float r=length(p.xz);
   float w=max(r-1.52,abs(p.y-1.3)-0.75);
-  w=max(w,min(1.36-r,1.2-p.y));
+  w=max(w,min(1.36-r,0.65-p.y));
   res=opU(res,vec2(w,1.0));
   if(ct>0.5){
     float a=atan(p.z,p.x);
