@@ -6,7 +6,7 @@ Rewritten 2026-12-27 by the weekly analyst from the 2026-12-27 Metricool snapsho
 - [x] Windlass crossbow (a crank-and-pulley winder to draw a bow too stiff for arms)
 - [x] Hórreo (Galician granary raised on stone legs, with flat stone caps that stop rats climbing in, and slatted walls for air)
 - [x] Gastraphetes (Greek "belly bow": brace the stock on your stomach, push to slide the bow back, a ratchet holds it; the first mechanical bow, ancestor of the ballista)
-- [ ] Dhra' granary (Jordan, about 11,000 years old: a raised-floor store built before farming)
+- [x] Dhra' granary (Jordan, about 11,000 years old: a raised-floor store built before farming)
 - [ ] Stockfish drying racks (Lofoten cod hung in pairs on tall wooden racks to dry in the cold wind for months, then kept for years)
 - [ ] Fire beacon tower chain (experiment: signalling family)
 - [ ] Ropewalk (experiment: rope-and-fibre family; a long shed where fibres are spun into yarn and twisted into rope)
