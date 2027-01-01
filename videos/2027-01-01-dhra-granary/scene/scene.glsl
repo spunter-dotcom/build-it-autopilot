@@ -104,10 +104,8 @@ vec2 heap(vec3 p, float k, float rot){
   return vec2(g,m);
 }
 
-vec2 map(vec3 p){
-  vec2 res=vec2(p.y,0.0);
-  // ---- Dead Sea and hills far behind (cheap big shapes) ----
-  if(u_sea>0.5) res=opU(res,vec2(sdBox(p-vec3(0.0,-0.05,-70.0),vec3(140.0,0.08,28.0)),8.0));
+vec2 village(vec3 p){
+  vec2 res=vec2(1e3,0.0);
   // ---- main granary G0 ----
   if(u_stones+u_floor+u_wall>0.01){
     float hb=sdBox(p-vec3(0.0,1.0+2.0*anim(u_cont),0.0),vec3(1.8,1.2+2.0*anim(u_cont),1.8));
@@ -184,6 +182,17 @@ vec2 map(vec3 p){
       res=opU(res,vec2(max(d,b),12.0));
     }
   }
+  return res;
+}
+
+vec2 map(vec3 p){
+  vec2 res=vec2(p.y,0.0);
+  // ---- Dead Sea and hills far behind (cheap big shapes) ----
+  if(u_sea>0.5) res=opU(res,vec2(sdBox(p-vec3(0.0,-0.05,-70.0),vec3(140.0,0.08,28.0)),8.0));
+  // ---- everything in the village, inside one bound (tall while things drop in) ----
+  float tv=max(anim(u_many),max(anim(u_cont),anim(u_vill)));
+  float vb=sdBox(p-vec3(-0.5,1.2+2.0*tv,-6.5),vec3(16.5,1.4+2.0*tv,11.5));
+  if(vb>0.3) res=opU(res,vec2(vb,0.0)); else res=opU(res,village(p));
   // ---- barley field ----
   vec3 fp=p-vec3(-11.0,0.0,4.0);
   float fb=sdBox(fp,vec3(4.0,0.9,3.2));
