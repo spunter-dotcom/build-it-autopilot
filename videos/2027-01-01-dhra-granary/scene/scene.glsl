@@ -26,6 +26,7 @@ vec2 gran(vec3 p, float st, float no, float bm, float fl, float wl, float ct, fl
   vec2 res=vec2(1e3,0.0);
   float k=clamp(floor(p.z/0.55+0.5),-2.0,2.0);
   float zk=0.55*k, xk=sqrt(1.69-zk*zk), idx=k+2.0;
+  if(st>0.01){
   float g=clamp(st*5.0-idx,0.0,1.0);
   vec3 q=vec3(abs(p.x)-xk,p.y,p.z-zk);
   float s=sdBox(q-vec3(0.0,0.27,0.0),vec3(0.13,0.27,0.13));
@@ -33,11 +34,14 @@ vec2 gran(vec3 p, float st, float no, float bm, float fl, float wl, float ct, fl
   s=max(s,-sdBox(q-vec3(0.0,0.56,0.0),vec3(0.2,0.09*no,0.08)));
   if(g<0.01) s=1e3;
   res=opU(res,vec2(s,2.0));
+  }
+  if(bm>0.01){
   float gb=clamp(bm*5.0-idx,0.0,1.0);
   float L=(xk+0.12)*gb;
   float b=sdCapsule(p-vec3(0.0,0.5,zk),vec3(-L,0.0,0.0),vec3(L,0.0,0.0),0.07);
   if(gb<0.01) b=1e3;
   res=opU(res,vec2(b,3.0));
+  }
   float r=length(p.xz);
   float f=max(r-1.45*fl,abs(p.y-0.6)-0.05);
   if(fl<0.01) f=1e3;
@@ -45,6 +49,7 @@ vec2 gran(vec3 p, float st, float no, float bm, float fl, float wl, float ct, fl
   w=max(w,p.z-mix(30.0,0.0,cut));
   if(wl<0.01) w=1e3;
   res=opU(res,vec2(min(f,w),1.0));
+  if(ct>0.01){
   // containers: one in the centre, four around it (sector repetition), growing up from the floor
   float a=atan(p.z,p.x);
   float sid=floor(a/1.5708+0.5);
@@ -57,6 +62,7 @@ vec2 gran(vec3 p, float st, float no, float bm, float fl, float wl, float ct, fl
   float c0=sdCylinder(vec3(p.x,p.y-0.65-0.34*g0,p.z),0.34*g0,0.28);
   if(g0<0.01) c0=1e3;
   res=opU(res,vec2(min(c,c0)-0.02,13.0));
+  }
   return res;
 }
 
