@@ -47,7 +47,7 @@ export default async ({ project }) => {
       {/* mud floor over the beams */}
       <Scene t0={c9} t1={c10} set={{ ...none, stones: 1, notch: 1, beams: 1 }} anims={{ floor: [[K("spread") + 0.1, 0.05], [c10 - 0.3, 1]], ang: [[c9, -0.25], [c10, 0.15]], dist: [[c9, 5.6], [c10, 5.0]], h: [[c9, 3.0], [c10, 2.6]], ty: [[c9, 0.5], [c10, 0.5]] }} />
       {/* air underneath, a mouse can't get in */}
-      <Scene t0={c10} t1={c11} set={{ wall: 0, cont: 0, air: 1, mouse: 1 }} anims={{ ang: [[c10, 0.12], [c11, -0.08]], dist: [[c10, 4.2], [c11, 3.6]], h: [[c10, -0.05], [c11, 0.0]], ty: [[c10, 0.35], [c11, 0.35]], lens: [[c10, 1.2], [c11, 1.2]] }} />
+      <Scene t0={c10} t1={c11} set={{ wall: 0, cont: 0, air: 1, mouse: 1 }} anims={{ ang: [[c10, 0.15], [c11, -0.1]], dist: [[c10, 5.0], [c11, 4.4]], h: [[c10, 0.35], [c11, 0.3]], ty: [[c10, 0.3], [c11, 0.3]], lens: [[c10, 1.2], [c11, 1.2]] }} />
       {/* hero: the suspended floor */}
       <Scene t0={c11} t1={c12} set={{ wall: 0, cont: 0 }} anims={{ ang: [[c11, 0.55], [c12, 0.85]], dist: [[c11, 3.6], [c12, 3.2]], h: [[c11, 0.1], [c12, 0.25]], ty: [[c11, 0.5], [c12, 0.5]], lens: [[c11, 1.3], [c12, 1.3]] }}>
         <Label s={c11} t0={K("suspended") + 0.1} t1={c12} text="SUSPENDED FLOOR" />
@@ -73,7 +73,7 @@ export default async ({ project }) => {
         <Card s={c18} t0={K("farming villages") + 0.1} t1={c19} title="~1,000 YEARS LATER" sub="FARMING VILLAGES" />
       </Scene>
       {/* hero: the granary */}
-      <Scene t0={c19} t1={c20} set={{ many: 1, vill: 1, rows: 1 }} anims={{ ang: [[c19, 0.9], [c20, 0.55]], dist: [[c19, 6.5], [c20, 5.5]], h: [[c19, 1.2], [c20, 1.6]], ty: [[c19, 1.0], [c20, 1.0]], lens: [[c19, 1.1], [c20, 1.1]] }}>
+      <Scene t0={c19} t1={c20} set={{ many: 1, vill: 1, rows: 1 }} anims={{ ang: [[c19, 0.9], [c20, 0.55]], dist: [[c19, 6.5], [c20, 5.5]], h: [[c19, 2.4], [c20, 2.8]], ty: [[c19, 1.0], [c20, 1.0]], lens: [[c19, 1.1], [c20, 1.1]] }}>
         <Label s={c19} t0={K("granary") + 0.1} t1={c20} text="GRANARY" />
       </Scene>
       {/* pull back */}

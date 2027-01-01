@@ -82,23 +82,75 @@ vec2 heap(vec3 p, float k, float rot){
   return vec2(g,m);
 }
 
-vec2 map(vec3 p){
-  vec2 res=vec2(p.y,0.0);
-  // ---- Dead Sea and hills far behind (cheap big shapes) ----
-  res=opU(res,vec2(sdBox(p-vec3(0.0,-0.05,-70.0),vec3(140.0,0.08,28.0)),8.0));
-  res=opU(res,vec2(sdRoundBox(p-vec3(0.0,0.0,-112.0),vec3(160.0,9.0,10.0),6.0),2.0));
-  // ---- main granary G0 ----
-  float hb=sdBox(p-vec3(0.0,1.0,0.0),vec3(1.8,1.2,1.8));
+float anim(float k){ return (k>0.01 && k<0.99) ? 1.0 : 0.0; }
+
+// near group: G0, hut A, hut B, quern, mice, air, crowd
+vec2 nearGroup(vec3 p){
+  vec2 res=vec2(1e3,0.0);
+  float tall=max(anim(u_beams),anim(u_cont));
+  float hb=sdBox(p-vec3(0.0,1.0+2.0*tall,0.0),vec3(1.8,1.2+2.0*tall,1.8));
   res=opU(res, hb>0.3 ? vec2(hb,0.0) : gran(p,u_stones,u_notch,u_beams,u_floor,u_wall,u_cont,u_cut));
-  // marked circle on the dirt
   if(u_ring>0.01){
     float a=atan(p.z,p.x)+3.14159;
     float t=sdTorus(p,vec2(1.45,0.035));
     if(a>u_ring*6.2832) t=1e3;
     res=opU(res,vec2(t,15.0));
   }
-  if(u_gp>0.01) res=opU(res,heap(p-vec3(0.0,0.0,0.0),u_gp,u_rot));
-  // ---- three more granaries between the huts ----
+  if(u_gp>0.01) res=opU(res,heap(p,u_gp,u_rot));
+  vec3 ha=p-vec3(-5.2,0.0,-1.2);
+  float hbA=sdBox(ha-vec3(0.0,0.9,0.0),vec3(2.2,1.0,1.9));
+  res=opU(res, hbA>0.3 ? vec2(hbA,0.0) : hut(ha,u_hcut));
+  if(u_hp>0.01) res=opU(res,heap(ha-vec3(0.3,0.0,-0.2),u_hp,u_rot));
+  vec3 hbp=p-vec3(5.6,0.0,-2.2);
+  float hbB=sdBox(hbp-vec3(0.0,0.9,0.0),vec3(2.2,1.0,2.2));
+  if(hbB>0.3) res=opU(res,vec2(hbB,0.0)); else { hbp.xz=rot(-0.5)*hbp.xz; res=opU(res,hut(hbp,0.0)); }
+  if(u_mice>0.01){
+    float mb=sdBox(p-vec3(-3.8,0.2,1.0),vec3(1.6,0.4,2.2));
+    if(mb>0.3) res=opU(res,vec2(mb,0.0));
+    else for(int i=0;i<3;i++){
+      float fi=float(i);
+      float t=clamp(u_mice-0.15*fi,0.0,1.0);
+      vec3 s=mix(vec3(-3.0+0.5*fi,0.0,2.6+0.3*fi),vec3(-4.6+0.35*fi,0.0,-0.6+0.25*fi),t);
+      res=opU(res,mouse(p-s));
+    }
+  }
+  if(u_mouse>0.01) res=opU(res,mouse(p-vec3(0.2+0.3*sin(u_time*2.0),0.0,0.35)));
+  if(u_air>0.01){
+    float b=sdBox(p-vec3(0.0,0.28,0.0),vec3(2.6,0.3,1.4));
+    if(b>0.3) res=opU(res,vec2(b,0.0));
+    else {
+      float kz=clamp(floor(p.z/0.55+0.5),-2.0,2.0);
+      vec3 a=vec3(mod(p.x+u_time*2.2+0.4*kz,1.3)-0.65,p.y-0.3,p.z-0.55*kz-0.27);
+      float d=sdCapsule(a,vec3(-0.22,0.0,0.0),vec3(0.22,0.0,0.0),0.03*u_air);
+      res=opU(res,vec2(max(d,b),12.0));
+    }
+  }
+  vec3 gq=p-vec3(3.2,0.0,-1.0);
+  float gb=sdBox(gq-vec3(0.0,0.8,0.3),vec3(0.6,0.9,0.8));
+  if(gb>0.3) res=opU(res,vec2(gb,0.0));
+  else {
+    res=opU(res,vec2(sdRoundBox(gq-vec3(0.0,0.12,0.0),vec3(0.45,0.12,0.3),0.06),2.0));
+    res=opU(res,vec2(sdEllipsoid(gq-vec3(0.25*sin(u_time*3.0*u_grind),0.3,0.0),vec3(0.16,0.08,0.12)),2.0));
+    res=opU(res,pPerson(gq-vec3(0.0,0.0,0.7),u_grind,0.7));
+  }
+  if(u_crowd>0.01){
+    float cb=sdBox(p-vec3(0.0,0.8,3.3),vec3(3.2,0.9,0.7));
+    if(cb>0.3) res=opU(res,vec2(cb,0.0));
+    else {
+      res=opU(res,pPerson(p-vec3(-2.6,0.0,3.0),0.0,0.1));
+      res=opU(res,pPerson(p-vec3(2.4,0.0,3.3),0.0,0.5));
+      res=opU(res,pPerson(p-vec3(-0.4,0.0,3.6),1.0,0.9));
+    }
+  }
+  return res;
+}
+
+// back group: hut C and three more granaries
+vec2 backGroup(vec3 p){
+  vec2 res=vec2(1e3,0.0);
+  vec3 hc=p-vec3(0.2,0.0,-10.0);
+  float hbC=sdBox(hc-vec3(0.0,0.9,0.0),vec3(2.2,1.0,1.9));
+  res=opU(res, hbC>0.3 ? vec2(hbC,0.0) : hut(hc,0.0));
   if(u_many>0.01){
     for(int i=0;i<3;i++){
       float fi=float(i);
@@ -111,57 +163,34 @@ vec2 map(vec3 p){
       }
     }
   }
-  // ---- huts ----
-  vec3 ha=p-vec3(-5.2,0.0,-1.2);
-  float hbA=sdBox(ha-vec3(0.0,0.9,0.0),vec3(2.2,1.0,1.9));
-  res=opU(res, hbA>0.3 ? vec2(hbA,0.0) : hut(ha,u_hcut));
-  if(u_hp>0.01) res=opU(res,heap(ha-vec3(0.3,0.0,-0.2),u_hp,u_rot));
-  vec3 hbp=p-vec3(5.6,0.0,-2.2);
-  float hbB=sdBox(hbp-vec3(0.0,0.9,0.0),vec3(2.2,1.0,2.2));
-  if(hbB>0.3) res=opU(res,vec2(hbB,0.0)); else { hbp.xz=rot(-0.5)*hbp.xz; res=opU(res,hut(hbp,0.0)); }
-  vec3 hc=p-vec3(0.2,0.0,-10.0);
-  float hbC=sdBox(hc-vec3(0.0,0.9,0.0),vec3(2.2,1.0,1.9));
-  res=opU(res, hbC>0.3 ? vec2(hbC,0.0) : hut(hc,0.0));
+  return res;
+}
+
+vec2 map(vec3 p){
+  vec2 res=vec2(p.y,0.0);
+  // Dead Sea far behind
+  res=opU(res,vec2(sdBox(p-vec3(0.0,-0.05,-70.0),vec3(140.0,0.08,28.0)),8.0));
+  // near group (tall while parts drop in)
+  float tn=max(anim(u_beams),anim(u_cont));
+  float nb=sdBox(p-vec3(0.0,1.2+2.0*tn,0.5),vec3(8.2,1.4+2.0*tn,4.3));
+  res=opU(res, nb>0.3 ? vec2(nb,0.0) : nearGroup(p));
+  float tb=anim(u_many);
+  float bb=sdBox(p-vec3(-1.5,1.2+2.0*tb,-7.6),vec3(7.4,1.4+2.0*tb,4.7));
+  res=opU(res, bb>0.3 ? vec2(bb,0.0) : backGroup(p));
   if(u_vill>0.01){
-    for(int i=0;i<4;i++){
+    float vb=sdBox(p-vec3(-0.5,1.2+2.0*anim(u_vill),-15.5),vec3(16.5,1.4+2.0*anim(u_vill),3.5));
+    if(vb>0.3) res=opU(res,vec2(vb,0.0));
+    else for(int i=0;i<4;i++){
       float fi=float(i);
       float g=clamp(u_vill*4.0-fi,0.0,1.0);
       if(g>0.01){
-        vec3 c=vec3(-14.0+9.0*fi,0.0,-17.0+3.0*fract(fi*0.61));
-        vec3 q=drop(p-c,g);
+        vec3 q=drop(p-vec3(-14.0+9.0*fi,0.0,-17.0+3.0*fract(fi*0.61)),g);
         float b=sdBox(q-vec3(0.0,0.9,0.0),vec3(2.2,1.0,1.9));
         res=opU(res, b>0.3 ? vec2(b,0.0) : hut(q,0.0));
       }
     }
   }
-  // ---- mice running to the hut heap ----
-  float mb=sdBox(p-vec3(-3.8,0.2,1.0),vec3(1.6,0.4,2.2));
-  if(u_mice>0.01 && mb>0.3) res=opU(res,vec2(mb,0.0));
-  if(u_mice>0.01 && mb<=0.3){
-    for(int i=0;i<3;i++){
-      float fi=float(i);
-      float t=clamp(u_mice-0.15*fi,0.0,1.0);
-      vec3 s=mix(vec3(-3.0+0.5*fi,0.0,2.6+0.3*fi),vec3(-4.6+0.35*fi,0.0,-0.6+0.25*fi),t);
-      res=opU(res,mouse(p-s));
-    }
-  }
-  // ---- mouse under the floor of G0 (blocked) ----
-  if(u_mouse>0.01){
-    vec3 s=p-vec3(0.2+0.3*sin(u_time*2.0),0.0,0.35);
-    res=opU(res,mouse(s));
-  }
-  // ---- air puffs under G0's floor ----
-  if(u_air>0.01){
-    float b=sdBox(p-vec3(0.0,0.28,0.0),vec3(2.6,0.3,1.4));
-    if(b>0.3) res=opU(res,vec2(b,0.0));
-    else {
-      float kz=clamp(floor(p.z/0.55+0.5),-2.0,2.0);
-      vec3 a=vec3(mod(p.x+u_time*2.2+0.4*kz,1.3)-0.65,p.y-0.3,p.z-0.55*kz-0.27);
-      float d=sdCapsule(a,vec3(-0.22,0.0,0.0),vec3(0.22,0.0,0.0),0.018*u_air);
-      res=opU(res,vec2(max(d,b),12.0));
-    }
-  }
-  // ---- barley field ----
+  // barley field
   vec3 fp=p-vec3(-11.0,0.0,4.0);
   float fb=sdBox(fp,vec3(4.0,0.9,3.2));
   if(fb>0.3) res=opU(res,vec2(fb,0.0));
@@ -170,32 +199,13 @@ vec2 map(vec3 p){
     float f=max(sdBox(fp-vec3(0.0,0.4,0.0),vec3(3.8,0.4,3.0)),fp.y-top);
     res=opU(res,vec2(f*0.7,13.0));
   }
-  // ---- the person (gatherer / builder), sheaf at the hands ----
+  // the person, sheaf at the hands
   vec3 ps=p-vec3(u_px,0.0,u_pz);
   float pb=sdBox(ps-vec3(0.0,0.8,0.0),vec3(0.5,0.9,0.5));
   if(pb>0.3) res=opU(res,vec2(pb,0.0));
   else {
     res=opU(res,pPerson(ps,u_pose,0.3));
     if(u_sheaf>0.01) res=opU(res,vec2(sdEllipsoid(ps-vec3(0.0,1.0,0.25),vec3(0.18,0.32,0.14)),13.0));
-  }
-  // ---- grinder at a quern beside hut B ----
-  vec3 gq=p-vec3(3.2,0.0,-1.0);
-  float gb=sdBox(gq-vec3(0.0,0.8,0.3),vec3(0.6,0.9,0.8));
-  if(gb>0.3) res=opU(res,vec2(gb,0.0));
-  else {
-    res=opU(res,vec2(sdRoundBox(gq-vec3(0.0,0.12,0.0),vec3(0.45,0.12,0.3),0.06),2.0));
-    res=opU(res,vec2(sdEllipsoid(gq-vec3(0.25*sin(u_time*3.0*u_grind),0.3,0.0),vec3(0.16,0.08,0.12)),2.0));
-    res=opU(res,pPerson(gq-vec3(0.0,0.0,0.7),u_grind,0.7));
-  }
-  // ---- villagers who stay (u_crowd) ----
-  if(u_crowd>0.01){
-    float cb=sdBox(p-vec3(0.0,0.8,3.0),vec3(4.5,0.9,1.0));
-    if(cb>0.3) res=opU(res,vec2(cb,0.0));
-    else {
-      res=opU(res,pPerson(p-vec3(-2.6,0.0,3.0),0.0,0.1));
-      res=opU(res,pPerson(p-vec3(2.4,0.0,3.3),0.0,0.5));
-      res=opU(res,pPerson(p-vec3(-0.4,0.0,3.6),1.0,0.9));
-    }
   }
   return res;
 }
