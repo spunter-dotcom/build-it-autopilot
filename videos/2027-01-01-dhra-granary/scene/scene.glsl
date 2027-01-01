@@ -135,7 +135,9 @@ vec2 map(vec3 p){
     }
   }
   // ---- mice running to the hut heap ----
-  if(u_mice>0.01 && sdBox(p-vec3(-3.8,0.2,1.0),vec3(1.6,0.4,2.2))<0.3){
+  float mb=sdBox(p-vec3(-3.8,0.2,1.0),vec3(1.6,0.4,2.2));
+  if(u_mice>0.01 && mb>0.3) res=opU(res,vec2(mb,0.0));
+  if(u_mice>0.01 && mb<=0.3){
     for(int i=0;i<3;i++){
       float fi=float(i);
       float t=clamp(u_mice-0.15*fi,0.0,1.0);
