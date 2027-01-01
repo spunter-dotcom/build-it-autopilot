@@ -11,64 +11,49 @@ float sdBox(vec3 p, vec3 b){ return sdRoundBox(p,b,0.0); }
 float anim(float k){ return (k>0.01 && k<0.99) ? 1.0 : 0.0; }
 
 // One granary at p. st/no/bm/fl/wl/ct: 0..1 build params. cut: remove z > 0 of the wall.
-vec2 stoneRow(vec3 p, float zk, float xk, float g, float no){
-  vec3 q=vec3(abs(p.x)-xk,p.y,p.z-zk);
-  float s=sdRoundBox(q-vec3(0.0,0.27,0.0),vec3(0.13,0.27,0.13),0.04);
-  s=rise(s,q,g,0.58);
-  if(no>0.01) s=max(s,-sdBox(q-vec3(0.0,0.56,0.0),vec3(0.2,0.09*no,0.08)));
-  return vec2(s,2.0);
-}
-vec2 beam(vec3 p, float zk, float xk){
-  return vec2(sdCapsule(p-vec3(0.0,0.0,zk),vec3(-xk-0.12,0.5,0.0),vec3(xk+0.12,0.5,0.0),0.07),3.0);
-}
 // One granary at p. st/no/bm/fl/wl/ct: 0..1 build params. cut: remove z > 0 of the wall.
+// Stones and beams: 5 rows along z (spacing 0.55), one row evaluated per point (domain repetition).
 vec2 gran(vec3 p, float st, float no, float bm, float fl, float wl, float ct, float cut){
   vec2 res=vec2(1e3,0.0);
-  float R=1.3;
-  // stones and beams in 5 rows along z (spacing 0.55), bounded below the floor
-  float lb=sdBox(p-vec3(0.0,0.35+2.0*anim(bm),0.0),vec3(1.65,0.4+2.0*anim(bm),1.45));
-  if(st>0.01 && lb>0.2) res=vec2(lb,0.0);
-  else if(st>0.01){
-    if(st>0.99 && (bm>0.99 || bm<0.01)){
-      float k=clamp(floor(p.z/0.55+0.5),-2.0,2.0);
-      float zk=0.55*k, xk=sqrt(R*R-zk*zk);
-      res=opU(res,stoneRow(p,zk,xk,1.0,no));
-      if(bm>0.99) res=opU(res,beam(p,zk,xk));
-    } else {
-      for(int i=0;i<5;i++){
-        float fi=float(i);
-        float zk=0.55*(fi-2.0), xk=sqrt(R*R-zk*zk);
-        float g=clamp(st*5.0-fi,0.0,1.0);
-        if(g>0.01) res=opU(res,stoneRow(p,zk,xk,g,no));
-        float gb=clamp(bm*5.0-fi,0.0,1.0);
-        if(gb>0.01) res=opU(res,beam(drop(p,gb),zk,xk));
-      }
-    }
+  float k=clamp(floor(p.z/0.55+0.5),-2.0,2.0);
+  float zk=0.55*k, xk=sqrt(1.69-zk*zk), idx=k+2.0;
+  // keep the marcher inside one row near the stones
+  res.x=g_bound>0.5 ? max(0.275-abs(p.z-zk),0.03)+max(p.y-0.75,0.0) : 1e3;
+  if(st>0.01){
+    float g=clamp(st*5.0-idx,0.0,1.0);
+    vec3 q=vec3(abs(p.x)-xk,p.y,p.z-zk);
+    float s=sdRoundBox(q-vec3(0.0,0.27,0.0),vec3(0.13,0.27,0.13),0.04);
+    s=max(s,q.y-0.58*g);
+    if(no>0.01) s=max(s,-sdBox(q-vec3(0.0,0.56,0.0),vec3(0.2,0.09*no,0.08)));
+    if(g>0.01) res=opU(res,vec2(s,2.0));
+  }
+  if(bm>0.01){
+    float gb=clamp(bm*5.0-idx,0.0,1.0);
+    float L=(xk+0.12)*gb;
+    float bmd=sdCapsule(p-vec3(0.0,0.5,zk),vec3(-L,0.0,0.0),vec3(L,0.0,0.0),0.07);
+    if(gb>0.01) res=opU(res,vec2(bmd,3.0));
   }
   float r=length(p.xz);
-  if(fl>0.01){
-    float f=max(r-1.45*fl,abs(p.y-0.6)-0.05);
-    res=opU(res,vec2(f-0.01,1.0));
-  }
+  if(fl>0.01) res=opU(res,vec2(max(r-1.45*fl,abs(p.y-0.6)-0.05)-0.01,1.0));
   if(wl>0.01){
     float w=max(abs(r-1.44)-0.08,abs(p.y-(0.6+0.7*wl))-0.7*wl);
     w=max(w,p.z-mix(30.0,0.0,cut));
     res=opU(res,vec2(w,1.0));
   }
   if(ct>0.01){
-    float cb=max(r-1.25,abs(p.y-(1.0+2.0*anim(ct)))-(0.45+2.0*anim(ct)));
-    if(cb>0.2) res=opU(res,vec2(cb,0.0));
-    else for(int i=0;i<5;i++){
-      float fi=float(i);
-      float gc=clamp(ct*5.0-fi,0.0,1.0);
-      if(gc>0.01){
-        float a=fi*1.2566+0.4;
-        vec2 o=(i==4)?vec2(0.0):0.78*vec2(cos(a),sin(a));
-        vec3 c=drop(p-vec3(o.x,0.65,o.y),gc);
-        float hh=0.28+0.06*fract(fi*0.37);
-        res=opU(res,vec2(sdCylinder(c-vec3(0.0,hh,0.0),hh,0.27)-0.02,13.0));
-      }
-    }
+    // centre container, then 4 around it (sector repetition); they grow up from the floor
+    float a=atan(p.z,p.x);
+    float sid=floor(a/1.5708+0.5);
+    vec2 c2=rot(-sid*1.5708)*p.xz;
+    float gi=clamp(ct*5.0-1.0-mod(sid+4.0,4.0),0.0,1.0);
+    vec3 c=vec3(c2.x-0.8,p.y-0.65,c2.y);
+    float hh=0.3*gi;
+    float d=sdCylinder(c-vec3(0.0,hh,0.0),hh,0.26)-0.02;
+    if(gi<0.01) d=1e3;
+    float g0=clamp(ct*5.0,0.0,1.0);
+    float d0=sdCylinder(vec3(p.x,p.y-0.65-0.34*g0,p.z),0.34*g0,0.28)-0.02;
+    if(g0>0.01) d=min(d,d0);
+    res=opU(res,vec2(d,13.0));
   }
   return res;
 }
