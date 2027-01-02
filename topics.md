@@ -7,7 +7,7 @@ Rewritten 2026-12-27 by the weekly analyst from the 2026-12-27 Metricool snapsho
 - [x] Hórreo (Galician granary raised on stone legs, with flat stone caps that stop rats climbing in, and slatted walls for air)
 - [x] Gastraphetes (Greek "belly bow": brace the stock on your stomach, push to slide the bow back, a ratchet holds it; the first mechanical bow, ancestor of the ballista)
 - [x] Dhra' granary (Jordan, about 11,000 years old: a raised-floor store built before farming)
-- [ ] Stockfish drying racks (Lofoten cod hung in pairs on tall wooden racks to dry in the cold wind for months, then kept for years)
+- [x] Stockfish drying racks (Lofoten cod hung in pairs on tall wooden racks to dry in the cold wind for months, then kept for years)
 - [ ] Fire beacon tower chain (experiment: signalling family)
 - [ ] Ropewalk (experiment: rope-and-fibre family; a long shed where fibres are spun into yarn and twisted into rope)
 
@@ -15,6 +15,7 @@ Rewritten 2026-12-27 by the weekly analyst from the 2026-12-27 Metricool snapsho
 charcoal clamp · pottery kiln · saw pit · warp-weighted loom · straw beehive (skep) · bread oven · weir · hand quern · rope-and-pulley hoist · wooden barrel · thatched roof · timber-frame house · stone fireplace and chimney · palisade fort
 
 ## Done
+- [x] 2027-01-02 Stockfish drying racks (Lofoten cod hung in pairs on racks to dry in the cold wind)
 - [x] 2026-12-26 Hoarding (wooden fighting galleries hung on top of a castle wall)
 - [x] 2026-12-24 Horse-powered mill (experiment: animal-power family)
 - [x] 2026-12-22 Khufu ship (Egyptian cedar boat built from planks lashed with rope, found in a sealed pit by the Great Pyramid)
