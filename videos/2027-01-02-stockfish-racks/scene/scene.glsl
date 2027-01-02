@@ -14,9 +14,8 @@ float sdBox(vec3 p, vec3 b){ return sdRoundBox(p,b,0.0); }
 // Headless cod hanging tail-up from y=0 (length about 0.8). th: thickness scale, hd: 1 = head still on.
 float cod(vec3 p, float th, float hd){
   float b=sdEllipsoid(p-vec3(0.0,-0.42,0.0),vec3(0.075*th,0.36,0.13));
-  float t=sdEllipsoid(p-vec3(0.0,-0.03,0.0),vec3(0.018,0.07,0.12));
-  b=smin(b,t,0.04);
-  if(hd>0.5) b=smin(b,sdEllipsoid(p-vec3(0.0,-0.86,0.02),vec3(0.08,0.14,0.11)),0.04);
+  b=min(b,sdEllipsoid(p-vec3(0.0,-0.05,0.0),vec3(0.02,0.08,0.12)));
+  if(hd>0.5) b=min(b,sdEllipsoid(p-vec3(0.0,-0.84,0.02),vec3(0.08,0.14,0.11)));
   return b;
 }
 
@@ -44,7 +43,7 @@ vec2 rack(vec3 p, float row){
     float sw=u_wind*0.12*sin(u_time*2.3+i*0.7+row);
     q.yz=rot(sw)*q.yz;
     float th=mix(1.0,0.55,u_dry);
-    float f=min(cod(q-vec3(0.0,0.0,0.11),th,0.0),cod(q-vec3(0.0,0.0,-0.11),th,0.0));
+    float f=cod(vec3(q.x,q.y,abs(q.z)-0.11),th,0.0);
     float tie=sdCapsule(q,vec3(0.0,0.02,-0.12),vec3(0.0,0.02,0.12),0.025);
     if(vis<0.5){ f=0.2; tie=0.2; }
     float id=u_frost>0.5?4.0:(u_dry>0.5?13.0:12.0);
@@ -62,11 +61,12 @@ vec2 hut(vec3 p){
 }
 
 vec2 mountains(vec3 p){
-  float m=sdEllipsoid(p-vec3(-25.0,0.0,-70.0),vec3(22.0,26.0,12.0));
-  m=min(m,sdEllipsoid(p-vec3(12.0,0.0,-78.0),vec3(20.0,32.0,12.0)));
-  m=min(m,sdEllipsoid(p-vec3(45.0,0.0,-66.0),vec3(18.0,20.0,12.0)));
-  m+=0.6*noise2(p.xy*0.15);
-  return vec2(m*0.8,0.0);
+  vec3 q=p-vec3(0.0,-8.0,-80.0);
+  float i=clamp(floor(q.x/26.0+0.5),-2.0,2.0);
+  q.x-=i*26.0; float sc=1.0+0.25*sin(i*2.3);
+  float m=sdEllipsoid(q,vec3(13.0,30.0*sc,10.0));
+  float c=sdEllipsoid(q-vec3(0.0,5.0*sc,-0.6),vec3(12.4,28.5*sc,10.0));
+  return opU(vec2(m,2.0),vec2(max(c,-(q.y-18.0*sc)),0.0));
 }
 
 vec2 person(vec3 p){ return pPerson(p,u_pose,0.35); }
@@ -79,7 +79,7 @@ vec2 boat(vec3 p){
   // stem and stern posts
   float st=sdCapsule(vec3(abs(p.x),p.y,p.z),vec3(3.4,0.6,0.0),vec3(3.8,1.6,0.0),0.08);
   res=opU(res,vec2(st,3.0));
-  if(u_catch>0.01) res=opU(res,vec2(sdEllipsoid(p-vec3(0.0,0.4,0.0),vec3(2.0,0.35*u_catch+0.02,0.7))+0.02*noise2(p.xz*12.0),12.0));
+  if(u_catch>0.01) res=opU(res,vec2(sdEllipsoid(p-vec3(0.0,0.4,0.0),vec3(2.0,0.35*u_catch+0.02,0.7)),12.0));
   if(u_cargo>0.01){
     vec3 q=p; float i=clamp(floor(q.x/0.9+0.5),-2.0,2.0); q.x-=i*0.9;
     float b=sdRoundBox(q-vec3(0.0,0.55,0.0),vec3(0.35,0.3*u_cargo,0.45),0.08);
@@ -134,7 +134,7 @@ vec2 map(vec3 p){
     // fish heap on the ground
     if(u_heap>0.01){
       vec3 h=p-vec3(8.0,0.0,-1.0);
-      float d=sdEllipsoid(h,vec3(1.3,0.55*u_heap,1.0))+0.05*noise2(h.xz*8.0);
+      float d=sdEllipsoid(h,vec3(1.3,0.55*u_heap,1.0));
       res=opU(res,vec2(d,u_rot>0.5?1.0:12.0));
     }
     // bundles of stockfish (nearest of 6 on a 3x2 grid)
@@ -143,12 +143,12 @@ vec2 map(vec3 p){
       float ix=clamp(floor(b.x/1.0+0.5),-1.0,1.0), iz=clamp(floor(b.z/1.0+0.5),0.0,1.0);
       vec3 bq=b-vec3(ix*1.0,0.0,iz*1.0);
       float n=ix+1.0+iz*3.0;
-      float bd=sdRoundBox(bq-vec3(0.0,0.35,0.0),vec3(0.4,0.32,0.4),0.1)+0.02*noise2(bq.xy*20.0);
+      float bd=sdRoundBox(bq-vec3(0.0,0.35,0.0),vec3(0.4,0.32,0.4),0.1);
       if(n>count(u_take,6.0)-0.5) bd=max(bd,0.3);
       res=opU(res,vec2(bd,13.0));
     }
     // huts on the shore (nearest of 3)
-    vec3 hq=p-vec3(-14.0,0.0,-8.0);
+    vec3 hq=p-vec3(14.0,0.0,-9.0);
     float hi=clamp(floor(hq.x/5.0+0.5),0.0,2.0);
     res=opU(res,hut(hq-vec3(hi*5.0,0.0,0.0)));
     res=opU(res,person(p-vec3(u_px,0.0,u_pz)));
