@@ -64,9 +64,11 @@ vec2 mountains(vec3 p){
   vec3 q=p-vec3(0.0,-6.0,-48.0);
   float i=clamp(floor(q.x/26.0+0.5),-2.0,2.0);
   q.x-=i*26.0; float sc=1.0+0.25*sin(i*2.3+1.0);
-  float m=sdEllipsoid(q,vec3(12.0,20.0*sc,8.0));
-  float c=sdEllipsoid(q-vec3(0.0,3.0*sc,-0.5),vec3(11.4,19.0*sc,8.0));
-  return opU(vec2(m,2.0),vec2(max(c,-(q.y-12.0*sc)),0.0));
+  float tp=clamp(1.0-0.6*q.y/(20.0*sc),0.3,1.0);
+  vec3 r=vec3(q.x/tp,q.y,q.z/tp);
+  float m=sdEllipsoid(r,vec3(12.0,20.0*sc,8.0))*tp*0.8;
+  float c=sdEllipsoid(r-vec3(0.0,1.5*sc,0.0),vec3(11.6,19.5*sc,8.0))*tp*0.8;
+  return opU(vec2(m,2.0),vec2(max(c,-(q.y-15.0*sc)),0.0));
 }
 
 vec2 person(vec3 p){ return pPerson(p,u_pose,0.35); }
