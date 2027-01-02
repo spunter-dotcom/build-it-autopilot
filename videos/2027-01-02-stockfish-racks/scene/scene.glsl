@@ -114,36 +114,40 @@ vec2 map(vec3 p){
       s=max(s,abs(p.x)-7.0);
       res=opU(res,vec2(s,12.0));
     }
+    // table and heap area (x 5..11, z -3..6): evaluated only near it, else a box bound
+    float ab=sdBox(p-vec3(8.0,1.0,1.5),vec3(2.6,1.2,4.2));
+    if(ab<0.3){
     // gutting table with one fish lying on it (fish along x)
-    vec3 t=p-vec3(8.0,0.0,4.0);
-    res=opU(res,pBlock(t-vec3(0.0,0.85,0.0),vec3(1.0,0.05,0.5),3.0));
-    res=opU(res,vec2(sdCapsule(vec3(abs(t.x)-0.85,t.y,abs(t.z)-0.35),vec3(0.0,0.0,0.0),vec3(0.0,0.82,0.0),0.05),3.0));
-    vec3 fq=vec3(-(t.x-0.5),t.z-0.12,t.y-0.98); // fish space: tail at t.x=0.5, body toward -x; y across, z up
-    float c1=cod(vec3(fq.z,-fq.x,fq.y),1.0,0.0);
-    float cg=sdEllipsoid(vec3(fq.z,-fq.x,fq.y)-vec3(0.06,-0.55,0.0),vec3(0.03,0.2*u_gut+0.01,0.03));
-    vec3 hp=vec3(fq.z,-fq.x,fq.y)-vec3(0.0,-0.86-0.5*u_head,0.02);
-    float hd=sdEllipsoid(hp,vec3(0.08,0.14,0.11));
-    res=opU(res,vec2(c1,12.0));
-    if(u_gut>0.01) res=opU(res,vec2(cg,15.0));
-    res=opU(res,vec2(hd,12.0));
-    if(u_tie>0.01){
-      vec3 f2=vec3(fq.z,-fq.x,fq.y-0.6*(1.0-u_tie)-0.18);
-      res=opU(res,vec2(cod(f2,1.0,0.0),12.0));
-      if(u_tie>0.95) res=opU(res,vec2(sdCapsule(vec3(fq.z,-fq.x,fq.y),vec3(0.0,0.0,-0.02),vec3(0.0,0.0,0.2),0.02),13.0));
-    }
-    // fish heap on the ground: a low mound with lying fish on top (nearest fish only)
-    if(u_heap>0.01){
-      vec3 h=p-vec3(8.0,0.0,-1.0);
-      float hid=u_rot>0.5?1.0:12.0;
-      res=opU(res,vec2(sdEllipsoid(h,vec3(1.3,0.3*u_heap,1.0)),hid));
-      float ix=clamp(floor(h.x/0.55+0.5),-2.0,2.0), iz=clamp(floor(h.z/0.32+0.5),-2.0,2.0);
-      vec2 cc=vec2(ix*0.55+0.1*sin(iz*3.0),iz*0.32);
-      float yy=0.3*u_heap*sqrt(max(1.0-(cc.x*cc.x)/1.69-(cc.y*cc.y),0.0));
-      vec3 fq=h-vec3(cc.x,yy+0.02,cc.y);
-      fq.xz=rot(0.5*sin(ix*1.7+iz))*fq.xz;
-      float fd=sdEllipsoid(fq,vec3(0.42,0.07,0.13));
-      res=opU(res,vec2(fd,hid));
-    }
+      vec3 t=p-vec3(8.0,0.0,4.0);
+      res=opU(res,pBlock(t-vec3(0.0,0.85,0.0),vec3(1.0,0.05,0.5),3.0));
+      res=opU(res,vec2(sdCapsule(vec3(abs(t.x)-0.85,t.y,abs(t.z)-0.35),vec3(0.0,0.0,0.0),vec3(0.0,0.82,0.0),0.05),3.0));
+      vec3 fq=vec3(-(t.x-0.5),t.z-0.12,t.y-0.98); // fish space: tail at t.x=0.5, body toward -x; y across, z up
+      float c1=cod(vec3(fq.z,-fq.x,fq.y),1.0,0.0);
+      float cg=sdEllipsoid(vec3(fq.z,-fq.x,fq.y)-vec3(0.06,-0.55,0.0),vec3(0.03,0.2*u_gut+0.01,0.03));
+      vec3 hp=vec3(fq.z,-fq.x,fq.y)-vec3(0.0,-0.86-0.5*u_head,0.02);
+      float hd=sdEllipsoid(hp,vec3(0.08,0.14,0.11));
+      res=opU(res,vec2(c1,12.0));
+      if(u_gut>0.01) res=opU(res,vec2(cg,15.0));
+      res=opU(res,vec2(hd,12.0));
+      if(u_tie>0.01){
+        vec3 f2=vec3(fq.z,-fq.x,fq.y-0.6*(1.0-u_tie)-0.18);
+        res=opU(res,vec2(cod(f2,1.0,0.0),12.0));
+        if(u_tie>0.95) res=opU(res,vec2(sdCapsule(vec3(fq.z,-fq.x,fq.y),vec3(0.0,0.0,-0.02),vec3(0.0,0.0,0.2),0.02),13.0));
+      }
+      // fish heap on the ground: a low mound with lying fish on top (nearest fish only)
+      if(u_heap>0.01){
+        vec3 h=p-vec3(8.0,0.0,-1.0);
+        float hid=u_rot>0.5?1.0:12.0;
+        res=opU(res,vec2(sdEllipsoid(h,vec3(1.3,0.3*u_heap,1.0)),hid));
+        float ix=clamp(floor(h.x/0.55+0.5),-2.0,2.0), iz=clamp(floor(h.z/0.32+0.5),-2.0,2.0);
+        vec2 cc=vec2(ix*0.55+0.1*sin(iz*3.0),iz*0.32);
+        float yy=0.3*u_heap*sqrt(max(1.0-(cc.x*cc.x)/1.69-(cc.y*cc.y),0.0));
+        vec3 fq=h-vec3(cc.x,yy+0.02,cc.y);
+        fq.xz=rot(0.5*sin(ix*1.7+iz))*fq.xz;
+        float fd=sdEllipsoid(fq,vec3(0.42,0.07,0.13));
+        res=opU(res,vec2(fd,hid));
+      }
+    } else res=opU(res,vec2(ab+0.1,0.0));
     // bundles of stockfish (nearest of 6 on a 3x2 grid)
     if(u_take>0.01){
       vec3 b=p-vec3(-9.0,0.0,3.0);
