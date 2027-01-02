@@ -61,12 +61,12 @@ vec2 hut(vec3 p){
 }
 
 vec2 mountains(vec3 p){
-  vec3 q=p-vec3(0.0,-8.0,-80.0);
+  vec3 q=p-vec3(0.0,-6.0,-48.0);
   float i=clamp(floor(q.x/26.0+0.5),-2.0,2.0);
-  q.x-=i*26.0; float sc=1.0+0.25*sin(i*2.3);
-  float m=sdEllipsoid(q,vec3(13.0,30.0*sc,10.0));
-  float c=sdEllipsoid(q-vec3(0.0,5.0*sc,-0.6),vec3(12.4,28.5*sc,10.0));
-  return opU(vec2(m,2.0),vec2(max(c,-(q.y-18.0*sc)),0.0));
+  q.x-=i*26.0; float sc=1.0+0.25*sin(i*2.3+1.0);
+  float m=sdEllipsoid(q,vec3(12.0,20.0*sc,8.0));
+  float c=sdEllipsoid(q-vec3(0.0,3.0*sc,-0.5),vec3(11.4,19.0*sc,8.0));
+  return opU(vec2(m,2.0),vec2(max(c,-(q.y-12.0*sc)),0.0));
 }
 
 vec2 person(vec3 p){ return pPerson(p,u_pose,0.35); }
@@ -110,7 +110,7 @@ vec2 map(vec3 p){
       vec3 w=p-vec3(0.0,0.0,0.0);
       float wz=clamp(floor(w.y/0.7+0.5),2.0,4.0);
       float wx=mod(w.x-u_time*6.0+wz*1.7,5.0)-2.5;
-      float s=sdCapsule(vec3(wx,w.y-wz*0.7,w.z+1.5-0.8*sin(wz*3.1)),vec3(-0.6,0.0,0.0),vec3(0.6,0.0,0.0),0.012);
+      float s=sdCapsule(vec3(wx,w.y-wz*0.7,w.z+1.5-0.8*sin(wz*3.1)),vec3(-0.9,0.0,0.0),vec3(0.9,0.0,0.0),0.022);
       s=max(s,abs(p.x)-7.0);
       res=opU(res,vec2(s,12.0));
     }
@@ -131,11 +131,18 @@ vec2 map(vec3 p){
       res=opU(res,vec2(cod(f2,1.0,0.0),12.0));
       if(u_tie>0.95) res=opU(res,vec2(sdCapsule(vec3(fq.z,-fq.x,fq.y),vec3(0.0,0.0,-0.02),vec3(0.0,0.0,0.2),0.02),13.0));
     }
-    // fish heap on the ground
+    // fish heap on the ground: a low mound with lying fish on top (nearest fish only)
     if(u_heap>0.01){
       vec3 h=p-vec3(8.0,0.0,-1.0);
-      float d=sdEllipsoid(h,vec3(1.3,0.55*u_heap,1.0));
-      res=opU(res,vec2(d,u_rot>0.5?1.0:12.0));
+      float hid=u_rot>0.5?1.0:12.0;
+      res=opU(res,vec2(sdEllipsoid(h,vec3(1.3,0.3*u_heap,1.0)),hid));
+      float ix=clamp(floor(h.x/0.55+0.5),-2.0,2.0), iz=clamp(floor(h.z/0.32+0.5),-2.0,2.0);
+      vec2 cc=vec2(ix*0.55+0.1*sin(iz*3.0),iz*0.32);
+      float yy=0.3*u_heap*sqrt(max(1.0-(cc.x*cc.x)/1.69-(cc.y*cc.y),0.0));
+      vec3 fq=h-vec3(cc.x,yy+0.02,cc.y);
+      fq.xz=rot(0.5*sin(ix*1.7+iz))*fq.xz;
+      float fd=cod(vec3(fq.y,-fq.x-0.4,fq.z),1.0,1.0);
+      res=opU(res,vec2(fd,hid));
     }
     // bundles of stockfish (nearest of 6 on a 3x2 grid)
     if(u_take>0.01){
@@ -160,12 +167,13 @@ vec2 map(vec3 p){
     res=opU(res,boat(q));
     res=opU(res,pPerson(q-vec3(-2.2,0.35,0.0),1.0,0.6));
     if(u_leap>0.01){
-      // cod leaping in arcs (nearest of a 5-slot ring around the boat)
-      float a=atan(q.z,q.x); float s=floor(a/1.2566+0.5); vec2 c=rot(-s*1.2566)*q.xz;
-      float ph=fract(u_time*0.6+s*0.37);
-      vec3 l=vec3(c.x-6.0+1.2*ph,q.y-(2.2*ph*(1.0-ph)*4.0*0.5-0.2),c.y);
-      l.xy=rot(1.5708+(ph-0.5)*2.0)*l.xy;
-      res=opU(res,vec2(cod(l,1.0,1.0),12.0));
+      float i=clamp(floor((q.x+4.0)/1.6+0.5),0.0,6.0);
+      float ph=fract(u_time*0.7+i*0.37);
+      float hy=2.4*ph*(1.0-ph)*4.0*0.5-0.35;
+      vec3 l=q-vec3(-4.0+i*1.6,hy,2.6+0.6*sin(i*2.1));
+      l.xy=rot((ph-0.5)*1.6)*l.xy;
+      l*=0.7;
+      res=opU(res,vec2(cod(vec3(l.z,l.x+0.4,l.y),1.0,1.0)/0.7,12.0));
     }
   }
   return res;

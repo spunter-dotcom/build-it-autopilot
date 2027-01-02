@@ -38,7 +38,7 @@ export default async ({ project }) => {
       {/* bleed, gut, cut off the head */}
       <Scene t0={c5} t1={c6} set={{ ...empty, px: 8.2, pz: 5.0, pose: 1 }} anims={{ gut: [[K("gut"), 0], [K("gut") + 0.4, 1]], head: [[K("cut off"), 0], [K("cut off") + 0.6, 1]], ang: [[c5, 0.9], [c6, 0.6]], dist: [[c5, 3.2], [c6, 2.8]], h: [[c5, 1.6], [c6, 1.5]], tx: [[c5, 8.0], [c6, 8.0]], ty: [[c5, 0.95], [c6, 0.95]], tz: [[c5, 4.1], [c6, 4.1]], lens: [[c5, 1.3], [c6, 1.3]] }} />
       {/* tie two fish together by the tails */}
-      <Scene t0={c6} t1={c7} set={{ ...empty, gut: 1, head: 1, px: 8.2, pz: 5.0, pose: 1 }} anims={{ tie: [[K("tie"), 0.02], [K("tails"), 1]], ang: [[c6, 1.9], [c7, 1.6]], dist: [[c6, 2.6], [c7, 2.3]], h: [[c6, 1.5], [c7, 1.4]], tx: [[c6, 8.3], [c7, 8.4]], ty: [[c6, 0.95], [c7, 0.95]], tz: [[c6, 4.2], [c7, 4.2]], lens: [[c6, 1.3], [c7, 1.3]] }} />
+      <Scene t0={c6} t1={c7} set={{ ...empty, gut: 1, head: 1, px: 8.2, pz: 5.0, pose: 1 }} anims={{ tie: [[K("tie"), 0.02], [K("tails"), 1]], ang: [[c6, 1.0], [c7, 0.8]], dist: [[c6, 2.6], [c7, 2.3]], h: [[c6, 2.0], [c7, 1.9]], tx: [[c6, 8.3], [c7, 8.4]], ty: [[c6, 0.95], [c7, 0.95]], tz: [[c6, 4.2], [c7, 4.2]], lens: [[c6, 1.3], [c7, 1.3]] }} />
       {/* poles go up, beams go across */}
       <Scene t0={c7} t1={c8} set={{ fish: 0, px: 4.5, pz: 1.4, pose: 1 }} anims={{ poles: [[K("set"), 0], [K("ground"), 1]], beams: [[K("lash"), 0.02], [K("top"), 1]], ang: [[c7, 0.5], [c8, 0.3]], dist: [[c7, 13], [c8, 11.5]], h: [[c7, 2.5], [c8, 2.0]], ...{ ty: [[c7, 1.6], [c8, 1.6]], tz: [[c7, -1.5], [c8, -1.5]] }, lens: [[c7, 1.05], [c8, 1.05]] }} />
       {/* pairs hung one by one */}
@@ -52,7 +52,7 @@ export default async ({ project }) => {
         <Card s={c10} t0={c10 + 0.2} t1={c11} title="-0.8 TO +2.2 °C" sub="JANUARY TO APRIL" />
       </Scene>
       {/* sea wind through the rack */}
-      <Scene t0={c11} t1={c12} set={{ dry: 0.25, wind: 1 }} anims={{ ang: [[c11, 1.45], [c12, 1.25]], dist: [[c11, 6], [c12, 5]], h: [[c11, 0.6], [c12, 0.5]], tx: [[c11, 3], [c12, 2]], ty: [[c11, 2.1], [c12, 2.1]], tz: [[c11, -0.5], [c12, -0.5]], lens: [[c11, 1.15], [c12, 1.15]] }} />
+      <Scene t0={c11} t1={c12} set={{ dry: 0.25, wind: 1 }} anims={{ ang: [[c11, 1.2], [c12, 1.05]], dist: [[c11, 9], [c12, 8]], h: [[c11, 0.5], [c12, 0.4]], tx: [[c11, -2], [c12, -2.5]], ty: [[c11, 2.1], [c12, 2.1]], tz: [[c11, -0.5], [c12, -0.5]], lens: [[c11, 1.15], [c12, 1.15]] }} />
       {/* too cold: the fish freezes */}
       <Scene t0={c12} t1={c13} set={{ dry: 0.3, wind: 0.3, night: 0.6 }} anims={{ frost: [[K("freezes"), 0], [K("freezes") + 0.1, 1]], ang: [[c12, 0.3], [c13, 0.15]], dist: [[c12, 3.2], [c13, 2.6]], h: [[c12, -0.2], [c13, -0.2]], tx: [[c12, 0.5], [c13, 0.3]], ty: [[c12, 2.1], [c13, 2.1]], tz: [[c12, 0], [c13, 0]], lens: [[c12, 1.3], [c13, 1.3]] }} />
       {/* wait two to four months: the fish dries and shrinks */}
